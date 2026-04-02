@@ -1,26 +1,281 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Fonts ─────────────────────────────────────────── */
+  --font-display: var(--font-playfair-display), Georgia, serif;
+  --font-sans:    var(--font-inter), system-ui, sans-serif;
+
+  /* ── Background colors ──────────────────────────────── */
+  --color-hkb-black:        #050505;
+  --color-hkb-bg-card:      #121212;
+  --color-hkb-bg-elevated:  #0B0C10;
+  --color-hkb-bg-hover:     #0A111F;
+
+  /* ── Gold brand colors ──────────────────────────────── */
+  --color-hkb-gold:         #C5A059;
+  --color-hkb-gold-hover:   #D4B06A;
+  --color-hkb-gold-error:   #D4A054;
+
+  /* ── Text colors ────────────────────────────────────── */
+  --color-hkb-text:         #FFFFFF;
+  --color-hkb-text-body:    #94A3B8;
+  --color-hkb-text-muted:   rgba(255, 255, 255, 0.60);
+  --color-hkb-text-dim:     rgba(255, 255, 255, 0.50);
+  --color-hkb-text-faded:   rgba(255, 255, 255, 0.40);
+  --color-hkb-text-ghost:   rgba(255, 255, 255, 0.35);
+  --color-hkb-text-whisper: rgba(255, 255, 255, 0.30);
+
+  /* ── Border colors ──────────────────────────────────── */
+  --color-hkb-border-subtle:  rgba(255, 255, 255, 0.08);
+  --color-hkb-border-divider: #1F2937;
+  --color-hkb-border-light:   rgba(255, 255, 255, 0.15);
+
+  /* ── Spacing tokens ─────────────────────────────────── */
+  --spacing-page-margin:      120px;
+  --spacing-content-width:    1200px;
+  --spacing-section-top:      120px;
+  --spacing-section-bottom:   100px;
+  --spacing-section-gap:      64px;
+  --spacing-card-pad-x:       36px;
+  --spacing-card-pad-y:       40px;
+  --spacing-card-gap:         28px;
+  --spacing-row-height:       180px;
+  --spacing-row-pad-x:        40px;
+  --spacing-row-gap:          40px;
+  --spacing-nav-gap:          36px;
+  --spacing-form-field-gap:   44px;
+  --spacing-button-gap:       16px;
+  --spacing-stat-pad-x:       40px;
+  --spacing-stat-pad-y:       28px;
+
+  /* ── Border widths ──────────────────────────────────── */
+  --border-width-thin: 1px;
+  --border-width-bar:  2px;
+  --border-width-row:  3px;
+
+  /* ── Box shadows ────────────────────────────────────── */
+  --shadow-gold-hover:  0 8px 30px rgba(197, 160, 89, 0.25);
+  --shadow-gold-large:  0 16px 48px rgba(197, 160, 89, 0.30);
+  --shadow-gold-card:   0 16px 48px rgba(197, 160, 89, 0.08);
+  --shadow-white-hover: 0 8px 30px rgba(255, 255, 255, 0.06);
+  --shadow-white-large: 0 12px 40px rgba(255, 255, 255, 0.06);
+
+  /* ── Animations ─────────────────────────────────────── */
+  --animate-fade-up:    fadeUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  --animate-line-reveal: lineReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  --animate-ken-burns:  kenBurns 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineReveal {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-hkb-black);
+  color: var(--color-hkb-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ── Scroll reveal ──────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Map dot pulse ──────────────────────────────────────── */
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1);   opacity: 0.6; }
+  50%       { transform: scale(1.8); opacity: 0;   }
+}
+
+/* ── Hero gradient overlay ──────────────────────────────── */
+.hkb-hero-gradient {
+  background: linear-gradient(
+    to top,
+    rgba(5, 5, 5, 1.0)  0%,
+    rgba(5, 5, 5, 0.85) 25%,
+    rgba(5, 5, 5, 0.55) 50%,
+    rgba(5, 5, 5, 0.35) 75%,
+    rgba(5, 5, 5, 0.20) 100%
+  );
+}
+
+/* ── Ecosystem row: gold left-bar on hover ──────────────── */
+.ecosystem-row {
+  position: relative;
+}
+.ecosystem-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-hkb-gold);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.ecosystem-row:hover::before {
+  transform: scaleY(1);
+}
+
+/* ── News card: gold top-accent line on hover ───────────── */
+.news-card {
+  position: relative;
+  overflow: hidden;
+}
+.news-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-hkb-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.news-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* ── Contact hook: ambient gold glow ────────────────────── */
+.hkb-hook-glow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(197, 160, 89, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Leadership image: right-edge fade ──────────────────── */
+.leadership-img-col::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(to left, #050505, transparent);
+}
+
+/* ── Portfolio tab underline ────────────────────────────── */
+.portfolio-tab {
+  position: relative;
+}
+.portfolio-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: calc(100% - 64px);
+  height: 2px;
+  background: #ffffff;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-origin: center;
+}
+.portfolio-tab:first-child::after {
+  left: 0;
+  transform: translateX(0) scaleX(0);
+  width: calc(100% - 32px);
+  transform-origin: left;
+}
+.portfolio-tab.is-active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+.portfolio-tab:first-child.is-active::after {
+  transform: translateX(0) scaleX(1);
+}
+
+/* ── Story image: gold corner accents ───────────────────── */
+.hkb-story-image {
+  position: relative;
+  overflow: hidden;
+}
+.hkb-story-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-top: 2px solid var(--color-hkb-gold);
+  border-left: 2px solid var(--color-hkb-gold);
+  z-index: 2;
+  pointer-events: none;
+}
+.hkb-story-image::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-bottom: 2px solid var(--color-hkb-gold);
+  border-right: 2px solid var(--color-hkb-gold);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── Article body: drop cap on lead paragraph ───────────── */
+.article-drop-cap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 72px;
+  float: left;
+  line-height: 0.78;
+  margin-right: 14px;
+  margin-top: 10px;
+  color: var(--color-hkb-gold);
+}
+
+/* ── Team card: bottom photo gradient ───────────────────── */
+.hkb-team-photo::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to top, rgba(5, 5, 5, 0.4), transparent);
+  pointer-events: none;
+  z-index: 1;
 }
