@@ -34,7 +34,7 @@ export default function ContactForm() {
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h3 className="font-display font-bold italic text-[28px] text-white mb-3">
+        <h3 className="font-display font-bold italic text-[28px] text-hkb-white mb-3">
           Thank You.
         </h3>
         <p className="font-sans font-normal text-[15px] text-hkb-text-body mb-10">
@@ -42,7 +42,7 @@ export default function ContactForm() {
         </p>
         <button
           onClick={() => { setForm(INITIAL); setSubmitted(false); }}
-          className="font-sans font-semibold text-[12px] uppercase tracking-[0.12em] text-white/40 hover:text-hkb-gold transition-colors duration-300 cursor-pointer border-none bg-transparent"
+          className="font-sans font-semibold text-[12px] uppercase tracking-[0.12em] text-hkb-white/40 hover:text-hkb-gold transition-colors duration-300 cursor-pointer border-none bg-transparent"
         >
           Send Another →
         </button>
@@ -55,7 +55,7 @@ export default function ContactForm() {
       {/* Row: Full Name + Phone */}
       <div className="grid grid-cols-2 gap-10 mb-10">
         <div className="flex flex-col">
-          <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-white/30 mb-3">
+          <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-hkb-white/30 mb-3">
             Full Name
           </label>
           <input
@@ -65,11 +65,11 @@ export default function ContactForm() {
             onChange={handleChange}
             placeholder="John Smith"
             required
-            className="bg-transparent border-0 border-b border-white/20 outline-none text-white text-[15px] font-sans placeholder:text-white/25 py-3 transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
+            className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
           />
         </div>
         <div className="flex flex-col">
-          <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-white/30 mb-3">
+          <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-hkb-white/30 mb-3">
             Phone Number
           </label>
           <input
@@ -78,14 +78,14 @@ export default function ContactForm() {
             value={form.phone}
             onChange={handleChange}
             placeholder="+1 (555) 000-0000"
-            className="bg-transparent border-0 border-b border-white/20 outline-none text-white text-[15px] font-sans placeholder:text-white/25 py-3 transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
+            className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
           />
         </div>
       </div>
 
       {/* Email */}
       <div className="flex flex-col mb-10">
-        <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-white/30 mb-3">
+        <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-hkb-white/30 mb-3">
           Email Address
         </label>
         <input
@@ -95,13 +95,13 @@ export default function ContactForm() {
           onChange={handleChange}
           placeholder="john@company.com"
           required
-          className="bg-transparent border-0 border-b border-white/20 outline-none text-white text-[15px] font-sans placeholder:text-white/25 py-3 transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
+          className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
         />
       </div>
 
       {/* Message */}
       <div className="flex flex-col mb-14">
-        <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-white/30 mb-3">
+        <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-hkb-white/30 mb-3">
           Message
         </label>
         <textarea
@@ -111,7 +111,7 @@ export default function ContactForm() {
           placeholder="Tell us about the asset or opportunity you'd like to discuss..."
           rows={4}
           required
-          className="bg-transparent border-0 border-b border-white/20 outline-none text-white text-[15px] font-sans placeholder:text-white/25 py-3 resize-none transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
+          className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 resize-none transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
         />
       </div>
 

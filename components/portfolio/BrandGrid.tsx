@@ -1,50 +1,77 @@
-import ScrollReveal from '@/components/effects/ScrollReveal';
+import Image from 'next/image';
 import { BRAND_CATEGORIES } from '@/constants/properties';
 
 export default function BrandGrid() {
   return (
-    <ScrollReveal>
-      <section className="w-full px-4 md:px-20 lg:px-[120px] py-[80px] md:py-[120px] lg:py-[160px]">
-        {BRAND_CATEGORIES.map((cat, catIdx) => (
-          <div key={cat.title}>
-            {/* Category row — stacks on mobile/tablet, side-by-side on desktop */}
-            <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-20 items-start">
-              {/* Header */}
-              <div className="lg:sticky lg:top-[120px]">
-                <h2 className="font-display font-bold italic text-[26px] md:text-[30px] lg:text-[32px] leading-[1.3] text-white mb-4">
-                  {cat.title}
-                </h2>
-                <p className="font-sans font-normal text-[14px] tracking-[0.04em] mb-6" style={{ color: 'rgba(255,255,255,0.35)' }}>
-                  {cat.count}
-                </p>
-                <div className="w-12 h-px" style={{ background: 'rgba(255,255,255,0.15)' }} />
-              </div>
+    <section className="reveal-in w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-[80px] md:pt-[120px] lg:pt-[160px] pb-[80px] md:pb-[120px] lg:pb-[160px]">
 
-              {/* Logo grid — 2 cols on mobile, 3 on tablet, 4 on desktop */}
-              <div
-                className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px"
-                style={{ background: 'rgba(255,255,255,0.04)' }}
-              >
-                {cat.brands.map((brand) => (
-                  <div
-                    key={brand}
-                    className="group flex items-center justify-center h-[80px] md:h-[100px] bg-hkb-black px-4 py-4 cursor-pointer transition-colors duration-[450ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:bg-hkb-bg-hover"
-                  >
-                    <span className="font-sans font-semibold text-[11px] md:text-[13px] uppercase tracking-[0.10em] text-center transition-colors duration-[400ms] text-hkb-text-faded group-hover:text-white">
-                      {brand}
-                    </span>
-                  </div>
-                ))}
-              </div>
+      {/* ── Section label ────────────────────────────────────────────────── */}
+      <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-10 md:mb-14">
+        Our Managed Portfolio
+      </p>
+
+      {/* ── Hospitality header — mirrors PropertySection style ────────────── */}
+      <div className="flex items-start gap-6 lg:gap-10 mb-10 md:mb-14 pb-8 md:pb-10 border-b border-hkb-white/[0.12]">
+        <span
+          className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-[1] flex-shrink-0"
+          style={{ color: 'rgba(197, 160, 89, 0.70)' }}
+          aria-hidden="true"
+        >
+          01
+        </span>
+        <div className="pt-3">
+          <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.25em] mb-3">
+            Hospitality
+          </p>
+          <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-[#F5F5F5]">
+            Hospitality Portfolio
+          </h2>
+          <p className="font-sans font-normal text-[16px] leading-[1.6] text-hkb-text-body mt-3 max-w-[500px]">
+            A diversified collection of select-service and full-service hotel assets across high-traffic transit and business corridors.
+          </p>
+        </div>
+      </div>
+
+      {/* ── Brand logo categories ─────────────────────────────────────────── */}
+      {BRAND_CATEGORIES.map((cat, catIdx) => (
+        <div key={cat.title}>
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-20 items-start">
+
+            {/* Category header */}
+            <div className="lg:sticky lg:top-[120px]">
+              <h3 className="font-display font-bold italic text-[26px] md:text-[30px] lg:text-[32px] leading-[1.3] text-[#F5F5F5] mb-4">
+                {cat.title}
+              </h3>
+              <p className="font-sans font-normal text-[14px] tracking-[0.04em] mb-6" style={{ color: 'rgba(255,255,255,0.35)' }}>
+                {cat.count}
+              </p>
+              <div className="w-12 h-px" style={{ background: 'rgba(255,255,255,0.15)' }} />
             </div>
 
-            {/* Section divider — not after last item */}
-            {catIdx < BRAND_CATEGORIES.length - 1 && (
-              <div className="w-full h-px bg-hkb-border-divider my-[60px] md:my-[80px] lg:my-[100px]" />
-            )}
+            {/* Logo grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
+              {cat.brands.map((brand) => (
+                <div
+                  key={brand.name}
+                  className="group relative aspect-square bg-white p-5 transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+                >
+                  <Image
+                    src={brand.src}
+                    alt={`${brand.name} logo`}
+                    fill
+                    className="object-contain p-5 transition-opacity duration-[400ms] group-hover:opacity-80"
+                  />
+                </div>
+              ))}
+            </div>
+
           </div>
-        ))}
-      </section>
-    </ScrollReveal>
+
+          {catIdx < BRAND_CATEGORIES.length - 1 && (
+            <div className="w-full h-px bg-hkb-border-divider my-[60px] md:my-[80px] lg:my-[100px]" />
+          )}
+        </div>
+      ))}
+    </section>
   );
 }

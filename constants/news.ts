@@ -1,4 +1,4 @@
-export type NewsCategory = 'All' | 'Transactions' | 'Acquisitions' | 'Recognition' | 'Operations' | 'Capital';
+export type NewsCategory = 'All' | 'Acquisitions' | 'Recognition' | 'Operations' | 'Capital';
 
 export type BodyBlock =
   | { type: 'lead'; text: string }
@@ -226,7 +226,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     headline: '$42M Disposition of Nashville Courtyard Asset',
     date: 'Sep 2025',
     publishedDate: 'September 22, 2025',
-    category: 'Transactions',
+    category: 'Capital',
     byline: 'HKB Capital Markets',
     readingTime: '3 min read',
     summary:
@@ -290,7 +290,6 @@ export const NEWS_ARTICLES: NewsArticle[] = [
 
 export const NEWS_FILTERS: { label: string; value: NewsCategory }[] = [
   { label: 'All', value: 'All' },
-  { label: 'Transactions', value: 'Transactions' },
   { label: 'Acquisitions', value: 'Acquisitions' },
   { label: 'Recognition', value: 'Recognition' },
   { label: 'Operations', value: 'Operations' },

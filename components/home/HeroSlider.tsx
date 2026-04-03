@@ -6,24 +6,19 @@ import Link from "next/link";
 
 const SLIDES = [
   {
-    property: "HYATT PLACE | ATLANTA, GA",
-    src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85",
-    alt: "Hyatt Place — Atlanta, GA",
+    property: "HYATT PLACE | ALPHARETTA, GA",
+    src: "/portfolio/hyatt.webp",
+    alt: "Hyatt Place — Alpharetta, GA",
   },
   {
-    property: "MARRIOTT COURTYARD | NASHVILLE, TN",
-    src: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85",
-    alt: "Marriott Courtyard — Nashville, TN",
+    property: "Holiday Inn | MIAMI, FL",
+    src: "/portfolio/holiday-inn.jpeg",
+    alt: "Holiday Inn — Miami, FL",
   },
   {
-    property: "HILTON GARDEN INN | AUSTIN, TX",
-    src: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1600&q=85",
-    alt: "Hilton Garden Inn — Austin, TX",
-  },
-  {
-    property: "HAMPTON INN | CHARLOTTE, NC",
-    src: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1600&q=85",
-    alt: "Hampton Inn — Charlotte, NC",
+    property: "Radisson Hotel | CLARKSVILLE, IN",
+    src: "/portfolio/radisson.webp",
+    alt: "Radisson Hotel — Clarksville, IN",
   },
 ];
 
@@ -83,7 +78,9 @@ export default function HeroSlider() {
     const el = sectionRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([entry]) => { isVisibleRef.current = entry.isIntersecting; },
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
       { threshold: 0.1 },
     );
     io.observe(el);
@@ -103,14 +100,22 @@ export default function HeroSlider() {
     [current],
   );
 
+  /*
+   * OPTIMIZATION — Gate auto-advance behind deferredReady.
+   * Starting the interval immediately on mount means the first tick can fire
+   * while the browser is still decoding images and committing the first paint.
+   * By waiting for deferredReady (two rAF frames after mount), we ensure the
+   * interval never competes with the initial render work on the main thread.
+   */
   useEffect(() => {
+    if (!deferredReady) return;
     const timer = setInterval(() => {
       if (isVisibleRef.current) {
         goToSlide((current + 1) % SLIDES.length);
       }
     }, 5000);
     return () => clearInterval(timer);
-  }, [current, goToSlide]);
+  }, [current, goToSlide, deferredReady]);
 
   return (
     /*
@@ -137,13 +142,16 @@ export default function HeroSlider() {
               style={{
                 opacity: i === current ? 1 : 0,
                 /*
-                 * OPTIMIZATION 4 — Pre-promote slide layers to the GPU.
-                 * will-change: opacity tells the compositor to promote this
-                 * element to its own layer before the first transition fires.
-                 * Without this, the browser lazily promotes on first transition,
-                 * causing a one-frame stutter ("layer promotion jank").
+                 * Scoped will-change: only the active slide holds a GPU layer.
+                 * Idle slides revert to "auto" to reclaim compositor memory.
                  */
-                willChange: "opacity",
+                willChange: i === current ? "opacity" : "auto",
+                /*
+                 * Inactive slides are opacity:0 but without pointerEvents:none
+                 * they still participate in hit-testing, forcing the browser to
+                 * walk all stacked absolute layers on every scroll/touch event.
+                 */
+                pointerEvents: i === current ? "auto" : "none",
               }}
             >
               {/*
@@ -177,20 +185,12 @@ export default function HeroSlider() {
                   alt={slide.alt}
                   fill
                   priority={i === 0}
+                  decoding={i === 0 ? "sync" : "async"}
                   sizes="100vw"
                   className="object-cover object-center"
                 />
               </div>
 
-              {/*
-               * OPTIMIZATION 7 — Remove mix-blend-mode: multiply.
-               * The previous overlay used bg-hkb-black + opacity-45 +
-               * mix-blend-multiply. blend-mode forces a software compositing
-               * pass on every frame — the GPU cannot handle the blend
-               * independently and must read back the underlying pixels.
-               * A direct rgba background achieves the same visual result
-               * and is composited entirely on the GPU.
-               */}
               <div className="absolute inset-0 bg-[rgba(5,5,5,0.45)] z-[1]" />
             </div>
           );
@@ -198,17 +198,22 @@ export default function HeroSlider() {
       </div>
 
       {/* Gradient overlay */}
-      <div className="absolute inset-0 z-[2] hkb-hero-gradient pointer-events-none" />
+      <div
+        className="absolute inset-0 z-[2] hkb-hero-gradient pointer-events-none transform-gpu"
+        style={{ willChange: "transform" }}
+      />
 
       {/* ── Hero content ──────────────────────────────────────────────── */}
-      <div className="relative z-[3] flex-1 min-h-[440px] flex flex-col justify-center px-6 md:px-12 lg:px-[120px] pt-[90px] md:pt-[110px] lg:pt-[120px] pb-14 lg:pb-16">
-
+      <div
+        className="relative z-[3] flex-1 min-h-[440px] flex flex-col justify-center px-6 md:px-12 lg:px-12 xl:px-[120px] pt-[90px] md:pt-[110px] lg:pt-[120px] pb-14 lg:pb-16 transform-gpu"
+        style={{ willChange: "transform" }}
+      >
         <div
           className="w-12 h-[2px] bg-hkb-gold mb-6 lg:mb-8 animate-line-reveal origin-left"
           style={{ animationDelay: "0.6s" }}
         />
         <h1
-          className="font-display font-bold text-[36px] md:text-[52px] lg:text-[64px] leading-[1.12] tracking-[-0.02em] text-white max-w-[720px] mb-5 lg:mb-7 animate-fade-up"
+          className="font-display font-bold text-[36px] md:text-[52px] lg:text-[64px] leading-[1.12] tracking-[-0.02em] text-hkb-white max-w-[720px] mb-5 lg:mb-7 animate-fade-up"
           style={{ animationDelay: "0.8s" }}
         >
           A Fully Integrated Hospitality Investment &amp; Management Company
@@ -219,9 +224,10 @@ export default function HeroSlider() {
         >
           HKB is dedicated to growing property value through the art of
           hospitality. With a diverse portfolio of over 4,500 rooms across the
-          United States, we unite high industry standards with proven technology,
-          strategic investments and a personal touch to create exceptional
-          experiences for our guests and durable returns for our stakeholders.
+          United States, we unite high industry standards with proven
+          technology, strategic investments and a personal touch to create
+          exceptional experiences for our guests and durable returns for our
+          stakeholders.
         </p>
         <div
           className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start sm:items-center animate-fade-up"
@@ -235,7 +241,7 @@ export default function HeroSlider() {
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center min-h-[44px] px-7 lg:px-9 py-3 lg:py-4 font-sans font-medium text-[14px] lg:text-[15px] tracking-[0.02em] text-white bg-transparent border border-white transition-all duration-[350ms] hover:bg-white/[0.08] hover:-translate-y-0.5 hover:shadow-white-hover"
+            className="inline-flex items-center justify-center min-h-[44px] px-7 lg:px-9 py-3 lg:py-4 font-sans font-medium text-[14px] lg:text-[15px] tracking-[0.02em] text-hkb-white bg-transparent border border-white transition-all duration-[350ms] hover:bg-white/[0.08] hover:-translate-y-0.5 hover:shadow-white-hover"
           >
             Partner With Us
           </Link>
@@ -261,19 +267,18 @@ export default function HeroSlider() {
         </div>
 
         {/* Property label */}
-        <div
-          className="hidden lg:block absolute right-0 bottom-6 text-right transition-all duration-[400ms]"
-          style={{
-            opacity: labelVisible ? 1 : 0,
-            transform: labelVisible ? "translateY(0)" : "translateY(6px)",
-          }}
-        >
-          <div className="font-sans font-medium text-[14px] text-white uppercase tracking-[0.10em] whitespace-nowrap">
+        <div 
+  className="hidden lg:block absolute right-6 md:right-12 lg:right-12 xl:right-[120px] bottom-12 lg:bottom-16 text-right transition-all duration-[400ms]"
+  style={{
+    opacity: labelVisible ? 1 : 0,
+    transform: labelVisible ? "translateY(0)" : "translateY(6px)",
+  }}
+>
+          <div className="font-sans font-medium text-[14px] text-hkb-white uppercase tracking-[0.10em] whitespace-nowrap">
             {labelText}
           </div>
           <div className="w-10 h-[1px] bg-hkb-gold mt-2 ml-auto" />
         </div>
-
       </div>
 
       {/* ── Stats bar ─────────────────────────────────────────────────── */}
@@ -288,25 +293,25 @@ export default function HeroSlider() {
        * contrast level while being entirely GPU-composited.
        */}
       <div
-        className="relative z-[3] border-t border-white/[0.08] bg-[rgba(5,5,5,0.92)] animate-fade-up"
-        style={{ animationDelay: "1.9s" }}
+        className="relative z-[3] border-t border-white/8 bg-[rgba(5,5,5,0.92)] animate-fade-up"
+        style={{ animationDelay: "0.5s" }}
       >
-        <div className="px-6 md:px-12 lg:px-[120px]">
+        <div className="px-6 md:px-12 lg:px-12 xl:px-[120px]">
           <div className="flex flex-col lg:flex-row">
             {STATS.map((stat, i) => (
               <div
                 key={stat.label}
-                className={`py-8 lg:py-10 flex-1 border-white/[0.08] border-b lg:border-b-0 last:border-b-0 ${
+                className={`py-8 lg:py-10 flex-1 border-white/8 border-b lg:border-b-0 last:border-b-0 ${
                   i !== STATS.length - 1 ? "lg:border-r" : ""
                 } ${i !== 0 ? "lg:pl-12" : ""} lg:pr-12 last:lg:pr-0`}
               >
                 <div className="font-display font-bold text-[28px] lg:text-[36px] text-hkb-gold mb-1 leading-tight">
                   {stat.number}
                 </div>
-                <div className="font-sans font-bold text-[12px] text-white uppercase tracking-[0.1em] mb-3">
+                <div className="font-sans font-bold text-[12px] text-hkb-white uppercase tracking-[0.1em] mb-3">
                   {stat.label}
                 </div>
-                <p className="font-sans font-normal text-[14px] leading-[1.6] text-white/60 max-w-[320px]">
+                <p className="font-sans font-normal text-[14px] leading-[1.6] text-hkb-white/60 max-w-[320px]">
                   {stat.description}
                 </p>
               </div>
@@ -314,7 +319,6 @@ export default function HeroSlider() {
           </div>
         </div>
       </div>
-
     </section>
   );
 }

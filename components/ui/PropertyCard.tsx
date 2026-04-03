@@ -24,14 +24,21 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,5,5,0.4)] to-transparent pointer-events-none transition-opacity duration-[400ms] group-hover:opacity-60" />
 
         {/* Status tag */}
+        {/*
+         * backdrop-blur-[6px] was removed — it forces the browser to
+         * rasterize everything behind the element and run a Gaussian blur
+         * pass in software. On a grid of cards this is N blur passes per
+         * frame. A high-opacity solid bg is visually identical at this size
+         * and composites entirely on the GPU.
+         */}
         <div
-          className={`absolute top-4 right-4 z-[2] w-[60px] h-6 flex items-center justify-center backdrop-blur-[6px] ${
-            isActive ? 'bg-[rgba(197,160,89,0.85)]' : 'bg-[rgba(5,5,5,0.80)]'
+          className={`absolute top-4 right-4 z-[2] w-[60px] h-6 flex items-center justify-center ${
+            isActive ? 'bg-[rgba(197,160,89,0.92)]' : 'bg-[rgba(5,5,5,0.88)]'
           }`}
         >
           <span
             className={`font-sans font-bold text-[10px] uppercase tracking-[0.12em] ${
-              isActive ? 'text-black' : 'text-white'
+              isActive ? 'text-black' : 'text-hkb-white'
             }`}
           >
             {status}
@@ -42,19 +49,13 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
       {/* Body */}
       <div className="pt-6 pb-2 flex justify-between items-end">
         <div>
-          <p className="font-display font-bold text-[22px] leading-[1.3] text-white mb-1.5 transition-colors duration-300 group-hover:text-[#F0F0F0]">
+          <p className="font-display font-bold text-[22px] leading-[1.3] text-hkb-white mb-1.5 transition-colors duration-300 group-hover:text-[#F0F0F0]">
             {name}
           </p>
           <p className="font-sans font-normal text-[12px] text-hkb-text-body uppercase tracking-[0.06em]">
             {location}
           </p>
         </div>
-        <Link
-          href={href}
-          className="flex-shrink-0 inline-flex items-center gap-1.5 font-sans font-bold text-[10px] uppercase tracking-[0.08em] pb-1 no-underline transition-colors duration-[350ms] text-hkb-text-ghost group-hover:text-hkb-gold"
-        >
-          Learn More +
-        </Link>
       </div>
 
       {/* Gold accent line — scaleX reveal on hover */}

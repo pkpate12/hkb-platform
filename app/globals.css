@@ -3,82 +3,118 @@
 @theme inline {
   /* ── Fonts ─────────────────────────────────────────── */
   --font-display: var(--font-playfair-display), Georgia, serif;
-  --font-sans:    var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 
   /* ── Background colors ──────────────────────────────── */
-  --color-hkb-black:        #050505;
-  --color-hkb-bg-card:      #121212;
-  --color-hkb-bg-elevated:  #0B0C10;
-  --color-hkb-bg-hover:     #0A111F;
+  --color-hkb-black: #050505;
+  --color-hkb-bg-card: #121212;
+  --color-hkb-bg-elevated: #0b0c10;
+  --color-hkb-bg-hover: #0a111f;
 
   /* ── Gold brand colors ──────────────────────────────── */
-  --color-hkb-gold:         #C5A059;
-  --color-hkb-gold-hover:   #D4B06A;
-  --color-hkb-gold-error:   #D4A054;
+  --color-hkb-gold: #c5a059;
+  --color-hkb-gold-hover: #d4b06a;
+  --color-hkb-gold-error: #d4a054;
+
+  /* ── White ─────────────────────────────────────────── */
+  --color-hkb-white: #F5F5F5;
 
   /* ── Text colors ────────────────────────────────────── */
-  --color-hkb-text:         #FFFFFF;
-  --color-hkb-text-body:    #94A3B8;
-  --color-hkb-text-muted:   rgba(255, 255, 255, 0.60);
-  --color-hkb-text-dim:     rgba(255, 255, 255, 0.50);
-  --color-hkb-text-faded:   rgba(255, 255, 255, 0.40);
-  --color-hkb-text-ghost:   rgba(255, 255, 255, 0.35);
-  --color-hkb-text-whisper: rgba(255, 255, 255, 0.30);
+  --color-hkb-text: #F5F5F5;
+  --color-hkb-text-body: #94a3b8;
+  --color-hkb-text-muted: rgba(255, 255, 255, 0.6);
+  --color-hkb-text-dim: rgba(255, 255, 255, 0.5);
+  --color-hkb-text-faded: rgba(255, 255, 255, 0.4);
+  --color-hkb-text-ghost: rgba(255, 255, 255, 0.35);
+  --color-hkb-text-whisper: rgba(255, 255, 255, 0.3);
 
   /* ── Border colors ──────────────────────────────────── */
-  --color-hkb-border-subtle:  rgba(255, 255, 255, 0.08);
-  --color-hkb-border-divider: #1F2937;
-  --color-hkb-border-light:   rgba(255, 255, 255, 0.15);
+  --color-hkb-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-hkb-border-divider: #1f2937;
+  --color-hkb-border-light: rgba(255, 255, 255, 0.15);
 
   /* ── Spacing tokens ─────────────────────────────────── */
-  --spacing-page-margin:      120px;
-  --spacing-content-width:    1200px;
-  --spacing-section-top:      120px;
-  --spacing-section-bottom:   100px;
-  --spacing-section-gap:      64px;
-  --spacing-card-pad-x:       36px;
-  --spacing-card-pad-y:       40px;
-  --spacing-card-gap:         28px;
-  --spacing-row-height:       180px;
-  --spacing-row-pad-x:        40px;
-  --spacing-row-gap:          40px;
-  --spacing-nav-gap:          36px;
-  --spacing-form-field-gap:   44px;
-  --spacing-button-gap:       16px;
-  --spacing-stat-pad-x:       40px;
-  --spacing-stat-pad-y:       28px;
+  --spacing-page-margin: 120px;
+  --spacing-content-width: 1200px;
+  --spacing-section-top: 120px;
+  --spacing-section-bottom: 100px;
+  --spacing-section-gap: 64px;
+  --spacing-card-pad-x: 36px;
+  --spacing-card-pad-y: 40px;
+  --spacing-card-gap: 28px;
+  --spacing-row-height: 180px;
+  --spacing-row-pad-x: 40px;
+  --spacing-row-gap: 40px;
+  --spacing-nav-gap: 36px;
+  --spacing-form-field-gap: 44px;
+  --spacing-button-gap: 16px;
+  --spacing-stat-pad-x: 40px;
+  --spacing-stat-pad-y: 28px;
 
   /* ── Border widths ──────────────────────────────────── */
   --border-width-thin: 1px;
-  --border-width-bar:  2px;
-  --border-width-row:  3px;
+  --border-width-bar: 2px;
+  --border-width-row: 3px;
 
   /* ── Box shadows ────────────────────────────────────── */
-  --shadow-gold-hover:  0 8px 30px rgba(197, 160, 89, 0.25);
-  --shadow-gold-large:  0 16px 48px rgba(197, 160, 89, 0.30);
-  --shadow-gold-card:   0 16px 48px rgba(197, 160, 89, 0.08);
+  --shadow-gold-hover: 0 8px 30px rgba(197, 160, 89, 0.25);
+  --shadow-gold-large: 0 16px 48px rgba(197, 160, 89, 0.3);
+  --shadow-gold-card: 0 16px 48px rgba(197, 160, 89, 0.08);
   --shadow-white-hover: 0 8px 30px rgba(255, 255, 255, 0.06);
   --shadow-white-large: 0 12px 40px rgba(255, 255, 255, 0.06);
 
   /* ── Animations ─────────────────────────────────────── */
-  --animate-fade-up:    fadeUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  --animate-line-reveal: lineReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-  --animate-ken-burns:  kenBurns 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  --animate-fade-up: fadeUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  --animate-line-reveal: lineReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)
+    both;
+  --animate-ken-burns: kenBurns 8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes lineReveal {
-  from { opacity: 0; transform: scaleX(0); }
-  to   { opacity: 1; transform: scaleX(1); }
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
 }
 
 @keyframes kenBurns {
-  from { transform: scale(1); }
-  to   { transform: scale(1.06); }
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* ── Entrance animation GPU hints ──────────────────────────── */
+/* Pre-promote elements that use the fadeUp / lineReveal / kenBurns animations
+   to their own compositor layers before the first frame fires, preventing
+   layer promotion jank on the first keyframe tick. */
+.animate-fade-up,
+.animate-line-reveal,
+.animate-ken-burns {
+  will-change: transform, opacity;
+}
+
+/* Delay Ken Burns so the browser finishes the initial paint
+   before the transform starts moving. */
+.animate-ken-burns {
+  animation-delay: 400ms;
 }
 
 /* ── Base ───────────────────────────────────────────────── */
@@ -97,13 +133,22 @@ body {
   background-color: var(--color-hkb-black);
   color: var(--color-hkb-text);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  /*
+   * overflow-x: hidden on <body> is a known Chrome scroll-anchoring trigger.
+   * Chrome treats body as the scroll container when this is set, which
+   * interferes with the native scroll compositor and can cause the 2-second
+   * "stuck" scroll symptom on mount. Each <main> already applies
+   * overflow-x: hidden directly, so this body rule is redundant.
+   */
 }
 
 /* ── Scroll reveal ──────────────────────────────────────── */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
+  /* Pre-promote to a compositor layer so the opacity + transform transition
+     runs entirely on the GPU and doesn't cause a main-thread paint. */
+  will-change: transform, opacity;
   transition:
     opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
     transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -111,23 +156,32 @@ body {
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+  /* Reset after the one-shot transition so the browser reclaims the layer. */
+  will-change: auto;
 }
 
 /* ── Map dot pulse ──────────────────────────────────────── */
 @keyframes dotPulse {
-  0%, 100% { transform: scale(1);   opacity: 0.6; }
-  50%       { transform: scale(1.8); opacity: 0;   }
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
 }
 
 /* ── Hero gradient overlay ──────────────────────────────── */
 .hkb-hero-gradient {
   background: linear-gradient(
     to top,
-    rgba(5, 5, 5, 1.0)  0%,
+    rgba(5, 5, 5, 1) 0%,
     rgba(5, 5, 5, 0.85) 25%,
     rgba(5, 5, 5, 0.55) 50%,
     rgba(5, 5, 5, 0.35) 75%,
-    rgba(5, 5, 5, 0.20) 100%
+    rgba(5, 5, 5, 0.2) 100%
   );
 }
 
@@ -136,7 +190,7 @@ body {
   position: relative;
 }
 .ecosystem-row::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0;
@@ -157,7 +211,7 @@ body {
   overflow: hidden;
 }
 .news-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -172,22 +226,101 @@ body {
   transform: scaleX(1);
 }
 
+/* ── Scroll-driven reveal (no JS needed) ────────────────── */
+/*
+ * Default: visible. The animation progressively enhances on browsers that
+ * support scroll-driven animations (Chromium 115+, Firefox 110+). Without the
+ * @supports guard, unsupported browsers (Safari < 18) would leave content
+ * permanently invisible at opacity: 0.
+ */
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    view-timeline-name: --revealing;
+    view-timeline-axis: block;
+    animation: linear reveal-anim both;
+    animation-timeline: --revealing;
+    animation-range: entry 10% cover 30%;
+  }
+}
+
+@keyframes reveal-anim {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Keyframe reveal (no transitionend overhead) ────────── */
+/*
+ * .reveal-in uses a CSS @keyframes animation — NOT a CSS transition.
+ * Transitions fire transitionend events back to the main thread for every
+ * animating element, generating ~145ms of serialised JS callbacks per
+ * scroll. Animations run entirely on the compositor and produce no
+ * transitionend events at all.
+ *
+ * Default state: fully visible (Safari / unsupported browsers fallback).
+ * The scroll-driven enhancement only activates inside @supports.
+ */
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .reveal-in {
+    opacity: 0;
+    transform: translateY(24px);
+    will-change: opacity, transform;
+    view-timeline-name: --reveal-in;
+    view-timeline-axis: block;
+    animation: revealIn 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    animation-timeline: --reveal-in;
+    animation-range: entry 5% cover 25%;
+  }
+}
+
+@keyframes revealIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ── Contact hook: ambient gold glow ────────────────────── */
 .hkb-hook-glow::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 600px;
   height: 400px;
-  background: radial-gradient(ellipse, rgba(197, 160, 89, 0.06) 0%, transparent 70%);
+  background: radial-gradient(
+    ellipse,
+    rgba(197, 160, 89, 0.06) 0%,
+    transparent 70%
+  );
   pointer-events: none;
 }
 
 /* ── Leadership image: right-edge fade ──────────────────── */
 .leadership-img-col::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   right: 0;
@@ -201,7 +334,7 @@ body {
   position: relative;
 }
 .portfolio-tab::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 50%;
@@ -231,7 +364,7 @@ body {
   overflow: hidden;
 }
 .hkb-story-image::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -243,7 +376,7 @@ body {
   pointer-events: none;
 }
 .hkb-story-image::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   right: 0;
@@ -269,7 +402,7 @@ body {
 
 /* ── Team card: bottom photo gradient ───────────────────── */
 .hkb-team-photo::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;

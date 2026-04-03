@@ -2,18 +2,19 @@
 
 import { useState } from 'react';
 import NewsPageCard from '@/components/news/NewsPageCard';
-import { NEWS_ARTICLES, NEWS_FILTERS, type NewsCategory } from '@/constants/news';
+import { NEWS_FILTERS, type NewsCategory } from '@/constants/news';
+import type { SanityPost } from '@/lib/sanity.fetch';
 
-export default function NewsGrid() {
+export default function NewsGrid({ posts }: { posts: SanityPost[] }) {
   const [activeFilter, setActiveFilter] = useState<NewsCategory>('All');
 
   const filtered =
     activeFilter === 'All'
-      ? NEWS_ARTICLES
-      : NEWS_ARTICLES.filter((a) => a.category === activeFilter);
+      ? posts
+      : posts.filter((p) => p.category === activeFilter);
 
   return (
-    <section className="px-4 md:px-20 lg:px-[120px] pb-[80px] md:pb-[120px] lg:pb-[160px]">
+    <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pb-[80px] md:pb-[120px] lg:pb-[160px]">
       {/* Filter bar */}
       <div className="flex items-center justify-between border-b border-hkb-border-divider mb-14">
         <div className="flex gap-0 overflow-x-auto scrollbar-none">
@@ -24,7 +25,7 @@ export default function NewsGrid() {
                 key={f.value}
                 onClick={() => setActiveFilter(f.value)}
                 className={`relative font-sans font-bold text-[12px] uppercase tracking-[0.16em] px-5 lg:px-6 py-4 min-h-[44px] border-none bg-transparent cursor-pointer transition-colors duration-[350ms] whitespace-nowrap ${
-                  isActive ? 'text-white' : 'text-hkb-text-ghost hover:text-white/65'
+                  isActive ? 'text-hkb-white' : 'text-hkb-text-ghost hover:text-hkb-white/65'
                 }`}
               >
                 {f.label}
@@ -43,17 +44,13 @@ export default function NewsGrid() {
         </span>
       </div>
 
-      {/*
-        key={activeFilter} causes React to remount the grid on filter change,
-        which restarts the animate-fade-up CSS animation — no JS animation library needed.
-      */}
       <div
         key={activeFilter}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 animate-fade-up"
       >
-        {filtered.map((article) => (
-          <div key={article.id}>
-            <NewsPageCard article={article} />
+        {filtered.map((post) => (
+          <div key={post._id}>
+            <NewsPageCard article={post} />
           </div>
         ))}
       </div>

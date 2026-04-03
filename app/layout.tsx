@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import SiteShell from "@/components/layout/SiteShell";
 
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair-display",
@@ -16,7 +15,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "HKB Hotel Group",
-  description: "HKB Hotel Group — Defining Excellence in Hospitality Management & Development.",
+  description:
+    "HKB Hotel Group — Defining Excellence in Hospitality Management & Development.",
 };
 
 export default function RootLayout({
@@ -25,14 +25,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${playfairDisplay.variable} ${inter.variable}`}
-    >
+    <html lang="en" className={`${playfairDisplay.variable} ${inter.variable}`}>
       <body>
-        <Navbar />
-        {children}
-        <Footer />
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

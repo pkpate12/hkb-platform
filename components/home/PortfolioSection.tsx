@@ -6,36 +6,28 @@ import Link from "next/link";
 
 const PROPERTIES = [
   {
-    name: "The Ritz-Carlton Residences",
-    location: "Miami Beach, FL",
+    name: "Radisson Hotel Louisville North",
+    location: "Clarksville, IN",
     rooms: "245",
     year: "2019",
-    src: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=85",
+    src: "/portfolio/radisson.webp",
     alt: "Luxury hotel lobby",
   },
   {
-    name: "Oceana Beach Resort & Spa",
-    location: "Hilton Head, SC",
+    name: "Hyatt Place Atlanta/Alpharetta/North Point Mall",
+    location: "Alpharetta, GA",
     rooms: "380",
     year: "2021",
-    src: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1600&q=85",
+    src: "/portfolio/hyatt.webp",
     alt: "Tropical resort",
   },
   {
-    name: "Marriott Grand Ballroom",
-    location: "Nashville, TN",
+    name: "Wingate by Wyndham Atlanta Galleria/Ballpark",
+    location: "Atlanta, GA",
     rooms: "520",
     year: "2018",
-    src: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1600&q=85",
+    src: "/portfolio/wingate-wyndham.jpg",
     alt: "Full service hotel",
-  },
-  {
-    name: "Hyatt Place Downtown",
-    location: "Atlanta, GA",
-    rooms: "168",
-    year: "2022",
-    src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85",
-    alt: "Select service hotel",
   },
 ];
 
@@ -124,13 +116,13 @@ export default function PortfolioSection() {
       />
 
       {/* Content */}
-      <div className="relative z-[3] flex flex-col h-full px-6 md:px-12 lg:px-[120px] py-10 lg:py-[60px]">
+      <div className="relative z-[3] flex flex-col h-full px-6 md:px-12 lg:px-12 xl:px-[120px] py-10 lg:py-[60px]">
         {/* Header */}
         <div
           className={`flex flex-col gap-0 transition-all duration-[800ms] ${entered ? activeClass : enterClass}`}
           style={entered ? { animationDelay: "0.1s" } : undefined}
         >
-          <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-white mb-6">
+          <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-hkb-white mb-6">
             Portfolio Highlights
           </h2>
           <div className="w-full h-[1px] bg-hkb-border-light" />
@@ -143,8 +135,8 @@ export default function PortfolioSection() {
                   i === 0 ? "pl-0" : ""
                 } ${
                   i === active
-                    ? "text-white is-active"
-                    : "text-hkb-text-faded hover:text-white/70"
+                    ? "text-hkb-white is-active"
+                    : "text-hkb-text-faded hover:text-hkb-white/70"
                 }`}
               >
                 {tab}
@@ -160,7 +152,7 @@ export default function PortfolioSection() {
         >
           <Link
             href="/portfolio"
-            className="group inline-flex items-center justify-center gap-3 px-11 py-[18px] font-sans font-medium text-[15px] tracking-[0.04em] text-white bg-transparent border border-white no-underline transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)] hover:bg-white/[0.08] hover:-translate-y-0.5 hover:shadow-white-large"
+            className="group inline-flex items-center justify-center gap-3 px-11 py-[18px] font-sans font-medium text-[15px] tracking-[0.04em] text-hkb-white bg-transparent border border-white no-underline transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)] hover:bg-white/[0.08] hover:-translate-y-0.5 hover:shadow-white-large"
           >
             Learn More{" "}
             <span className="inline-block transition-transform duration-[350ms] group-hover:translate-x-1">
@@ -181,7 +173,7 @@ export default function PortfolioSection() {
               transform: propVisible ? "translateY(0)" : "translateY(8px)",
             }}
           >
-            <div className="font-display font-bold text-[24px] leading-[1.3] tracking-[-0.01em] text-white">
+            <div className="font-display font-bold text-[24px] leading-[1.3] tracking-[-0.01em] text-hkb-white">
               {propInfo.name}
             </div>
             <div className="font-sans font-normal text-[14px] text-hkb-text-dim uppercase tracking-[0.06em] mt-1.5">

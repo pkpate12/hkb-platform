@@ -1,0 +1,94 @@
+import type { PortableTextBlock } from '@portabletext/types';
+import { client } from './sanity.client';
+
+// ─── Shared post type ──────────────────────────────────────────────────────────
+export interface SanityPost {
+  _id: string;
+  title: string;
+  slug: string;
+  publishedDate: string;   // ISO date string "2026-02-01"
+  category: string;
+  excerpt: string;
+  readTime: number | null;
+  isFeatured: boolean;
+  image: {
+    asset: { _ref: string };
+    alt?: string;
+  } | null;
+  body: PortableTextBlock[] | null;
+}
+
+// ─── GROQ query ────────────────────────────────────────────────────────────────
+const POST_FIELDS = `
+  _id,
+  title,
+  "slug": slug.current,
+  publishedDate,
+  category,
+  excerpt,
+  readTime,
+  isFeatured,
+  body,
+  image {
+    asset,
+    alt
+  }
+`;
+
+// ─── Data fetchers ─────────────────────────────────────────────────────────────
+
+/**
+ * Fetch all posts ordered by publishedDate descending.
+ * Pass a limit to cap the result (e.g. 3 for the home-page preview).
+ * ISR: page re-validates every 60 seconds.
+ */
+/**
+ * Fetch the single most-recent post flagged isFeatured == true.
+ * Returns null when none are flagged so the UI can fall back gracefully.
+ */
+export async function getFeaturedPost(): Promise<SanityPost | null> {
+  const query = `*[_type == "post" && isFeatured == true] | order(publishedDate desc) [0] { ${POST_FIELDS} }`;
+  return client.fetch<SanityPost | null>(query, {}, { next: { revalidate: 60 } });
+}
+
+/**
+ * Fetch posts ordered by recency.
+ * Pass excludeId to omit a post already shown in the featured slot.
+ * Pass a limit to cap the result (e.g. 3 for the home-page preview).
+ */
+export async function getNews(limit?: number, excludeId?: string): Promise<SanityPost[]> {
+  const filter = excludeId
+    ? `*[_type == "post" && _id != $excludeId]`
+    : `*[_type == "post"]`;
+  const slice = limit ? `[0...${limit}]` : '';
+  const query = `${filter} | order(publishedDate desc) ${slice} { ${POST_FIELDS} }`;
+  const params = excludeId ? { excludeId } : {};
+  return client.fetch<SanityPost[]>(query, params, { next: { revalidate: 60 } });
+}
+
+/**
+ * Fetch the 3 most recent posts excluding the one currently being read.
+ */
+export async function getRelatedPosts(currentSlug: string): Promise<SanityPost[]> {
+  const query = `*[_type == "post" && slug.current != $currentSlug] | order(publishedDate desc) [0...3] { ${POST_FIELDS} }`;
+  return client.fetch<SanityPost[]>(query, { currentSlug }, { next: { revalidate: 60 } });
+}
+
+/**
+ * Fetch a single post by slug (for article pages).
+ * Returns null when not found so the page can call notFound().
+ */
+export async function getPost(slug: string): Promise<SanityPost | null> {
+  const query = `*[_type == "post" && slug.current == $slug][0] { ${POST_FIELDS} }`;
+  return client.fetch<SanityPost | null>(query, { slug }, { next: { revalidate: 60 } });
+}
+
+// ─── Date helper ──────────────────────────────────────────────────────────────
+
+/** Format ISO date "2026-02-01" → "Feb 2026" */
+export function formatPostDate(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-US', {
+    month: 'short',
+    year:  'numeric',
+  });
+}
