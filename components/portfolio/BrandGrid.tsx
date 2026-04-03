@@ -38,7 +38,7 @@ export default function BrandGrid() {
           <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8 lg:gap-20 items-start">
 
             {/* Category header */}
-            <div className="lg:sticky lg:top-[120px]">
+            <div className="lg:self-start">
               <h3 className="font-display font-bold italic text-[26px] md:text-[30px] lg:text-[32px] leading-[1.3] text-[#F5F5F5] mb-4">
                 {cat.title}
               </h3>
@@ -53,12 +53,13 @@ export default function BrandGrid() {
               {cat.brands.map((brand) => (
                 <div
                   key={brand.name}
-                  className="group relative aspect-square bg-white p-5 transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+                  className="group relative aspect-square bg-white p-5 transition-[transform,box-shadow] duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
                 >
                   <Image
                     src={brand.src}
                     alt={`${brand.name} logo`}
                     fill
+                    sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 160px"
                     className="object-contain p-5 transition-opacity duration-[400ms] group-hover:opacity-80"
                   />
                 </div>

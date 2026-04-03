@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import PortfolioHero from '@/components/portfolio/PortfolioHero';
 import BrandGrid from '@/components/portfolio/BrandGrid';
 import PropertyGrid from '@/components/portfolio/PropertyGrid';
-import InteractiveMap from '@/components/portfolio/InteractiveMap';
+import InteractiveMapClient from '@/components/portfolio/InteractiveMapClient';
 
 export const metadata: Metadata = {
   title: 'Portfolio — HKB Hotel Group',
@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <main className="bg-hkb-black overflow-x-hidden">
+      <main className="bg-hkb-black">
         <PortfolioHero />
         <BrandGrid />
         <PropertyGrid />
-        <InteractiveMap />
+        <InteractiveMapClient />
       </main>
     </>
   );

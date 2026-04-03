@@ -15,7 +15,7 @@ export default async function NewsPage() {
 
   return (
     <>
-      <main className="bg-hkb-black overflow-x-hidden">
+      <main className="bg-hkb-black">
         {/* Page header */}
         <section className="pt-[140px] md:pt-[180px] lg:pt-[220px] pb-12 lg:pb-16 text-center px-4 md:px-12 lg:px-12 xl:px-[120px]">
           <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-5">

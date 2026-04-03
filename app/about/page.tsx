@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <main className="bg-hkb-black overflow-x-hidden">
+      <main className="bg-hkb-black">
         <AboutHero />
         <OurStory />
         <CharitableSection />

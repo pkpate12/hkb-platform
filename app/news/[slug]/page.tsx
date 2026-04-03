@@ -48,7 +48,7 @@ export default async function ArticlePage({ params }: Props) {
       : null;
 
     return (
-      <main className="bg-[#050505] overflow-x-hidden pb-24">
+      <main className="bg-[#050505] pb-24">
 
         {/* ── Back button ──────────────────────────────────────────────── */}
         <div className="pt-[120px] md:pt-[140px] px-4 md:px-12 lg:px-12 xl:px-[120px] mb-10">
@@ -126,7 +126,7 @@ export default async function ArticlePage({ params }: Props) {
   if (!article) notFound();
 
   return (
-    <main className="bg-hkb-black overflow-x-hidden">
+    <main className="bg-hkb-black">
       <ArticleHero article={article} />
       <ArticleHeader article={article} />
       <ArticleBody article={article} />

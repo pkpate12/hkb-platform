@@ -102,12 +102,23 @@
 }
 
 /* ── Entrance animation GPU hints ──────────────────────────── */
-/* Pre-promote elements that use the fadeUp / lineReveal / kenBurns animations
-   to their own compositor layers before the first frame fires, preventing
-   layer promotion jank on the first keyframe tick. */
-.animate-fade-up,
-.animate-line-reveal,
-.animate-ken-burns {
+/*
+ * Blanket will-change removed. Applying will-change to every .animate-*
+ * element at CSS parse time forced the browser to promote ALL matching
+ * elements to compositor layers simultaneously during the initial Paint pass —
+ * even elements with 0.6-0.8s animation delays that won't move for a full
+ * second. This caused the GPU memory spike and "stuck" feeling on load.
+ *
+ * GPU promotion is now applied surgically:
+ *   - Ken Burns wrapper: inline willChange via PortfolioHero/HeroSlider style prop,
+ *     scoped only to the active slide (already implemented).
+ *   - Text animations: no explicit hint needed — opacity + transform run on
+ *     the compositor natively in all modern browsers without a will-change hint.
+ *
+ * Use .hkb-will-animate on a specific element when you need to explicitly
+ * request a compositor layer for an imminent animation.
+ */
+.hkb-will-animate {
   will-change: transform, opacity;
 }
 
@@ -134,12 +145,27 @@ body {
   color: var(--color-hkb-text);
   font-family: var(--font-sans);
   /*
-   * overflow-x: hidden on <body> is a known Chrome scroll-anchoring trigger.
-   * Chrome treats body as the scroll container when this is set, which
-   * interferes with the native scroll compositor and can cause the 2-second
-   * "stuck" scroll symptom on mount. Each <main> already applies
-   * overflow-x: hidden directly, so this body rule is redundant.
+   * overflow-x: clip — the single, correct place to prevent horizontal
+   * overflow for the entire document.
+   *
+   * WHY clip AND NOT hidden:
+   * `overflow-x: hidden` on any non-root element forces the CSS computed
+   * value of `overflow-y` from `visible` to `auto` (CSS spec §18.2). This
+   * silently promotes that element into a scroll container. Every
+   * `position: sticky` child, every `view-timeline` scroll-driven animation,
+   * and every IntersectionObserver then calculates relative to that container
+   * instead of the viewport — breaking the scroll pipeline and causing forced
+   * layout recalculation on every scroll frame.
+   *
+   * `overflow-x: clip` clips paint at the box boundary WITHOUT establishing
+   * a Block Formatting Context, WITHOUT forcing overflow-y to auto, and
+   * WITHOUT creating a scroll container. It is supported in all browsers
+   * shipped since 2022 (Chrome 90, Firefox 102, Safari 15.4).
+   *
+   * All `overflow-x-hidden` classes have been removed from <main> tags.
+   * Horizontal overflow is now controlled exclusively at this root level.
    */
+  overflow-x: clip;
 }
 
 /* ── Scroll reveal ──────────────────────────────────────── */

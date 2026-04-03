@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
-import { CAROUSEL_SLIDES } from '@/constants/properties';
+import { CAROUSEL_SLIDES } from '@/constants/carousel-slides';
 
 const INTERVAL = 6000;
 
@@ -12,17 +12,36 @@ export default function PortfolioHero() {
   const [labelVisible, setLabelVisible] = useState(true);
 
   /*
-   * Deferred slide rendering — identical pattern to HeroSlider.
-   * Only slide 0 is in the DOM on mount. Slides 1-4 are injected after two
-   * rAF frames so the first paint commits before any image-decode work starts.
+   * Deferred slide rendering.
+   * Only slide 0 is in the DOM on initial render. The remaining slides are
+   * injected after a 350ms setTimeout, which pushes the re-render past the
+   * ~280ms Evaluate Script + hydration window. The previous double-rAF approach
+   * fired at ~33ms, competing directly with React's hydration reconciler and
+   * causing the "stuck on load" symptom.
    */
   const [deferredReady, setDeferredReady] = useState(false);
   useEffect(() => {
-    let raf: number;
-    raf = requestAnimationFrame(() => {
-      raf = requestAnimationFrame(() => setDeferredReady(true));
-    });
-    return () => cancelAnimationFrame(raf);
+    const id = setTimeout(() => setDeferredReady(true), 350);
+    return () => clearTimeout(id);
+  }, []);
+
+  /*
+   * GPU texture flush via render-tree eviction.
+   * `prev` tracks the slide that just left the active position. It stays in
+   * the render tree long enough for the 1200ms opacity cross-fade to complete,
+   * then gets evicted (set to null). All other slides are returned as `null`
+   * from the map — they are completely absent from the render tree, freeing
+   * both the decoded image bitmap in RAM and any GPU compositor texture that
+   * the browser may have allocated for the layer.
+   *
+   * Without this, all three slides remain in the DOM at opacity:0 indefinitely,
+   * holding rasterized GPU textures even though they are invisible. On devices
+   * with limited VRAM this stalls the compositor and contributes to frame drops.
+   */
+  const [prev, setPrev] = useState<number | null>(null);
+  const prevTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (prevTimerRef.current !== null) clearTimeout(prevTimerRef.current);
   }, []);
 
   /*
@@ -47,6 +66,12 @@ export default function PortfolioHero() {
       const next = (index + CAROUSEL_SLIDES.length) % CAROUSEL_SLIDES.length;
       if (next === current) return;
       setLabelVisible(false);
+      // Hold the outgoing slide in the render tree for the duration of the
+      // cross-fade (1200ms) plus the 350ms label-fade head start = 1550ms.
+      // A 50ms buffer gives the transition time to fully resolve before eviction.
+      setPrev(current);
+      if (prevTimerRef.current !== null) clearTimeout(prevTimerRef.current);
+      prevTimerRef.current = setTimeout(() => setPrev(null), 1600);
       setTimeout(() => {
         setCurrent(next);
         setLabelText(CAROUSEL_SLIDES[next].label);
@@ -76,7 +101,12 @@ export default function PortfolioHero() {
     >
       {/* Slides */}
       {CAROUSEL_SLIDES.map((slide, i) => {
-        if (i !== 0 && !deferredReady) return null;
+        // Pre-hydration: only slide 0 is in the DOM.
+        if (!deferredReady && i !== 0) return null;
+        // Post-hydration: only the active slide and the outgoing slide (prev)
+        // are rendered. Every other slide is evicted from the render tree,
+        // releasing its GPU texture and decoded image bitmap.
+        if (deferredReady && i !== current && i !== prev) return null;
 
         return (
           <div

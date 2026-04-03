@@ -20,7 +20,17 @@ export default function Navbar() {
   const dropdownRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      // Functional updater: returns the current value unchanged when the
+      // threshold hasn't flipped. React treats an identical reference return
+      // as a bail-out — no re-render is scheduled, no virtual-DOM diff runs.
+      // Without this guard, every scroll event past 20px queued a Navbar
+      // re-render even when isScrolled was already true.
+      setIsScrolled((prev) => {
+        const next = window.scrollY > 20;
+        return next === prev ? prev : next;
+      });
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);

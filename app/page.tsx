@@ -7,7 +7,7 @@ import ContactHook from '@/components/effects/ContactHook';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-hkb-black overflow-x-hidden">
+    <main className="min-h-screen bg-hkb-black">
       <HeroSlider />
       <EcosystemSection />
       <PortfolioSection />

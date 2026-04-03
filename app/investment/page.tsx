@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function InvestmentPage() {
   return (
-    <main className="bg-hkb-black min-h-screen overflow-x-hidden">
+    <main className="bg-hkb-black min-h-screen">
       {/* 01 — Hero */}
       <InvestmentHero />
 

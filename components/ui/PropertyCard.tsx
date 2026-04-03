@@ -17,6 +17,7 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
           src={src}
           alt={alt}
           fill
+          sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 560px"
           className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.05]"
         />
 
