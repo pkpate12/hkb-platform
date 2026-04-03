@@ -41,8 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 # AI & Personal Documentation
-claude.md
-claude_memory/
-agents.md
-designsystem.md
+# AI and Design System Docs
+[Cc]laude.md
+[Cc]laude_[Mm][Ee][Mm][Oo]/
+[Aa]gents.md
+[Dd]esignsystem.md
 .claudememory
