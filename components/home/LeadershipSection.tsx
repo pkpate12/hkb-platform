@@ -17,11 +17,6 @@ export default function LeadershipSection({
   ctaHref = "/about",
 }: Props) {
   return (
-    /*
-     * reveal-on-scroll — CSS View Timeline, zero JS hydration cost.
-     * Replaces the previous <ScrollReveal> wrapper which spawned an
-     * IntersectionObserver on mount and added a client-boundary cost.
-     */
     <section className="reveal-on-scroll w-full bg-hkb-black grid grid-cols-1 lg:grid-cols-2 min-h-[500px] lg:min-h-[700px]">
       {/* Left: B&W headshot */}
       <div className="leadership-img-col flex items-center justify-center bg-hkb-black h-[500px] lg:h-auto overflow-hidden p-8">

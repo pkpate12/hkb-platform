@@ -5,7 +5,9 @@
       "Bash(npx tsc:*)",
       "Bash(node:*)",
       "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(list\\(d.get\\('exports',{}\\).keys\\(\\)\\), indent=2\\)\\)\")",
-      "Bash(find .:*)"
+      "Bash(find .:*)",
+      "Bash([ ! -f components/effects/ScrollReveal.tsx ])",
+      "Bash([ ! -f components/investment/PlatformRows.tsx ])"
     ]
   }
 }

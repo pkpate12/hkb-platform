@@ -101,27 +101,6 @@
   }
 }
 
-/* ── Entrance animation GPU hints ──────────────────────────── */
-/*
- * Blanket will-change removed. Applying will-change to every .animate-*
- * element at CSS parse time forced the browser to promote ALL matching
- * elements to compositor layers simultaneously during the initial Paint pass —
- * even elements with 0.6-0.8s animation delays that won't move for a full
- * second. This caused the GPU memory spike and "stuck" feeling on load.
- *
- * GPU promotion is now applied surgically:
- *   - Ken Burns wrapper: inline willChange via PortfolioHero/HeroSlider style prop,
- *     scoped only to the active slide (already implemented).
- *   - Text animations: no explicit hint needed — opacity + transform run on
- *     the compositor natively in all modern browsers without a will-change hint.
- *
- * Use .hkb-will-animate on a specific element when you need to explicitly
- * request a compositor layer for an imminent animation.
- */
-.hkb-will-animate {
-  will-change: transform, opacity;
-}
-
 /* Delay Ken Burns so the browser finishes the initial paint
    before the transform starts moving. */
 .animate-ken-burns {
@@ -168,37 +147,6 @@ body {
   overflow-x: clip;
 }
 
-/* ── Scroll reveal ──────────────────────────────────────── */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  /* Pre-promote to a compositor layer so the opacity + transform transition
-     runs entirely on the GPU and doesn't cause a main-thread paint. */
-  will-change: transform, opacity;
-  transition:
-    opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  /* Reset after the one-shot transition so the browser reclaims the layer. */
-  will-change: auto;
-}
-
-/* ── Map dot pulse ──────────────────────────────────────── */
-@keyframes dotPulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  50% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-}
-
 /* ── Hero gradient overlay ──────────────────────────────── */
 .hkb-hero-gradient {
   background: linear-gradient(
@@ -229,27 +177,6 @@ body {
 }
 .ecosystem-row:hover::before {
   transform: scaleY(1);
-}
-
-/* ── News card: gold top-accent line on hover ───────────── */
-.news-card {
-  position: relative;
-  overflow: hidden;
-}
-.news-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--color-hkb-gold);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.news-card:hover::before {
-  transform: scaleX(1);
 }
 
 /* ── Scroll-driven reveal (no JS needed) ────────────────── */
