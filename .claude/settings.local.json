@@ -21,7 +21,8 @@
       "Bash(xargs -0 sed -i '' -e 's/pt-\\\\[40px\\\\]/pt-10/g' -e 's/pt-\\\\[60px\\\\]/pt-15/g' -e 's/pt-\\\\[220px\\\\]/pt-55/g' -e 's/py-\\\\[120px\\\\]/py-30/g' -e 's/pb-\\\\[120px\\\\]/pb-30/g' -e 's/mb-\\\\[120px\\\\]/mb-30/g' -e 's/mt-\\\\[120px\\\\]/mt-30/g')",
       "Bash(grep -n \"viewportFit\" node_modules/next-sanity/dist/*.d.ts)",
       "Bash(npx --yes tsx -e \"import { viewport } from 'next-sanity/studio'; console.log\\(viewport\\);\")",
-      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['version']\\)\")"
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['version']\\)\")",
+      "Bash(ls:*)"
     ]
   }
 }
