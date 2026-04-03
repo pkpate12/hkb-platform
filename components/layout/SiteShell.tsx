@@ -3,16 +3,22 @@
 import { usePathname } from 'next/navigation';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import type { Domain } from '@/lib/logo';
 
-export default function SiteShell({ children }: { children: React.ReactNode }) {
+interface Props {
+  children: React.ReactNode;
+  domain: Domain;
+}
+
+export default function SiteShell({ children, domain }: Props) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
 
   return (
     <>
-      {!isAdmin && <Navbar />}
+      {!isAdmin && <Navbar domain={domain} />}
       {children}
-      {!isAdmin && <Footer />}
+      {!isAdmin && <Footer domain={domain} />}
     </>
   );
 }

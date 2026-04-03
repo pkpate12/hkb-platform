@@ -4,14 +4,42 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
+import { getLogoConfig } from "@/lib/logo";
+import type { Domain } from "@/lib/logo";
 
-const ECOSYSTEM_ITEMS = [
-  { label: "HKB Investments", href: "/investment" },
-  { label: "HKB Capital", href: "/capital" },
-  { label: "HKB Ventures", href: "/ventures" },
+/**
+ * Ecosystem dropdown items are domain-aware.
+ *
+ * On hkbhotelgroup.com  — first link crosses to hkbinvestments.com (absolute).
+ * On hkbinvestments.com — first link crosses to hkbhotelgroup.com (absolute).
+ * Relative links (/ventures, /capital) work identically on both domains.
+ *
+ * `external: true` causes the link to render as a plain <a> tag so the
+ * browser performs a full navigation instead of a client-side SPA transition,
+ * which would fail silently for cross-origin URLs.
+ *
+ * Localhost testing: add ?domain=investment to the URL to simulate the
+ * investment domain and verify the correct item set renders.
+ */
+type EcosystemItem = { label: string; href: string; external?: true };
+
+const HOTEL_ECOSYSTEM: EcosystemItem[] = [
+  { label: "HKB Investments", href: "https://hkbinvestments.com", external: true },
+  { label: "HKB Ventures",    href: "/ventures" },
+  { label: "HKB Capital",     href: "/capital"  },
 ];
 
-export default function Navbar() {
+const INVESTMENT_ECOSYSTEM: EcosystemItem[] = [
+  { label: "HKB Hotel Group", href: "https://hkbhotelgroup.com", external: true },
+  { label: "HKB Ventures",    href: "/ventures" },
+  { label: "HKB Capital",     href: "/capital"  },
+];
+
+interface NavbarProps {
+  domain: Domain;
+}
+
+export default function Navbar({ domain }: NavbarProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [investmentOpen, setInvestmentOpen] = useState(false);
@@ -19,13 +47,12 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const dropdownRef = useRef<HTMLLIElement>(null);
 
+  // Logo: path-based override (Level 1) takes priority over domain (Level 2).
+  // Both pathname and domain are available at first render — no flicker.
+  const logo = getLogoConfig(pathname ?? '/', domain);
+
   useEffect(() => {
     const onScroll = () => {
-      // Functional updater: returns the current value unchanged when the
-      // threshold hasn't flipped. React treats an identical reference return
-      // as a bail-out — no re-render is scheduled, no virtual-DOM diff runs.
-      // Without this guard, every scroll event past 20px queued a Navbar
-      // re-render even when isScrolled was already true.
       setIsScrolled((prev) => {
         const next = window.scrollY > 20;
         return next === prev ? prev : next;
@@ -79,6 +106,10 @@ export default function Navbar() {
     }`;
   };
 
+  // Active ecosystem item set — driven by the server-resolved domain prop.
+  // No useEffect needed: domain is known before the first render.
+  const ecosystemItems = domain === 'investment' ? INVESTMENT_ECOSYSTEM : HOTEL_ECOSYSTEM;
+
   return (
     <>
       {/* Main Nav */}
@@ -89,15 +120,15 @@ export default function Navbar() {
             : "bg-transparent border-b border-transparent py-6"
         }`}
       >
-        {/* Logo */}
+        {/* Logo — resolves via hierarchy: path override → domain → default */}
         <Link
           href="/"
           className="relative shrink-0 block h-14 w-[160px]"
-          aria-label="HKB Investment Group — Home"
+          aria-label={`${logo.alt} — Home`}
         >
           <Image
-            src="/logo.png"
-            alt="HKB Investment Group"
+            src={logo.src}
+            alt={logo.alt}
             fill
             priority
             className="object-contain object-left"
@@ -154,15 +185,25 @@ export default function Navbar() {
               }`}
             >
               <div className="bg-[rgba(5,5,5,0.98)] border border-white/10 py-2 shadow-2xl backdrop-blur-md">
-                {ECOSYSTEM_ITEMS.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="block px-6 py-4 font-sans text-[12px] uppercase tracking-[0.1em] text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                {ecosystemItems.map((item) =>
+                  item.external ? (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className="block px-6 py-4 font-sans text-[12px] uppercase tracking-[0.1em] text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="block px-6 py-4 font-sans text-[12px] uppercase tracking-[0.1em] text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                )}
               </div>
             </div>
           </li>
@@ -242,14 +283,23 @@ export default function Navbar() {
               className={`overflow-hidden transition-all duration-300 ${mobileInvestmentOpen ? "max-h-60 mt-6" : "max-h-0"}`}
             >
               <ul className="list-none p-0 flex flex-col gap-5 pl-4">
-                {ECOSYSTEM_ITEMS.map((item) => (
+                {ecosystemItems.map((item) => (
                   <li key={item.label}>
-                    <Link
-                      href={item.href}
-                      className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-gold transition-colors"
-                    >
-                      {item.label}
-                    </Link>
+                    {item.external ? (
+                      <a
+                        href={item.href}
+                        className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-gold transition-colors"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-gold transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

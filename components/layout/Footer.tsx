@@ -1,5 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { getLogoConfig } from "@/lib/logo";
+import type { Domain } from "@/lib/logo";
 
 const COMPANY_LINKS = [
   { label: "About Us",    href: "/about"      },
@@ -8,10 +13,9 @@ const COMPANY_LINKS = [
   { label: "Contact",     href: "/contact"    },
 ];
 
-const ECOSYSTEM_LINKS = [
-  { label: "HKB Capital",     href: "/capital"    },
-  { label: "HKB Ventures",    href: "/ventures"   },
-  { label: "HKB Investment",  href: "/investment" },
+const SHARED_ECOSYSTEM_LINKS = [
+  { label: "HKB Capital",  href: "/capital"  },
+  { label: "HKB Ventures", href: "/ventures" },
 ];
 
 const colHeadingClass =
@@ -20,7 +24,14 @@ const colHeadingClass =
 const colLinkClass =
   "font-sans font-bold text-[14px] text-[#F5F5F5] uppercase tracking-[0.04em] no-underline transition-colors duration-300 hover:text-hkb-gold";
 
-export default function Footer() {
+interface FooterProps {
+  domain: Domain;
+}
+
+export default function Footer({ domain }: FooterProps) {
+  const pathname = usePathname();
+  const logo = getLogoConfig(pathname ?? '/', domain);
+
   return (
     <footer className="w-full bg-hkb-black">
 
@@ -32,11 +43,11 @@ export default function Footer() {
           <Link
             href="/"
             className="relative block h-20 w-[220px] mb-6"
-            aria-label="HKB Hotel Group — Home"
+            aria-label={`${logo.alt} — Home`}
           >
             <Image
-              src="/logo.png"
-              alt="HKB Hotel Group"
+              src={logo.src}
+              alt={logo.alt}
               fill
               className="object-contain object-left"
             />
@@ -67,13 +78,25 @@ export default function Footer() {
           <div>
             <p className={colHeadingClass}>Ecosystem</p>
             <ul className="flex flex-col space-y-4 list-none p-0 m-0">
-              {ECOSYSTEM_LINKS.map(({ label, href }) => (
+              {SHARED_ECOSYSTEM_LINKS.map(({ label, href }) => (
                 <li key={label}>
                   <Link href={href} className={colLinkClass}>
                     {label}
                   </Link>
                 </li>
               ))}
+              {/* Mirror link — cross-domain, plain <a> for full browser navigation */}
+              <li>
+                {domain === 'investment' ? (
+                  <a href="https://hkbhotelgroup.com" className={colLinkClass}>
+                    HKB Hotel Group
+                  </a>
+                ) : (
+                  <a href="https://hkbinvestments.com" className={colLinkClass}>
+                    HKB Investment
+                  </a>
+                )}
+              </li>
             </ul>
           </div>
         </div>
