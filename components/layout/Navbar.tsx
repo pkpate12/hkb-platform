@@ -10,8 +10,8 @@ import type { Domain } from "@/lib/logo";
 /**
  * Ecosystem dropdown items are domain-aware.
  *
- * On hkbhotelgroup.com  — first link crosses to hkbinvestments.com (absolute).
- * On hkbinvestments.com — first link crosses to hkbhotelgroup.com (absolute).
+ * On hkbhotelgroup.com  — first link crosses to hkbinvestmentgroup.com (absolute).
+ * On hkbinvestmentgroup.com — first link crosses to hkbhotelgroup.com (absolute).
  * Relative links (/ventures, /capital) work identically on both domains.
  *
  * `external: true` causes the link to render as a plain <a> tag so the
@@ -24,7 +24,7 @@ import type { Domain } from "@/lib/logo";
 type EcosystemItem = { label: string; href: string; external?: true };
 
 const HOTEL_ECOSYSTEM: EcosystemItem[] = [
-  { label: "HKB Investments", href: "https://hkbinvestments.com", external: true },
+  { label: "HKB Investments", href: "https://hkbinvestmentgroup.com", external: true },
   { label: "HKB Ventures",    href: "/ventures" },
   { label: "HKB Capital",     href: "/capital"  },
 ];
@@ -114,16 +114,16 @@ export default function Navbar({ domain }: NavbarProps) {
     <>
       {/* Main Nav */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-[100] flex justify-between items-center px-6 md:px-12 lg:px-12 xl:px-[120px] transition-all duration-500 ease-in-out ${
+        className={`fixed top-0 left-0 right-0 z-100 flex justify-between items-center px-6 md:px-12 lg:px-12 xl:px-[120px] transition-all duration-500 ease-in-out ${
           isScrolled
-            ? "bg-[#050505]/70 backdrop-blur-md  py-4"
+            ? "bg-hkb-black/70 backdrop-blur-md py-4"
             : "bg-transparent border-b border-transparent py-6"
         }`}
       >
         {/* Logo — resolves via hierarchy: path override → domain → default */}
         <Link
           href="/"
-          className="relative shrink-0 block h-14 w-[160px]"
+          className="relative shrink-0 block h-14 w-40"
           aria-label={`${logo.alt} — Home`}
         >
           <Image
@@ -152,7 +152,10 @@ export default function Navbar({ domain }: NavbarProps) {
           <li ref={dropdownRef} className="relative">
             <button
               onClick={() => setInvestmentOpen((o) => !o)}
-              className={`font-sans font-normal text-[13px] uppercase tracking-[0.06em] transition-colors duration-300 pb-1 inline-flex items-center gap-2 bg-transparent border-none cursor-pointer p-0 leading-none ${
+              aria-haspopup="true"
+              aria-expanded={investmentOpen}
+              aria-label="Ecosystem menu"
+              className={`font-sans font-normal text-[13px] uppercase tracking-[0.06em] transition-colors duration-300 pb-1 inline-flex items-center gap-2 bg-transparent border-none cursor-pointer leading-none ${
                 ecosystemActive
                   ? "text-hkb-gold border-b border-hkb-gold"
                   : "text-hkb-white/80 hover:text-hkb-gold"
@@ -164,6 +167,7 @@ export default function Navbar({ domain }: NavbarProps) {
                 height="6"
                 viewBox="0 0 10 6"
                 fill="none"
+                aria-hidden="true"
                 className={`block shrink-0 transition-transform duration-300 ${investmentOpen ? "rotate-180" : ""}`}
               >
                 <path
@@ -178,19 +182,19 @@ export default function Navbar({ domain }: NavbarProps) {
 
             {/* Updated Dropdown Menu */}
             <div
-              className={`absolute top-full right-1/2 translate-x-1/2 pt-6 w-[220px] transition-all duration-300 ${
+              className={`absolute top-full right-1/2 translate-x-1/2 pt-6 w-55 transition-all duration-300 ${
                 investmentOpen
                   ? "opacity-100 translate-y-0 pointer-events-auto"
                   : "opacity-0 -translate-y-2 pointer-events-none"
               }`}
             >
-              <div className="bg-[rgba(5,5,5,0.98)] border border-white/10 py-2 shadow-2xl backdrop-blur-md">
+              <div className="bg-hkb-black/98 border border-white/10 py-2 shadow-2xl backdrop-blur-md">
                 {ecosystemItems.map((item) =>
                   item.external ? (
                     <a
                       key={item.label}
                       href={item.href}
-                      className="block px-6 py-4 font-sans text-[12px] uppercase tracking-[0.1em] text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
+                      className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
                     >
                       {item.label}
                     </a>
@@ -198,7 +202,7 @@ export default function Navbar({ domain }: NavbarProps) {
                     <Link
                       key={item.label}
                       href={item.href}
-                      className="block px-6 py-4 font-sans text-[12px] uppercase tracking-[0.1em] text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
+                      className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
                     >
                       {item.label}
                     </Link>
@@ -226,25 +230,25 @@ export default function Navbar({ domain }: NavbarProps) {
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden flex flex-col gap-1.5 bg-transparent border-none cursor-pointer z-[101]"
+          className="lg:hidden flex flex-col gap-1.5 bg-transparent border-none cursor-pointer z-101"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle Menu"
         >
           <span
-            className={`w-6 h-[1px] bg-[#F5F5F5] transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-[7px]" : ""}`}
+            className={`w-6 h-px bg-[#F5F5F5] transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-1.75" : ""}`}
           />
           <span
-            className={`w-6 h-[1px] bg-[#F5F5F5] transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`}
+            className={`w-6 h-px bg-[#F5F5F5] transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`}
           />
           <span
-            className={`w-6 h-[1px] bg-[#F5F5F5] transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-[7px]" : ""}`}
+            className={`w-6 h-px bg-[#F5F5F5] transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-1.75" : ""}`}
           />
         </button>
       </nav>
 
       {/* Mobile Menu Drawer */}
       <div
-        className={`lg:hidden fixed inset-0 z-[99] bg-black flex flex-col justify-center px-10 transition-transform duration-500 ease-in-out ${
+        className={`lg:hidden fixed inset-0 z-99 bg-black flex flex-col justify-center px-10 transition-transform duration-500 ease-in-out ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -270,6 +274,8 @@ export default function Navbar({ domain }: NavbarProps) {
           <li>
             <button
               onClick={() => setMobileInvestmentOpen(!mobileInvestmentOpen)}
+              aria-expanded={mobileInvestmentOpen}
+              aria-label="Toggle Ecosystem links"
               className="w-full text-left font-display text-4xl text-hkb-white bg-transparent border-none p-0 flex items-center justify-between"
             >
               Ecosystem

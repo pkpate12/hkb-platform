@@ -36,7 +36,7 @@ export default function InvestmentPage() {
       <NewsSection />
 
       
-      <div className="pt-[40px] lg:pt-20">
+      <div className="pt-10 lg:pt-20">
         <LeadershipSection
           quote="Our vision for HKB is built on the principle that everyone grows together — our business, our people, and our communities. We don't just invest in real estate; we invest in the futures of those we serve."
           attribution="Hari Bhagat"

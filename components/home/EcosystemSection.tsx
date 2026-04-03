@@ -29,21 +29,21 @@ const PILLARS = [
 
 export default function EcosystemSection() {
   return (
-    <section className="w-full bg-hkb-black pt-[80px] md:pt-[100px] lg:pt-[120px] pb-[80px] lg:pb-[100px]" style={{ contain: "paint layout" }}>
+    <section className="w-full bg-hkb-black pt-20 md:pt-section-bottom lg:pt-30 pb-20 lg:pb-section-bottom" style={{ contain: "paint layout" }}>
       {/* Header */}
-      <div className="reveal-in max-w-[1200px] mx-auto mb-12 lg:mb-16 px-6 md:px-12 lg:px-0">
+      <div className="reveal-in max-w-content-width mx-auto mb-12 lg:mb-16 px-6 md:px-12 lg:px-0">
         <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white">
           Our Ecosystem
         </h2>
       </div>
 
       {/* Rows */}
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-0">
+      <div className="max-w-content-width mx-auto px-6 md:px-12 lg:px-0">
         {PILLARS.map((pillar, i) => (
           <div key={pillar.index} className="reveal-in">
             {/* Desktop row: Simplified 3-column grid without sublabels */}
             <div
-              className={`ecosystem-row hidden lg:grid items-center h-[160px] px-10 bg-transparent cursor-pointer transition-colors duration-[450ms] border-t border-hkb-border-divider hover:bg-hkb-bg-hover group ${
+              className={`ecosystem-row hidden lg:grid items-center h-40 px-10 bg-transparent cursor-pointer transition-colors duration-450 border-t border-hkb-border-divider hover:bg-hkb-bg-hover group ${
                 i === PILLARS.length - 1
                   ? "border-b border-hkb-border-divider"
                   : ""
@@ -51,7 +51,7 @@ export default function EcosystemSection() {
               style={{ gridTemplateColumns: "100px 1.2fr 2.8fr" }}
             >
               {/* Column 1: Index */}
-              <span className="font-display font-bold text-[32px] text-hkb-text-faded transition-colors duration-[400ms] group-hover:text-hkb-gold/60">
+              <span className="font-display font-bold text-[32px] text-hkb-text-faded transition-colors duration-400 group-hover:text-hkb-gold/60">
                 {pillar.index}
               </span>
 
@@ -64,7 +64,7 @@ export default function EcosystemSection() {
 
               {/* Column 3: Description - Maximized width for better readability */}
               <div className="flex items-center">
-                <p className="font-sans font-normal text-[17px] leading-[1.7] text-hkb-text-body transition-colors duration-[400ms] group-hover:text-hkb-white/90">
+                <p className="font-sans font-normal text-[17px] leading-[1.7] text-hkb-text-body transition-colors duration-400 group-hover:text-hkb-white/90">
                   {pillar.description}
                 </p>
               </div>
@@ -89,7 +89,7 @@ export default function EcosystemSection() {
               </p>
               <Link
                 href="#"
-                className="inline-flex items-center gap-2 font-sans font-bold text-[12px] text-hkb-white uppercase tracking-[0.08em] no-underline w-fit min-h-[44px]"
+                className="inline-flex items-center gap-2 font-sans font-bold text-[12px] text-hkb-white uppercase tracking-[0.08em] no-underline w-fit min-h-11"
               >
                 Learn More{" "}
                 <span className="inline-flex items-center justify-center w-6 h-6 border border-white/25 text-[14px] font-normal">

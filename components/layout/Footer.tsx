@@ -42,7 +42,7 @@ export default function Footer({ domain }: FooterProps) {
         <div className="flex flex-col">
           <Link
             href="/"
-            className="relative block h-20 w-[220px] mb-6"
+            className="relative block h-20 w-55 mb-6"
             aria-label={`${logo.alt} — Home`}
           >
             <Image
@@ -52,7 +52,7 @@ export default function Footer({ domain }: FooterProps) {
               className="object-contain object-left"
             />
           </Link>
-          <p className="font-sans font-normal text-[14px] leading-[1.75] text-[#F5F5F5]/70 max-w-[350px]">
+          <p className="font-sans font-normal text-[14px] leading-[1.75] text-[#F5F5F5]/70 max-w-87.5">
             A vertically integrated hospitality platform focused on value-add
             acquisitions and operational excellence.
           </p>
@@ -92,7 +92,7 @@ export default function Footer({ domain }: FooterProps) {
                     HKB Hotel Group
                   </a>
                 ) : (
-                  <a href="https://hkbinvestments.com" className={colLinkClass}>
+                  <a href="https://hkbinvestmentgroup.com" className={colLinkClass}>
                     HKB Investment
                   </a>
                 )}
@@ -121,19 +121,19 @@ export default function Footer({ domain }: FooterProps) {
               </svg>
             </Link>
             {/* Instagram */}
-            <Link href="#" aria-label="Instagram" className="text-[#F5F5F5]/50 hover:text-[#F5F5F5] transition-colors duration-300">
+            <a href="https://www.instagram.com/hkbinvestmentgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-[#F5F5F5]/50 hover:text-[#F5F5F5] transition-colors duration-300">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
               </svg>
-            </Link>
+            </a>
             {/* Facebook */}
-            <Link href="#" aria-label="Facebook" className="text-[#F5F5F5]/50 hover:text-[#F5F5F5] transition-colors duration-300">
+            <a href="https://www.facebook.com/profile.php?id=100066941072757" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-[#F5F5F5]/50 hover:text-[#F5F5F5] transition-colors duration-300">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
               </svg>
-            </Link>
+            </a>
           </div>
         </div>
 

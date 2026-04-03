@@ -27,18 +27,18 @@ export default function InvestmentHero() {
 
       {/* Bottom fade into the stats section below */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-32 z-[1] pointer-events-none"
+        className="absolute bottom-0 left-0 right-0 h-32 z-1 pointer-events-none"
         style={{
           background: "linear-gradient(to bottom, transparent, #050505)",
         }}
       />
 
       {/* Content column */}
-      <div className="relative z-[2] h-full flex items-center px-6 md:px-12 lg:px-12 xl:px-[120px]">
-        <div className="max-w-[620px]">
+      <div className="relative z-2 h-full flex items-center px-6 md:px-12 lg:px-12 xl:px-[120px]">
+        <div className="max-w-155">
           {/* Gold rule */}
           <div
-            className="w-10 h-[2px] bg-hkb-gold mb-8 animate-line-reveal origin-left"
+            className="w-10 h-0.5 bg-hkb-gold mb-8 animate-line-reveal origin-left"
             style={{ animationDelay: "0.6s" }}
           />
 
@@ -66,7 +66,7 @@ export default function InvestmentHero() {
           {/* CTA */}
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 font-sans font-semibold text-[13px] uppercase tracking-[0.14em] bg-hkb-gold text-[#050505] px-8 py-4 no-underline transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(197,160,89,0.4)] animate-fade-up"
+            className="inline-flex items-center gap-2 font-sans font-semibold text-[13px] uppercase tracking-[0.14em] bg-hkb-gold text-hkb-black px-8 py-4 no-underline transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(197,160,89,0.4)] animate-fade-up"
             style={{ animationDelay: "1.4s" }}
           >
             Explore Our Portfolio

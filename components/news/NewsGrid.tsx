@@ -14,7 +14,7 @@ export default function NewsGrid({ posts }: { posts: SanityPost[] }) {
       : posts.filter((p) => p.category === activeFilter);
 
   return (
-    <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pb-[80px] md:pb-[120px] lg:pb-[160px]">
+    <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pb-20 md:pb-30 lg:pb-40">
       {/* Filter bar */}
       <div className="flex items-center justify-between border-b border-hkb-border-divider mb-14">
         <div className="flex gap-0 overflow-x-auto scrollbar-none">
@@ -24,14 +24,14 @@ export default function NewsGrid({ posts }: { posts: SanityPost[] }) {
               <button
                 key={f.value}
                 onClick={() => setActiveFilter(f.value)}
-                className={`relative font-sans font-bold text-[12px] uppercase tracking-[0.16em] px-5 lg:px-6 py-4 min-h-[44px] border-none bg-transparent cursor-pointer transition-colors duration-[350ms] whitespace-nowrap ${
+                className={`relative font-sans font-bold text-[12px] uppercase tracking-[0.16em] px-5 lg:px-6 py-4 min-h-11 border-none bg-transparent cursor-pointer transition-colors duration-350 whitespace-nowrap ${
                   isActive ? 'text-hkb-white' : 'text-hkb-text-ghost hover:text-hkb-white/65'
                 }`}
               >
                 {f.label}
                 {/* Gold underline indicator */}
                 <span
-                  className={`absolute bottom-0 left-0 right-0 h-[2px] bg-hkb-gold origin-left transition-transform duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${
+                  className={`absolute bottom-0 left-0 right-0 h-0.5 bg-hkb-gold origin-left transition-transform duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />

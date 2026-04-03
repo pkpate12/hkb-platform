@@ -48,10 +48,10 @@ export default async function ArticlePage({ params }: Props) {
       : null;
 
     return (
-      <main className="bg-[#050505] pb-24">
+      <main className="bg-hkb-black pb-24">
 
         {/* ── Back button ──────────────────────────────────────────────── */}
-        <div className="pt-[120px] md:pt-[140px] px-4 md:px-12 lg:px-12 xl:px-[120px] mb-10">
+        <div className="pt-30 md:pt-35 px-4 md:px-12 lg:px-12 xl:px-[120px] mb-10">
           <Link
             href="/news"
             className="inline-flex items-center gap-2 font-sans text-[13px] text-zinc-400 no-underline transition-colors duration-200 hover:text-hkb-white"

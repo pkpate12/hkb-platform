@@ -37,7 +37,7 @@ function renderBlock(block: BodyBlock, index: number) {
       return (
         <blockquote
           key={index}
-          className="relative my-12 md:my-16 pl-6 md:pl-10 border-l-[3px] border-hkb-gold py-8 md:py-12"
+          className="relative my-12 md:my-16 pl-6 md:pl-10 border-l-row border-hkb-gold py-8 md:py-12"
         >
           <p className="font-display font-normal italic text-[22px] md:text-[26px] leading-[1.55] text-hkb-white mb-5">
             {block.text}
@@ -53,10 +53,10 @@ function renderBlock(block: BodyBlock, index: number) {
 export default function ArticleBody({ article }: { article: NewsArticle }) {
   return (
     /*
-     * max-w-[720px] maintains a professional reading measure (~75 chars).
+     * max-w-180 maintains a professional reading measure (~75 chars).
      * px-4 md:px-8 snaps to the global grid at all breakpoints.
      */
-    <div className="max-w-[720px] mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-0">
+    <div className="max-w-180 mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-0">
       {/* Body blocks */}
       <article>{article.body.map((block, i) => renderBlock(block, i))}</article>
 

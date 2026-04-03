@@ -118,7 +118,7 @@ export default function ContactForm() {
       {/* Submit */}
       <button
         type="submit"
-        className="w-full py-5 bg-hkb-gold hover:bg-hkb-gold-hover text-black font-sans font-bold text-[13px] uppercase tracking-[0.14em] rounded-none border-none cursor-pointer transition-all duration-[350ms] hover:shadow-gold-hover"
+        className="w-full py-5 bg-hkb-gold hover:bg-hkb-gold-hover text-black font-sans font-bold text-[13px] uppercase tracking-[0.14em] rounded-none border-none cursor-pointer transition-all duration-350 hover:shadow-gold-hover"
       >
         Send Inquiry
       </button>

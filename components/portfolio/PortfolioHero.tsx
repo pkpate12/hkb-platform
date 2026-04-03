@@ -96,7 +96,7 @@ export default function PortfolioHero() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[560px] md:h-[700px] lg:h-[800px] overflow-hidden bg-hkb-black"
+      className="relative w-full h-140 md:h-175 lg:h-200 overflow-hidden bg-hkb-black"
       style={{ contain: 'layout paint style' }}
     >
       {/* Slides */}
@@ -111,7 +111,7 @@ export default function PortfolioHero() {
         return (
           <div
             key={slide.src}
-            className="absolute inset-0 transition-opacity duration-[1200ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"
+            className="absolute inset-0 transition-opacity duration-1200 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"
             style={{
               opacity: i === current ? 1 : 0,
               /*
@@ -156,19 +156,19 @@ export default function PortfolioHero() {
             </div>
 
             {/* 55% dark overlay */}
-            <div className="absolute inset-0 bg-[rgba(5,5,5,0.55)] z-[1]" />
+            <div className="absolute inset-0 bg-[rgba(5,5,5,0.55)] z-1" />
           </div>
         );
       })}
 
       {/* Bottom gradient fade */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-[300px] z-[2] pointer-events-none"
+        className="absolute bottom-0 left-0 right-0 h-75 z-2 pointer-events-none"
         style={{ background: 'linear-gradient(to top, #050505 0%, transparent 100%)' }}
       />
 
       {/* Center headline */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[4] text-center pointer-events-none w-full px-4 md:px-12 lg:px-12 xl:px-[120px]">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-4 text-center pointer-events-none w-full px-4 md:px-12 lg:px-12 xl:px-[120px]">
         <p
           className="font-sans font-bold text-[13px] md:text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-4 md:mb-5 animate-fade-up"
           style={{ animationDelay: "0.6s" }}
@@ -189,7 +189,7 @@ export default function PortfolioHero() {
       <button
         onClick={() => goTo(current - 1)}
         aria-label="Previous slide"
-        className="absolute top-1/2 left-3 md:left-10 -translate-y-1/2 z-[5] w-11 h-11 md:w-14 md:h-14 flex items-center justify-center bg-transparent border border-white/20 text-hkb-white/60 text-[18px] md:text-[20px] transition-all duration-[350ms] hover:border-white/50 hover:text-hkb-white hover:bg-white/5"
+        className="absolute top-1/2 left-3 md:left-10 -translate-y-1/2 z-5 w-11 h-11 md:w-14 md:h-14 flex items-center justify-center bg-transparent border border-white/20 text-hkb-white/60 text-[18px] md:text-[20px] transition-all duration-350 hover:border-white/50 hover:text-hkb-white hover:bg-white/5"
       >
         ←
       </button>
@@ -198,19 +198,19 @@ export default function PortfolioHero() {
       <button
         onClick={() => goTo(current + 1)}
         aria-label="Next slide"
-        className="absolute top-1/2 right-3 md:right-10 -translate-y-1/2 z-[5] w-11 h-11 md:w-14 md:h-14 flex items-center justify-center bg-transparent border border-white/20 text-hkb-white/60 text-[18px] md:text-[20px] transition-all duration-[350ms] hover:border-white/50 hover:text-hkb-white hover:bg-white/5"
+        className="absolute top-1/2 right-3 md:right-10 -translate-y-1/2 z-5 w-11 h-11 md:w-14 md:h-14 flex items-center justify-center bg-transparent border border-white/20 text-hkb-white/60 text-[18px] md:text-[20px] transition-all duration-350 hover:border-white/50 hover:text-hkb-white hover:bg-white/5"
       >
         →
       </button>
 
       {/* Dash indicators */}
-      <div className="absolute bottom-8 md:bottom-12 left-4 md:left-20 lg:left-[120px] z-[5] flex gap-2.5 items-center">
+      <div className="absolute bottom-8 md:bottom-12 left-4 md:left-20 lg:left-[120px] z-5 flex gap-2.5 items-center">
         {CAROUSEL_SLIDES.map((_, i) => (
           <button
             key={i}
             aria-label={`Go to slide ${i + 1}`}
             onClick={() => goTo(i)}
-            className={`h-[3px] border-none transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] cursor-pointer ${
+            className={`h-0.75 border-none transition-all duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] cursor-pointer ${
               i === current ? 'w-10 bg-white' : 'w-7 bg-white/30 hover:bg-white/55'
             }`}
           />
@@ -218,9 +218,9 @@ export default function PortfolioHero() {
       </div>
 
       {/* Property label */}
-      <div className="hidden md:block absolute bottom-8 md:bottom-12 right-12 lg:right-12 xl:right-[120px] z-[5] text-right">
+      <div className="hidden md:block absolute bottom-8 md:bottom-12 right-12 lg:right-12 xl:right-[120px] z-5 text-right">
         <div
-          className="font-sans font-medium text-[12px] text-hkb-white uppercase tracking-[0.10em] transition-all duration-[400ms]"
+          className="font-sans font-medium text-[12px] text-hkb-white uppercase tracking-widest transition-all duration-400"
           style={{
             opacity: labelVisible ? 1 : 0,
             transform: labelVisible ? 'translateY(0)' : 'translateY(6px)',

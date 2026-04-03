@@ -53,7 +53,7 @@ export default function TeamModal({ member, memberIndex, totalMembers, onClose, 
   return (
     // Backdrop
     <motion.div
-      className="fixed inset-0 z-[200] flex items-center justify-center px-4 md:px-16"
+      className="fixed inset-0 z-200 flex items-center justify-center px-4 md:px-16"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -82,7 +82,7 @@ export default function TeamModal({ member, memberIndex, totalMembers, onClose, 
          * animation when navigating between members.
          */
         key={memberIndex}
-        className="relative z-10 w-full max-w-[900px] grid grid-cols-1 lg:grid-cols-2 bg-[#080909] border border-white/[0.08] overflow-hidden max-h-[90vh]"
+        className="relative z-10 w-full max-w-225 grid grid-cols-1 lg:grid-cols-2 bg-[#080909] border border-white/8 overflow-hidden max-h-[90vh]"
         initial={{ opacity: 0, scale: 0.97, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 10 }}
@@ -98,7 +98,7 @@ export default function TeamModal({ member, memberIndex, totalMembers, onClose, 
         </button>
 
         {/* ── Left: Portrait ────────────────────────────────────────── */}
-        <div className="relative aspect-[3/4] lg:aspect-auto lg:min-h-[520px] overflow-hidden">
+        <div className="relative aspect-3/4 lg:aspect-auto lg:min-h-130 overflow-hidden">
           {member.src ? (
             <>
               <Image
@@ -139,10 +139,10 @@ export default function TeamModal({ member, memberIndex, totalMembers, onClose, 
           </h2>
 
           {/* Gold rule */}
-          <div className="w-8 h-[2px] bg-hkb-gold mb-7 shrink-0" />
+          <div className="w-8 h-0.5 bg-hkb-gold mb-7 shrink-0" />
 
           {/* Bio — full text, no clamping */}
-          <p className="font-sans font-normal text-[15px] md:text-[16px] leading-[1.8] text-hkb-text-body max-w-[400px]">
+          <p className="font-sans font-normal text-[15px] md:text-[16px] leading-[1.8] text-hkb-text-body max-w-100">
             {member.bio}
           </p>
 

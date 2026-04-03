@@ -37,7 +37,7 @@ const CAPABILITIES = [
 export default function CapabilitiesMatrix() {
   return (
     <section
-      className="reveal-on-scroll w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] py-[80px] md:py-[100px] lg:py-[120px]"
+      className="reveal-on-scroll w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] py-20 md:py-section-bottom lg:py-30"
       style={{ contain: "layout paint style" }}
     >
       {/* Section header */}
@@ -45,7 +45,7 @@ export default function CapabilitiesMatrix() {
         <p className="font-sans font-bold text-[11px] text-hkb-gold uppercase tracking-[0.25em] mb-4">
           Our Capabilities
         </p>
-        <h2 className="font-display font-bold text-[28px] md:text-[38px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white max-w-[600px]">
+        <h2 className="font-display font-bold text-[28px] md:text-[38px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white max-w-150">
           A Full-Spectrum Investment Platform
         </h2>
       </div>
@@ -70,7 +70,7 @@ export default function CapabilitiesMatrix() {
 
             {/* Title */}
             <h3
-              className="font-display font-bold italic text-[24px] md:text-[26px] leading-[1.25] text-hkb-white mb-6 whitespace-pre-line"
+              className="font-display font-bold italic text-[24px] md:text-[26px] leading-tight text-hkb-white mb-6 whitespace-pre-line"
             >
               {cap.title}
             </h3>
@@ -83,7 +83,7 @@ export default function CapabilitiesMatrix() {
                   className="font-sans font-normal text-[14px] leading-[1.6] text-hkb-text-body flex items-start gap-3"
                 >
                   <span
-                    className="shrink-0 w-[4px] h-[4px] rounded-full bg-hkb-gold mt-[9px]"
+                    className="shrink-0 w-1 h-1 rounded-full bg-hkb-gold mt-2.25"
                     aria-hidden="true"
                   />
                   {item}
@@ -92,7 +92,7 @@ export default function CapabilitiesMatrix() {
             </ul>
 
             {/* Stat callout */}
-            <div className="pt-8 border-t border-white/[0.08]">
+            <div className="pt-8 border-t border-white/8">
               <p className="font-display font-bold text-[32px] text-hkb-gold leading-tight mb-1">
                 {cap.stat.value}
               </p>

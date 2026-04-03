@@ -26,13 +26,13 @@ export default function TeamCard({
   return (
     <div className="group relative cursor-pointer" onClick={onClick}>
       {/* Photo */}
-      <div className="hkb-team-photo relative aspect-[3/4] overflow-hidden mb-6">
+      <div className="hkb-team-photo relative aspect-3/4 overflow-hidden mb-6">
         {src ? (
           <Image
             src={src}
             alt={alt}
             fill
-            className="object-cover object-top transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] grayscale-[30%] group-hover:grayscale-0 group-hover:scale-[1.04]"
+            className="object-cover object-top transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] grayscale-30 group-hover:grayscale-0 group-hover:scale-[1.04]"
           />
         ) : (
           <div className="w-full h-full bg-[#111827] flex items-center justify-center transition-all duration-500 group-hover:bg-[#1a2535]">
@@ -48,7 +48,7 @@ export default function TeamCard({
           href={linkedIn}
           aria-label={`${name} on LinkedIn`}
           onClick={(e) => e.stopPropagation()}
-          className="absolute bottom-4 right-4 z-[2] w-8 h-8 flex items-center justify-center bg-[rgba(5,5,5,0.6)] backdrop-blur-[8px] border border-white/[0.12] text-hkb-white/50 no-underline opacity-0 translate-y-2 transition-all duration-[350ms] group-hover:opacity-100 group-hover:translate-y-0 hover:border-hkb-gold hover:text-hkb-gold hover:bg-[rgba(5,5,5,0.8)]"
+          className="absolute bottom-4 right-4 z-2 w-8 h-8 flex items-center justify-center bg-[rgba(5,5,5,0.6)] backdrop-blur-sm border border-white/12 text-hkb-white/50 no-underline opacity-0 translate-y-2 transition-all duration-350 group-hover:opacity-100 group-hover:translate-y-0 hover:border-hkb-gold hover:text-hkb-gold hover:bg-[rgba(5,5,5,0.8)]"
         >
           <svg
             width="14"
@@ -72,7 +72,7 @@ export default function TeamCard({
       <p className="font-display font-bold text-[20px] text-hkb-white mb-1.5 transition-colors duration-300 group-hover:text-[#F0F0F0]">
         {name}
       </p>
-      <p className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.10em]">
+      <p className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-widest">
         {role}
       </p>
     </div>

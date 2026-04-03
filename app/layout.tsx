@@ -19,7 +19,7 @@ const inter = Inter({
  * Resolves the active domain from request headers.
  *
  * The middleware injects `x-domain: investment` on every request that
- * originates from hkbinvestments.com or carries ?domain=investment (for
+ * originates from hkbinvestmentgroup.com or carries ?domain=investment (for
  * localhost testing). Reading from the header here — rather than window.location
  * in a useEffect — means the domain is known before the first render, which
  * prevents hydration flicker in the Navbar and Footer logos.
@@ -33,7 +33,7 @@ async function resolveDomain(): Promise<Domain> {
   if (xDomain === 'investment') return 'investment';
 
   const host = headersList.get('host') ?? '';
-  if (host === 'hkbinvestments.com' || host === 'www.hkbinvestments.com') {
+  if (host === 'hkbinvestmentgroup.com' || host === 'www.hkbinvestmentgroup.com') {
     return 'investment';
   }
   return 'hotel';

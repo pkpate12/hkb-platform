@@ -84,7 +84,7 @@ export default function PortfolioSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[640px] md:h-[720px] lg:h-[800px] overflow-hidden bg-hkb-black"
+      className="relative w-full h-160 md:h-180 lg:h-200 overflow-hidden bg-hkb-black"
     >
       {/* Background slides */}
       <div className="absolute inset-0">
@@ -101,14 +101,14 @@ export default function PortfolioSection() {
               className="object-cover object-center"
             />
             {/* Dark overlay */}
-            <div className="absolute inset-0 bg-[rgba(5,5,5,0.60)] z-[1]" />
+            <div className="absolute inset-0 bg-[rgba(5,5,5,0.60)] z-1" />
           </div>
         ))}
       </div>
 
       {/* Vignette */}
       <div
-        className="absolute inset-0 z-[2] pointer-events-none"
+        className="absolute inset-0 z-2 pointer-events-none"
         style={{
           background:
             "radial-gradient(ellipse at center, transparent 40%, rgba(5,5,5,0.5) 100%)",
@@ -116,22 +116,22 @@ export default function PortfolioSection() {
       />
 
       {/* Content */}
-      <div className="relative z-[3] flex flex-col h-full px-6 md:px-12 lg:px-12 xl:px-[120px] py-10 lg:py-[60px]">
+      <div className="relative z-3 flex flex-col h-full px-6 md:px-12 lg:px-12 xl:px-[120px] py-10 lg:py-15">
         {/* Header */}
         <div
-          className={`flex flex-col gap-0 transition-all duration-[800ms] ${entered ? activeClass : enterClass}`}
+          className={`flex flex-col gap-0 transition-all duration-800 ${entered ? activeClass : enterClass}`}
           style={entered ? { animationDelay: "0.1s" } : undefined}
         >
           <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-hkb-white mb-6">
             Portfolio Highlights
           </h2>
-          <div className="w-full h-[1px] bg-hkb-border-light" />
+          <div className="w-full h-px bg-hkb-border-light" />
           <nav className="flex gap-0 items-stretch overflow-x-auto scrollbar-none">
             {TABS.map((tab, i) => (
               <button
                 key={tab}
                 onClick={() => switchTab(i)}
-                className={`portfolio-tab font-sans font-bold text-[12px] lg:text-[14px] uppercase tracking-[0.12em] lg:tracking-[0.15em] px-5 lg:px-8 py-4 lg:py-5 min-h-[44px] bg-none border-none cursor-pointer transition-colors duration-[400ms] [transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)] whitespace-nowrap ${
+                className={`portfolio-tab font-sans font-bold text-[12px] lg:text-[14px] uppercase tracking-[0.12em] lg:tracking-[0.15em] px-5 lg:px-8 py-4 lg:py-5 min-h-11 bg-none border-none cursor-pointer transition-colors duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] whitespace-nowrap ${
                   i === 0 ? "pl-0" : ""
                 } ${
                   i === active
@@ -147,15 +147,15 @@ export default function PortfolioSection() {
 
         {/* Center CTA */}
         <div
-          className={`flex-1 flex items-center justify-center transition-all duration-[800ms] ${entered ? activeClass : enterClass}`}
+          className={`flex-1 flex items-center justify-center transition-all duration-800 ${entered ? activeClass : enterClass}`}
           style={entered ? { animationDelay: "0.3s" } : undefined}
         >
           <Link
             href="/portfolio"
-            className="group inline-flex items-center justify-center gap-3 px-11 py-[18px] font-sans font-medium text-[15px] tracking-[0.04em] text-hkb-white bg-transparent border border-white no-underline transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)] hover:bg-white/[0.08] hover:-translate-y-0.5 hover:shadow-white-large"
+            className="group inline-flex items-center justify-center gap-3 px-11 py-4.5 font-sans font-medium text-[15px] tracking-[0.04em] text-hkb-white bg-transparent border border-white no-underline transition-all duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:bg-white/8 hover:-translate-y-0.5 hover:shadow-white-large"
           >
             Learn More{" "}
-            <span className="inline-block transition-transform duration-[350ms] group-hover:translate-x-1">
+            <span className="inline-block transition-transform duration-350 group-hover:translate-x-1">
               →
             </span>
           </Link>
@@ -163,11 +163,11 @@ export default function PortfolioSection() {
 
         {/* Property info */}
         <div
-          className={`flex justify-between items-end pt-10 transition-all duration-[800ms] ${entered ? activeClass : enterClass}`}
+          className={`flex justify-between items-end pt-10 transition-all duration-800 ${entered ? activeClass : enterClass}`}
           style={entered ? { animationDelay: "0.5s" } : undefined}
         >
           <div
-            className="transition-all duration-[400ms]"
+            className="transition-all duration-400"
             style={{
               opacity: propVisible ? 1 : 0,
               transform: propVisible ? "translateY(0)" : "translateY(8px)",
@@ -181,7 +181,7 @@ export default function PortfolioSection() {
             </div>
           </div>
           <div
-            className="flex gap-10 items-end transition-all duration-[400ms]"
+            className="flex gap-10 items-end transition-all duration-400"
             style={{ opacity: propVisible ? 1 : 0 }}
           >
             <div className="text-right">

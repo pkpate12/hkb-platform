@@ -3,7 +3,7 @@ import { BRAND_CATEGORIES } from '@/constants/properties';
 
 export default function BrandGrid() {
   return (
-    <section className="reveal-in w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-[80px] md:pt-[120px] lg:pt-[160px] pb-[80px] md:pb-[120px] lg:pb-[160px]">
+    <section className="reveal-in w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-20 md:pb-30 lg:pb-40">
 
       {/* ── Section label ────────────────────────────────────────────────── */}
       <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-10 md:mb-14">
@@ -13,7 +13,7 @@ export default function BrandGrid() {
       {/* ── Hospitality header — mirrors PropertySection style ────────────── */}
       <div className="flex items-start gap-6 lg:gap-10 mb-10 md:mb-14 pb-8 md:pb-10 border-b border-hkb-white/[0.12]">
         <span
-          className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-[1] flex-shrink-0"
+          className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-none shrink-0"
           style={{ color: 'rgba(197, 160, 89, 0.70)' }}
           aria-hidden="true"
         >
@@ -26,7 +26,7 @@ export default function BrandGrid() {
           <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-[#F5F5F5]">
             Hospitality Portfolio
           </h2>
-          <p className="font-sans font-normal text-[16px] leading-[1.6] text-hkb-text-body mt-3 max-w-[500px]">
+          <p className="font-sans font-normal text-[16px] leading-[1.6] text-hkb-text-body mt-3 max-w-125">
             A diversified collection of select-service and full-service hotel assets across high-traffic transit and business corridors.
           </p>
         </div>
@@ -53,14 +53,14 @@ export default function BrandGrid() {
               {cat.brands.map((brand) => (
                 <div
                   key={brand.name}
-                  className="group relative aspect-square bg-white p-5 transition-[transform,box-shadow] duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+                  className="group relative aspect-square bg-white p-5 transition-[transform,box-shadow] duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
                 >
                   <Image
                     src={brand.src}
                     alt={`${brand.name} logo`}
                     fill
                     sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 160px"
-                    className="object-contain p-5 transition-opacity duration-[400ms] group-hover:opacity-80"
+                    className="object-contain p-5 transition-opacity duration-400 group-hover:opacity-80"
                   />
                 </div>
               ))}
@@ -69,7 +69,7 @@ export default function BrandGrid() {
           </div>
 
           {catIdx < BRAND_CATEGORIES.length - 1 && (
-            <div className="w-full h-px bg-hkb-border-divider my-[60px] md:my-[80px] lg:my-[100px]" />
+            <div className="w-full h-px bg-hkb-border-divider my-15 md:my-20 lg:my-section-bottom" />
           )}
         </div>
       ))}

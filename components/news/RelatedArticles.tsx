@@ -13,7 +13,7 @@ export default async function RelatedArticles({
   if (related.length === 0) return null;
 
   return (
-    <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-[60px] md:pt-[80px] lg:pt-[120px] pb-[80px] md:pb-[120px] lg:pb-[160px] border-t border-hkb-border-divider mt-16 md:mt-24">
+    <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-15 md:pt-20 lg:pt-30 pb-20 md:pb-30 lg:pb-40 border-t border-hkb-border-divider mt-16 md:mt-24">
       {/* Header */}
       <div className="flex justify-between items-center mb-10 md:mb-14">
         <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em]">
@@ -44,10 +44,10 @@ function RelatedCard({ post }: { post: SanityPost }) {
   return (
     <Link
       href={`/news/${post.slug}`}
-      className="group relative block no-underline cursor-pointer transition-transform duration-[450ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1"
+      className="group relative block no-underline cursor-pointer transition-transform duration-450 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1"
     >
       {/* Gold bottom accent line */}
-      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-hkb-gold origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 z-[2]" />
+      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-hkb-gold origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 z-2" />
 
       {/* Image */}
       <div className="relative aspect-video overflow-hidden bg-[#111]">
@@ -57,7 +57,7 @@ function RelatedCard({ post }: { post: SanityPost }) {
             alt={post.image?.alt ?? post.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.05]"
+            className="object-cover transition-transform duration-600 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.05]"
           />
         )}
         {/* Bottom gradient */}

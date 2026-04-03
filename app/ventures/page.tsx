@@ -22,7 +22,7 @@ export default function VenturesPage() {
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section className="w-full">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center px-4 md:px-12 lg:px-12 xl:px-[120px] pt-[100px] md:pt-[120px] lg:pt-[140px] pb-16 lg:pb-24">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center px-4 md:px-12 lg:px-12 xl:px-[120px] pt-section-bottom md:pt-30 lg:pt-35 pb-16 lg:pb-24">
 
           {/* Left — Text */}
           <div>
@@ -43,7 +43,7 @@ export default function VenturesPage() {
             </h1>
 
             <div
-              className="w-12 h-[2px] bg-hkb-gold my-8 animate-line-reveal origin-left"
+              className="w-12 h-0.5 bg-hkb-gold my-8 animate-line-reveal origin-left"
               style={{ animationDelay: "0.8s" }}
             />
 
@@ -65,7 +65,7 @@ export default function VenturesPage() {
             >
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center min-h-[44px] px-8 py-3 bg-hkb-gold text-black font-sans font-bold text-[12px] uppercase tracking-[0.15em] transition-colors duration-300 hover:bg-hkb-gold-hover"
+                className="inline-flex items-center justify-center min-h-11 px-8 py-3 bg-hkb-gold text-black font-sans font-bold text-[12px] uppercase tracking-[0.15em] transition-colors duration-300 hover:bg-hkb-gold-hover"
               >
                 Contact Us
               </Link>
@@ -74,7 +74,7 @@ export default function VenturesPage() {
 
           {/* Right — Image */}
           <div
-            className="relative w-full h-[280px] md:h-[440px] lg:h-[600px] overflow-hidden animate-fade-up"
+            className="relative w-full h-70 md:h-110 lg:h-150 overflow-hidden animate-fade-up"
             style={{ animationDelay: "0.6s" }}
           >
             <Image
@@ -91,7 +91,7 @@ export default function VenturesPage() {
       </section>
 
       {/* ── Verticals ─────────────────────────────────────────────────── */}
-      <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pb-[80px] md:pb-[120px] lg:pb-[160px]">
+      <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pb-20 md:pb-30 lg:pb-40">
 
         <div className="reveal-in mb-12 md:mb-16">
           <p className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.2em] mb-5">
@@ -100,7 +100,7 @@ export default function VenturesPage() {
           <h2 className="font-display font-bold text-[28px] md:text-[36px] lg:text-[40px] text-hkb-white mb-6">
             Our Focus
           </h2>
-          <div className="w-12 h-[2px] bg-hkb-gold" />
+          <div className="w-12 h-0.5 bg-hkb-gold" />
         </div>
 
         {/* Single col on mobile/tablet, 3-col on lg+ */}

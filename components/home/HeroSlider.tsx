@@ -138,7 +138,7 @@ export default function HeroSlider() {
           return (
             <div
               key={slide.src}
-              className="absolute inset-0 transition-opacity duration-[1400ms] [transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)]"
+              className="absolute inset-0 transition-opacity duration-1400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)]"
               style={{
                 opacity: i === current ? 1 : 0,
                 /*
@@ -191,7 +191,7 @@ export default function HeroSlider() {
                 />
               </div>
 
-              <div className="absolute inset-0 bg-[rgba(5,5,5,0.45)] z-[1]" />
+              <div className="absolute inset-0 bg-[rgba(5,5,5,0.45)] z-1" />
             </div>
           );
         })}
@@ -199,27 +199,27 @@ export default function HeroSlider() {
 
       {/* Gradient overlay */}
       <div
-        className="absolute inset-0 z-[2] hkb-hero-gradient pointer-events-none transform-gpu"
+        className="absolute inset-0 z-2 hkb-hero-gradient pointer-events-none transform-gpu"
         style={{ willChange: "transform" }}
       />
 
       {/* ── Hero content ──────────────────────────────────────────────── */}
       <div
-        className="relative z-[3] flex-1 min-h-[440px] flex flex-col justify-center px-6 md:px-12 lg:px-12 xl:px-[120px] pt-[90px] md:pt-[110px] lg:pt-[120px] pb-14 lg:pb-16 transform-gpu"
+        className="relative z-3 flex-1 min-h-110 flex flex-col justify-center px-6 md:px-12 lg:px-12 xl:px-[120px] pt-22.5 md:pt-27.5 lg:pt-30 pb-14 lg:pb-16 transform-gpu"
         style={{ willChange: "transform" }}
       >
         <div
-          className="w-12 h-[2px] bg-hkb-gold mb-6 lg:mb-8 animate-line-reveal origin-left"
+          className="w-12 h-0.5 bg-hkb-gold mb-6 lg:mb-8 animate-line-reveal origin-left"
           style={{ animationDelay: "0.6s" }}
         />
         <h1
-          className="font-display font-bold text-[36px] md:text-[52px] lg:text-[64px] leading-[1.12] tracking-[-0.02em] text-hkb-white max-w-[720px] mb-5 lg:mb-7 animate-fade-up"
+          className="font-display font-bold text-[36px] md:text-[52px] lg:text-[64px] leading-[1.12] tracking-[-0.02em] text-hkb-white max-w-180 mb-5 lg:mb-7 animate-fade-up"
           style={{ animationDelay: "0.8s" }}
         >
           A Fully Integrated Hospitality Investment &amp; Management Company
         </h1>
         <p
-          className="font-sans font-normal text-[16px] md:text-[18px] lg:text-[20px] leading-[1.65] text-hkb-text-body max-w-[600px] mb-8 lg:mb-12 animate-fade-up"
+          className="font-sans font-normal text-[16px] md:text-[18px] lg:text-[20px] leading-[1.65] text-hkb-text-body max-w-150 mb-8 lg:mb-12 animate-fade-up"
           style={{ animationDelay: "1.1s" }}
         >
           HKB is dedicated to growing property value through the art of
@@ -235,13 +235,13 @@ export default function HeroSlider() {
         >
           <Link
             href="/portfolio"
-            className="inline-flex items-center justify-center min-h-[44px] px-7 lg:px-9 py-3 lg:py-4 font-sans font-medium text-[14px] lg:text-[15px] tracking-[0.02em] text-black bg-hkb-gold border border-hkb-gold transition-all duration-[350ms] hover:bg-hkb-gold-hover hover:border-hkb-gold-hover hover:-translate-y-0.5 hover:shadow-gold-hover"
+            className="inline-flex items-center justify-center min-h-11 px-7 lg:px-9 py-3 lg:py-4 font-sans font-medium text-[14px] lg:text-[15px] tracking-[0.02em] text-black bg-hkb-gold border border-hkb-gold transition-all duration-350 hover:bg-hkb-gold-hover hover:border-hkb-gold-hover hover:-translate-y-0.5 hover:shadow-gold-hover"
           >
             Explore Our Portfolio
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center min-h-[44px] px-7 lg:px-9 py-3 lg:py-4 font-sans font-medium text-[14px] lg:text-[15px] tracking-[0.02em] text-hkb-white bg-transparent border border-white transition-all duration-[350ms] hover:bg-white/[0.08] hover:-translate-y-0.5 hover:shadow-white-hover"
+            className="inline-flex items-center justify-center min-h-11 px-7 lg:px-9 py-3 lg:py-4 font-sans font-medium text-[14px] lg:text-[15px] tracking-[0.02em] text-hkb-white bg-transparent border border-white transition-all duration-350 hover:bg-white/8 hover:-translate-y-0.5 hover:shadow-white-hover"
           >
             Partner With Us
           </Link>
@@ -257,7 +257,7 @@ export default function HeroSlider() {
               key={i}
               aria-label={`Slide ${i + 1}`}
               onClick={() => goToSlide(i)}
-              className={`h-[3px] border-none cursor-pointer transition-all duration-[400ms] [transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)] ${
+              className={`h-0.75 border-none cursor-pointer transition-all duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${
                 i === current
                   ? "w-10 bg-white"
                   : "w-7 bg-white/30 hover:bg-white/55"
@@ -268,16 +268,16 @@ export default function HeroSlider() {
 
         {/* Property label */}
         <div 
-  className="hidden lg:block absolute right-6 md:right-12 lg:right-12 xl:right-[120px] bottom-12 lg:bottom-16 text-right transition-all duration-[400ms]"
+  className="hidden lg:block absolute right-6 md:right-12 lg:right-12 xl:right-[120px] bottom-12 lg:bottom-16 text-right transition-all duration-400"
   style={{
     opacity: labelVisible ? 1 : 0,
     transform: labelVisible ? "translateY(0)" : "translateY(6px)",
   }}
 >
-          <div className="font-sans font-medium text-[14px] text-hkb-white uppercase tracking-[0.10em] whitespace-nowrap">
+          <div className="font-sans font-medium text-[14px] text-hkb-white uppercase tracking-widest whitespace-nowrap">
             {labelText}
           </div>
-          <div className="w-10 h-[1px] bg-hkb-gold mt-2 ml-auto" />
+          <div className="w-10 h-px bg-hkb-gold mt-2 ml-auto" />
         </div>
       </div>
 
@@ -293,7 +293,7 @@ export default function HeroSlider() {
        * contrast level while being entirely GPU-composited.
        */}
       <div
-        className="relative z-[3] border-t border-white/8 bg-[rgba(5,5,5,0.92)] animate-fade-up"
+        className="relative z-3 border-t border-white/8 bg-[rgba(5,5,5,0.92)] animate-fade-up"
         style={{ animationDelay: "0.5s" }}
       >
         <div className="px-6 md:px-12 lg:px-12 xl:px-[120px]">
@@ -308,10 +308,10 @@ export default function HeroSlider() {
                 <div className="font-display font-bold text-[28px] lg:text-[36px] text-hkb-gold mb-1 leading-tight">
                   {stat.number}
                 </div>
-                <div className="font-sans font-bold text-[12px] text-hkb-white uppercase tracking-[0.1em] mb-3">
+                <div className="font-sans font-bold text-[12px] text-hkb-white uppercase tracking-widest mb-3">
                   {stat.label}
                 </div>
-                <p className="font-sans font-normal text-[14px] leading-[1.6] text-hkb-white/60 max-w-[320px]">
+                <p className="font-sans font-normal text-[14px] leading-[1.6] text-hkb-white/60 max-w-80">
                   {stat.description}
                 </p>
               </div>

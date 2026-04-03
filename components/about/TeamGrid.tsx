@@ -95,7 +95,7 @@ export default function TeamGrid() {
 
   return (
     <>
-      <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] py-[80px] md:py-[120px] lg:py-[160px] border-t border-hkb-border-divider">
+      <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] py-20 md:py-30 lg:py-40 border-t border-hkb-border-divider">
         <div className="reveal-in">
           <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-4">
             Leadership

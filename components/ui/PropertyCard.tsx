@@ -10,7 +10,7 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
   const isActive = status === 'Active';
 
   return (
-    <div className="group relative cursor-pointer transition-transform duration-[450ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1">
+    <div className="group relative cursor-pointer transition-transform duration-450 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1">
       {/* Image */}
       <div className="relative overflow-hidden aspect-video">
         <Image
@@ -18,11 +18,11 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
           alt={alt}
           fill
           sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 560px"
-          className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.05]"
+          className="object-cover transition-transform duration-600 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-[1.05]"
         />
 
         {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[rgba(5,5,5,0.4)] to-transparent pointer-events-none transition-opacity duration-[400ms] group-hover:opacity-60" />
+        <div className="absolute inset-0 bg-linear-to-t from-[rgba(5,5,5,0.4)] to-transparent pointer-events-none transition-opacity duration-400 group-hover:opacity-60" />
 
         {/* Status tag */}
         {/*
@@ -33,7 +33,7 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
          * and composites entirely on the GPU.
          */}
         <div
-          className={`absolute top-4 right-4 z-[2] w-[60px] h-6 flex items-center justify-center ${
+          className={`absolute top-4 right-4 z-2 w-15 h-6 flex items-center justify-center ${
             isActive ? 'bg-[rgba(197,160,89,0.92)]' : 'bg-[rgba(5,5,5,0.88)]'
           }`}
         >

@@ -11,7 +11,7 @@ export default function ArticleHero({ article }: { article: NewsArticle }) {
      * anything outside this section.
      */
     <section
-      className="relative w-full h-[380px] md:h-[480px] lg:h-[600px] overflow-hidden bg-hkb-black isolate"
+      className="relative w-full h-95 md:h-120 lg:h-150 overflow-hidden bg-hkb-black isolate"
       style={{ contain: "layout paint style" }}
     >
       {/*
@@ -33,10 +33,10 @@ export default function ArticleHero({ article }: { article: NewsArticle }) {
         style={{ willChange: "transform" }}
       />
 
-      {/* Gradient overlay — explicit z-[1] so the browser never re-evaluates
+      {/* Gradient overlay — explicit z-1 so the browser never re-evaluates
           stacking order against the image layer on each frame. */}
       <div
-        className="absolute inset-0 z-[1] pointer-events-none"
+        className="absolute inset-0 z-1 pointer-events-none"
         style={{
           background:
             "linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(5,5,5,0.7) 30%, rgba(5,5,5,0.2) 60%, rgba(5,5,5,0.1) 100%)",
@@ -46,18 +46,18 @@ export default function ArticleHero({ article }: { article: NewsArticle }) {
       {/* Back link */}
       <Link
         href="/news"
-        className="absolute top-[90px] md:top-[110px] lg:top-[110px] left-4 md:left-20 lg:left-[120px] z-10 inline-flex items-center gap-2 font-sans font-medium text-[13px] text-hkb-white/50 tracking-[0.04em] no-underline transition-colors duration-300 hover:text-hkb-gold min-h-[44px]"
+        className="absolute top-22.5 md:top-27.5 lg:top-27.5 left-4 md:left-20 lg:left-[120px] z-10 inline-flex items-center gap-2 font-sans font-medium text-[13px] text-hkb-white/50 tracking-[0.04em] no-underline transition-colors duration-300 hover:text-hkb-gold min-h-11"
       >
         ← Back to News &amp; Press
       </Link>
 
       {/* Category + date */}
-      <div className="absolute bottom-8 md:bottom-12 left-4 md:left-20 lg:left-[120px] z-[2] flex items-center gap-4">
-        <span className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.10em] px-4 py-1.5 border border-[rgba(197,160,89,0.35)]">
+      <div className="absolute bottom-8 md:bottom-12 left-4 md:left-20 lg:left-[120px] z-2 flex items-center gap-4">
+        <span className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-widest px-4 py-1.5 border border-[rgba(197,160,89,0.35)]">
           {article.category}
         </span>
         <span className="text-[rgba(255,255,255,0.15)] text-[12px]">|</span>
-        <span className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.10em]">
+        <span className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-widest">
           {article.date}
         </span>
       </div>

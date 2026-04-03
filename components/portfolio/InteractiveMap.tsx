@@ -43,10 +43,10 @@ export default function InteractiveMap() {
   );
 
   return (
-    <section className="reveal-in w-full border-t border-hkb-border-divider bg-[#050505]">
+    <section className="reveal-in w-full border-t border-hkb-border-divider bg-hkb-black">
 
       {/* ── Header — padded, sits above the full-width map ──────────────── */}
-      <div className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-[80px] md:pt-[120px] lg:pt-[160px] pb-10 md:pb-14">
+      <div className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-10 md:pb-14">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           {/* Title block */}
           <div>
@@ -76,7 +76,7 @@ export default function InteractiveMap() {
 
       {/* ── Full-width map ───────────────────────────────────────────────── */}
       {!API_KEY || !MAP_ID ? (
-        <div className="h-[200px] flex items-center px-4 md:px-12 lg:px-12 xl:px-[120px]">
+        <div className="h-50 flex items-center px-4 md:px-12 lg:px-12 xl:px-[120px]">
           <p className="font-sans text-[13px] text-[#F5F5F5]/30 uppercase tracking-widest">
             Map unavailable — set NEXT_PUBLIC_GOOGLE_MAPS_API_KEY and
             NEXT_PUBLIC_MAP_ID in .env.local
@@ -89,7 +89,7 @@ export default function InteractiveMap() {
            * h-[70vh]: generous height so the map has real scale
            * overflow-hidden: clips the map to this box
            */}
-          <div className="relative w-full h-[70vh] min-h-[500px] overflow-hidden">
+          <div className="relative w-full h-[70vh] min-h-125 overflow-hidden">
             {/* Map — fills the entire container */}
             <Map
               mapId={MAP_ID}
@@ -137,7 +137,7 @@ export default function InteractiveMap() {
                   <button
                     key={filter}
                     onClick={() => setActiveFilter(filter)}
-                    className={`relative font-sans font-bold text-[11px] uppercase tracking-[0.20em] px-7 py-5 bg-transparent border-none cursor-pointer whitespace-nowrap transition-colors duration-[350ms] text-right ${
+                    className={`relative font-sans font-bold text-[11px] uppercase tracking-[0.20em] px-7 py-5 bg-transparent border-none cursor-pointer whitespace-nowrap transition-colors duration-350 text-right ${
                       isActive
                         ? "text-hkb-gold"
                         : "text-[#F5F5F5]/70 hover:text-[#F5F5F5]/70"
@@ -146,7 +146,7 @@ export default function InteractiveMap() {
                     {filter}
                     {/* Gold vertical bar — right edge */}
                     {isActive && (
-                      <span className="absolute top-0 right-0 w-[3px] h-full bg-hkb-gold" />
+                      <span className="absolute top-0 right-0 w-0.75 h-full bg-hkb-gold" />
                     )}
                   </button>
                 );
@@ -157,7 +157,7 @@ export default function InteractiveMap() {
       )}
 
       {/* bottom breathing room */}
-      <div className="h-[80px] md:h-[120px] lg:h-[160px]" />
+      <div className="h-20 md:h-30 lg:h-40" />
     </section>
   );
 }

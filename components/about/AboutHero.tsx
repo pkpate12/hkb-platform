@@ -1,11 +1,11 @@
 export default function AboutHero() {
   return (
-      <section className="reveal-in relative w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-[140px] md:pt-[180px] lg:pt-[200px] pb-[80px] md:pb-[120px] lg:pb-[160px]">
+      <section className="reveal-in relative w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-35 md:pt-row-height lg:pt-50 pb-20 md:pb-30 lg:pb-40">
         {/* Vision / Mission grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Vertical divider — desktop only, no collision risk since it's non-flow */}
           <div
-            className="hidden lg:block absolute top-[220px] bottom-[160px] left-1/2 w-px pointer-events-none"
+            className="hidden lg:block absolute top-55 bottom-40 left-1/2 w-px pointer-events-none"
             style={{
               background:
                 "linear-gradient(to bottom, transparent, #1F2937 20%, #1F2937 80%, transparent)",
@@ -19,7 +19,7 @@ export default function AboutHero() {
               Vision
             </p>
             <div className="w-12 h-0.5 bg-hkb-gold mb-6 md:mb-8" />
-            <h1 className="font-display font-bold text-[20px] md:text-[28px] lg:text-[34px] leading-[1.25] tracking-[-0.01em] text-hkb-white">
+            <h1 className="font-display font-bold text-[20px] md:text-[28px] lg:text-[34px] leading-tight tracking-[-0.01em] text-hkb-white">
               To build a high-performance real estate platform that compounds
               asset value through ownership, operational excellence and
               innovation—all while maintaining a relentless focus on the guests,

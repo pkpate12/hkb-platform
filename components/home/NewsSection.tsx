@@ -7,7 +7,7 @@ export default async function NewsSection() {
 
   return (
     <section
-      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] pt-[80px] md:pt-[100px] lg:pt-[120px] pb-[80px] lg:pb-[100px]"
+      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-section-bottom lg:pt-30 pb-20 lg:pb-section-bottom"
       style={{ contain: 'layout paint style' }}
     >
       {/* Header */}

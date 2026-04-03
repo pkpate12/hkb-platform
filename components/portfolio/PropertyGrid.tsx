@@ -23,13 +23,13 @@ function PropertySection({
 }: SectionProps) {
   return (
     <section
-      className="reveal-on-scroll w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-[80px] md:pt-[120px] lg:pt-[160px]"
+      className="reveal-on-scroll w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40"
       style={{ contain: "paint" }}
     >
       {/* Header */}
-      <div className="flex items-start gap-6 lg:gap-10 mb-10 md:mb-14 pb-8 md:pb-10 border-b border-white/[0.12]">
+      <div className="flex items-start gap-6 lg:gap-10 mb-10 md:mb-14 pb-8 md:pb-10 border-b border-white/12">
         <span
-          className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-[1] flex-shrink-0"
+          className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-none shrink-0"
           style={{ color: "rgba(197, 160, 89, 0.70)" }}
           aria-hidden="true"
         >
@@ -42,7 +42,7 @@ function PropertySection({
           <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-hkb-white">
             {title}
           </h2>
-          <p className="font-sans font-normal text-[16px] leading-[1.6] text-hkb-text-body mt-3 max-w-[500px]">
+          <p className="font-sans font-normal text-[16px] leading-[1.6] text-hkb-text-body mt-3 max-w-125">
             {subtitle}
           </p>
         </div>

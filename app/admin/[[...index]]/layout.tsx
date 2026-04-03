@@ -7,9 +7,7 @@ export const metadata: Metadata = {
   title: 'HKB Studio',
 };
 
-export const viewport: Viewport = {
-  ...studioViewport,
-};
+export const viewport: Viewport = studioViewport as Viewport;
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return <NextStudioLayout>{children}</NextStudioLayout>;

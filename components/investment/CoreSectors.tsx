@@ -30,7 +30,7 @@ const SECTORS = [
 export default function CoreSectors() {
   return (
     <section
-      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] py-[80px] md:py-[120px] lg:py-[160px]"
+      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] py-20 md:py-30 lg:py-40"
       style={{ contain: "layout paint style" }}
     >
       {/* Section header */}
@@ -55,14 +55,14 @@ export default function CoreSectors() {
              */}
             <Link
               href={sector.href}
-              className={`ecosystem-row hidden lg:grid items-center h-[180px] px-10 bg-transparent no-underline transition-colors duration-[450ms] border-t border-[#1F2937] hover:bg-[#0A111F] group ${
+              className={`ecosystem-row hidden lg:grid items-center h-row-height px-10 bg-transparent no-underline transition-colors duration-450 border-t border-[#1F2937] hover:bg-[#0A111F] group ${
                 i === SECTORS.length - 1 ? "border-b border-[#1F2937]" : ""
               }`}
               style={{ gridTemplateColumns: "100px 1.3fr 2fr auto" }}
             >
               {/* Col 1: Index + Sub-label */}
               <div className="flex flex-col justify-center">
-                <span className="font-display font-bold text-[30px] leading-none text-hkb-white/60 transition-colors duration-[400ms] group-hover:text-hkb-gold/50">
+                <span className="font-display font-bold text-[30px] leading-none text-hkb-white/60 transition-colors duration-400 group-hover:text-hkb-gold/50">
                   {sector.index}
                 </span>
                 
@@ -74,12 +74,12 @@ export default function CoreSectors() {
               </h3>
 
               {/* Col 3: Description */}
-              <p className="font-sans font-normal text-[15px] leading-[1.65] text-hkb-text-body max-w-[480px] transition-colors duration-[400ms] group-hover:text-hkb-white/80 pr-8">
+              <p className="font-sans font-normal text-[15px] leading-[1.65] text-hkb-text-body max-w-120 transition-colors duration-400 group-hover:text-hkb-white/80 pr-8">
                 {sector.description}
               </p>
 
               {/* Col 4: CTA */}
-              <span className="font-sans font-bold text-[11px] uppercase tracking-[0.12em] text-hkb-white/30 whitespace-nowrap transition-colors duration-[400ms] group-hover:text-hkb-gold flex items-center gap-2">
+              <span className="font-sans font-bold text-[11px] uppercase tracking-[0.12em] text-hkb-white/30 whitespace-nowrap transition-colors duration-400 group-hover:text-hkb-gold flex items-center gap-2">
                 {sector.cta}
                 <span className="inline-flex items-center justify-center w-6 h-6 border border-current text-[12px] font-normal shrink-0">
                   +
@@ -107,7 +107,7 @@ export default function CoreSectors() {
               </p>
               <Link
                 href={sector.href}
-                className="inline-flex items-center gap-2 font-sans font-bold text-[11px] uppercase tracking-[0.10em] text-hkb-white/40 no-underline mt-2 min-h-[44px] w-fit hover:text-hkb-gold transition-colors duration-300"
+                className="inline-flex items-center gap-2 font-sans font-bold text-[11px] uppercase tracking-widest text-hkb-white/40 no-underline mt-2 min-h-11 w-fit hover:text-hkb-gold transition-colors duration-300"
               >
                 {sector.cta}
                 <span className="inline-flex items-center justify-center w-6 h-6 border border-white/25 text-[12px] font-normal">

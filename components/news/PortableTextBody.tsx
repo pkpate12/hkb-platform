@@ -9,7 +9,7 @@ const components: PortableTextComponents = {
       </p>
     ),
     h2: ({ children }) => (
-      <h2 className="font-display font-bold text-[26px] md:text-[30px] leading-[1.25] tracking-[-0.01em] text-hkb-white mt-14 md:mt-18 mb-6">
+      <h2 className="font-display font-bold text-[26px] md:text-[30px] leading-tight tracking-[-0.01em] text-hkb-white mt-14 md:mt-18 mb-6">
         {children}
       </h2>
     ),
@@ -19,12 +19,12 @@ const components: PortableTextComponents = {
       </h3>
     ),
     h4: ({ children }) => (
-      <h4 className="font-sans font-semibold text-[16px] uppercase tracking-[0.10em] text-hkb-gold mt-10 mb-4">
+      <h4 className="font-sans font-semibold text-[16px] uppercase tracking-widest text-hkb-gold mt-10 mb-4">
         {children}
       </h4>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="relative my-12 md:my-16 pl-6 md:pl-10 border-l-[3px] border-hkb-gold py-8 md:py-10">
+      <blockquote className="relative my-12 md:my-16 pl-6 md:pl-10 border-l-row border-hkb-gold py-8 md:py-10">
         <p className="font-display font-normal italic text-[20px] md:text-[24px] leading-[1.55] text-hkb-white">
           {children}
         </p>
