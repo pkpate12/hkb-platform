@@ -136,7 +136,7 @@ export default function Footer({ domain }: FooterProps) {
         {/* Copyright */}
         <div className="px-6 md:px-12 lg:px-12 xl:px-[120px] pb-6 text-center">
           <p className="font-sans font-normal text-[11px] text-[#F5F5F5]/60 tracking-[0.06em] uppercase">
-            &copy; 2026 HKB Hotel Group. All Rights Reserved.
+            &copy; 2026 {domain === 'investment' ? 'HKB Investment Group' : 'HKB Hotel Group'}. All Rights Reserved.
           </p>
         </div>
       </div>
