@@ -6,19 +6,19 @@ import Link from "next/link";
 
 const SLIDES = [
   {
-    property: "HYATT PLACE | ALPHARETTA, GA",
+    property: "Hyatt Place | ALPHARETTA, GA",
     src: "/portfolio/hyatt.webp",
     alt: "Hyatt Place — Alpharetta, GA",
+  },
+  {
+    property: "Courtyard by Mariott | TUCKER, GA",
+    src: "/portfolio/courtyard.jpeg",
+    alt: "Courtyard by Mariott — Tucker, GA",
   },
   {
     property: "Holiday Inn | MIAMI, FL",
     src: "/portfolio/holiday-inn.jpeg",
     alt: "Holiday Inn — Miami, FL",
-  },
-  {
-    property: "Radisson Hotel | CLARKSVILLE, IN",
-    src: "/portfolio/radisson.webp",
-    alt: "Radisson Hotel — Clarksville, IN",
   },
 ];
 

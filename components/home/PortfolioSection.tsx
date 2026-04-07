@@ -6,27 +6,27 @@ import Link from "next/link";
 
 const PROPERTIES = [
   {
-    name: "Radisson Hotel Louisville North",
-    location: "Clarksville, IN",
-    rooms: "245",
+    name: "Hyatt Place Atlanta/Alpharetta/North Point Mall",
+    location: "Alpharetta, GA",
+    rooms: "120",
+    year: "2021",
+    src: "/portfolio/hyatt.webp",
+    alt: "Full service hotel",
+  },
+  {
+    name: "Courtyard by Marriott Atlanta Northlake",
+    location: "Tucker, GA",
+    rooms: "140",
     year: "2019",
-    src: "/portfolio/radisson.webp",
+    src: "/portfolio/courtyard.jpeg",
     alt: "Luxury hotel lobby",
   },
   {
-    name: "Hyatt Place Atlanta/Alpharetta/North Point Mall",
-    location: "Alpharetta, GA",
-    rooms: "380",
-    year: "2021",
-    src: "/portfolio/hyatt.webp",
-    alt: "Tropical resort",
-  },
-  {
-    name: "Wingate by Wyndham Atlanta Galleria/Ballpark",
-    location: "Atlanta, GA",
-    rooms: "520",
+    name: "Holiday Inn Miami West – Airport Area",
+    location: "Miami, FL",
+    rooms: "140",
     year: "2018",
-    src: "/portfolio/wingate-wyndham.jpg",
+    src: "/portfolio/holiday-inn.jpeg",
     alt: "Full service hotel",
   },
 ];
