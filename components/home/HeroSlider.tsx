@@ -23,12 +23,12 @@ const SLIDES = [
 ];
 
 const STATS = [
-  {
-    number: "$1B",
-    label: "ASSETS UNDER MANAGEMENT",
-    description:
-      "A disciplined investment track record built on over a decade of institutional expertise and growth.",
-  },
+  // {
+  //   number: "$1B",
+  //   label: "ASSETS UNDER MANAGEMENT",
+  //   description:
+  //     "A disciplined investment track record built on over a decade of institutional expertise and growth.",
+  // },
   {
     number: "50+",
     label: "HOSPITALITY PROPERTIES",
@@ -216,7 +216,7 @@ export default function HeroSlider() {
           className="font-display font-bold text-[36px] md:text-[52px] lg:text-[64px] leading-[1.12] tracking-[-0.02em] text-hkb-white max-w-180 mb-5 lg:mb-7 animate-fade-up"
           style={{ animationDelay: "0.8s" }}
         >
-          A Fully Integrated Hospitality Investment &amp; Management Company
+          A Fully Integrated Hospitality Management Company
         </h1>
         <p
           className="font-sans font-normal text-[16px] md:text-[18px] lg:text-[20px] leading-[1.65] text-hkb-text-body max-w-150 mb-8 lg:mb-12 animate-fade-up"
@@ -226,8 +226,7 @@ export default function HeroSlider() {
           hospitality. With a diverse portfolio of over 4,500 rooms across the
           United States, we unite high industry standards with proven
           technology, strategic investments and a personal touch to create
-          exceptional experiences for our guests and durable returns for our
-          stakeholders.
+          exceptional experiences for our guests.
         </p>
         <div
           className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start sm:items-center animate-fade-up"
@@ -267,13 +266,13 @@ export default function HeroSlider() {
         </div>
 
         {/* Property label */}
-        <div 
-  className="hidden lg:block absolute right-6 md:right-12 lg:right-12 xl:right-[120px] bottom-12 lg:bottom-16 text-right transition-all duration-400"
-  style={{
-    opacity: labelVisible ? 1 : 0,
-    transform: labelVisible ? "translateY(0)" : "translateY(6px)",
-  }}
->
+        <div
+          className="hidden lg:block absolute right-6 md:right-12 lg:right-12 xl:right-[120px] bottom-12 lg:bottom-16 text-right transition-all duration-400"
+          style={{
+            opacity: labelVisible ? 1 : 0,
+            transform: labelVisible ? "translateY(0)" : "translateY(6px)",
+          }}
+        >
           <div className="font-sans font-medium text-[14px] text-hkb-white uppercase tracking-widest whitespace-nowrap">
             {labelText}
           </div>

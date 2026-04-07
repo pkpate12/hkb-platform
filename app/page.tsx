@@ -1,8 +1,6 @@
 import HeroSlider from '@/components/home/HeroSlider';
 import EcosystemSection from '@/components/home/EcosystemSection';
 import PortfolioSection from '@/components/home/PortfolioSection';
-import NewsSection from '@/components/home/NewsSection';
-import LeadershipSection from '@/components/home/LeadershipSection';
 import ContactHook from '@/components/effects/ContactHook';
 
 export default function Home() {
@@ -11,8 +9,6 @@ export default function Home() {
       <HeroSlider />
       <EcosystemSection />
       <PortfolioSection />
-      <NewsSection />
-      <LeadershipSection />
       <ContactHook />
     </main>
   );

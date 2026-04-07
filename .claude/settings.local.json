@@ -22,7 +22,9 @@
       "Bash(grep -n \"viewportFit\" node_modules/next-sanity/dist/*.d.ts)",
       "Bash(npx --yes tsx -e \"import { viewport } from 'next-sanity/studio'; console.log\\(viewport\\);\")",
       "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['version']\\)\")",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "WebFetch(domain:unsplash.com)",
+      "WebSearch"
     ]
   }
 }

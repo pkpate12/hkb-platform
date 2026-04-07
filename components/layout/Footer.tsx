@@ -13,6 +13,12 @@ const COMPANY_LINKS = [
   { label: "Contact",     href: "/contact"    },
 ];
 
+const HOTEL_COMPANY_LINKS = [
+  { label: "About Us",  href: "/about"     },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Contact",   href: "/contact"   },
+];
+
 const SHARED_ECOSYSTEM_LINKS = [
   { label: "HKB Capital",  href: "/capital"  },
   { label: "HKB Ventures", href: "/ventures" },
@@ -64,7 +70,7 @@ export default function Footer({ domain }: FooterProps) {
           <div>
             <p className={colHeadingClass}>Company</p>
             <ul className="flex flex-col space-y-4 list-none p-0 m-0">
-              {COMPANY_LINKS.map(({ label, href }) => (
+              {(domain === 'investment' ? COMPANY_LINKS : HOTEL_COMPANY_LINKS).map(({ label, href }) => (
                 <li key={label}>
                   <Link href={href} className={colLinkClass}>
                     {label}
@@ -74,31 +80,21 @@ export default function Footer({ domain }: FooterProps) {
             </ul>
           </div>
 
-          {/* Ecosystem */}
-          <div>
-            <p className={colHeadingClass}>Ecosystem</p>
-            <ul className="flex flex-col space-y-4 list-none p-0 m-0">
-              {SHARED_ECOSYSTEM_LINKS.map(({ label, href }) => (
-                <li key={label}>
-                  <Link href={href} className={colLinkClass}>
-                    {label}
-                  </Link>
-                </li>
-              ))}
-              {/* Mirror link — cross-domain, plain <a> for full browser navigation */}
-              <li>
-                {domain === 'investment' ? (
-                  <a href="https://hkbhotelgroup.com" className={colLinkClass}>
-                    HKB Hotel Group
-                  </a>
-                ) : (
-                  <a href="https://hkbinvestmentgroup.com" className={colLinkClass}>
-                    HKB Investment
-                  </a>
-                )}
-              </li>
-            </ul>
-          </div>
+          {/* Ecosystem — investment domain only */}
+          {domain === 'investment' && (
+            <div>
+              <p className={colHeadingClass}>Ecosystem</p>
+              <ul className="flex flex-col space-y-4 list-none p-0 m-0">
+                {SHARED_ECOSYSTEM_LINKS.map(({ label, href }) => (
+                  <li key={label}>
+                    <Link href={href} className={colLinkClass}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+                </ul>
+            </div>
+          )}
         </div>
       </div>
 

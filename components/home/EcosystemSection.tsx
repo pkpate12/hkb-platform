@@ -1,26 +1,26 @@
 import Link from "next/link";
 
 const PILLARS = [
+  // {
+  //   index: "01",
+  //   title: "Real Estate Investment",
+  //   description:
+  //     "We invest in and manage high-quality hospitality assets, focusing on repositioning underperforming properties to realize their full potential and deliver lasting, long-term growth.",
+  // },
   {
     index: "01",
-    title: "Real Estate Investment",
-    description:
-      "We invest in and manage high-quality hospitality assets, focusing on repositioning underperforming properties to realize their full potential and deliver lasting, long-term growth.",
-  },
-  {
-    index: "02",
     title: "Hospitality Management",
     description:
       "For our hotels, we provide day-to-day operational excellence, revenue strategy, and asset management that outperforms market trends.",
   },
   {
-    index: "03",
+    index: "02",
     title: "Development",
     description:
       "Our integrated construction and remodeling arm drives value through strategic CapEx, property renovations, and comprehensive project management.",
   },
   {
-    index: "04",
+    index: "03",
     title: "Commercial Planning",
     description:
       "Utilizing innovative proprietary intelligence, we deliver enhanced guest experiences and measurable performance lift for HKB-owned assets.",
@@ -29,7 +29,10 @@ const PILLARS = [
 
 export default function EcosystemSection() {
   return (
-    <section className="w-full bg-hkb-black pt-20 md:pt-section-bottom lg:pt-30 pb-20 lg:pb-section-bottom" style={{ contain: "paint layout" }}>
+    <section
+      className="w-full bg-hkb-black pt-20 md:pt-section-bottom lg:pt-30 pb-20 lg:pb-section-bottom"
+      style={{ contain: "paint layout" }}
+    >
       {/* Header */}
       <div className="reveal-in max-w-content-width mx-auto mb-12 lg:mb-16 px-6 md:px-12 lg:px-0">
         <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white">

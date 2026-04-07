@@ -76,8 +76,8 @@ export default function CapitalPage() {
             style={{ animationDelay: "0.6s" }}
           >
             <Image
-              src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=85"
-              alt="HKB Capital — architectural pool render"
+              src="/capital.jpg"
+              alt="HKB Capital — skyscraper"
               fill
               className="object-cover object-center animate-ken-burns"
               priority

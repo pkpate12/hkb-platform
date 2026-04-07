@@ -19,11 +19,9 @@ const VERTICALS = [
 export default function VenturesPage() {
   return (
     <main className="bg-hkb-black min-h-screen">
-
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section className="w-full">
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center px-4 md:px-12 lg:px-12 xl:px-[120px] pt-section-bottom md:pt-30 lg:pt-35 pb-16 lg:pb-24">
-
           {/* Left — Text */}
           <div>
             <p
@@ -56,13 +54,11 @@ export default function VenturesPage() {
               across hospitality, travel tech, and other sectors that possess
               the power to transform the global marketplace. By combining growth
               capital with a live operational environment, we offer our partners
-              a unique platform to test, refine, and scale emerging technologies.
+              a unique platform to test, refine, and scale emerging
+              technologies.
             </p>
 
-            <div
-              className="animate-fade-up"
-              style={{ animationDelay: "1.4s" }}
-            >
+            <div className="animate-fade-up" style={{ animationDelay: "1.4s" }}>
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center min-h-11 px-8 py-3 bg-hkb-gold text-black font-sans font-bold text-[12px] uppercase tracking-[0.15em] transition-colors duration-300 hover:bg-hkb-gold-hover"
@@ -78,21 +74,19 @@ export default function VenturesPage() {
             style={{ animationDelay: "0.6s" }}
           >
             <Image
-              src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=85"
-              alt="HKB Ventures — architectural render"
+              src="/ventures.jpg"
+              alt="HKB Ventures — hero"
               fill
               className="object-cover object-center animate-ken-burns"
               priority
             />
             <div className="absolute inset-y-0 left-0 w-16 bg-linear-to-r from-hkb-black to-transparent pointer-events-none" />
           </div>
-
         </div>
       </section>
 
       {/* ── Verticals ─────────────────────────────────────────────────── */}
       <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pb-20 md:pb-30 lg:pb-40">
-
         <div className="reveal-in mb-12 md:mb-16">
           <p className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.2em] mb-5">
             Strategic Verticals
@@ -119,7 +113,6 @@ export default function VenturesPage() {
             </div>
           ))}
         </div>
-
       </section>
     </main>
   );

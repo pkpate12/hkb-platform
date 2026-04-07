@@ -30,9 +30,8 @@ const HOTEL_ECOSYSTEM: EcosystemItem[] = [
 ];
 
 const INVESTMENT_ECOSYSTEM: EcosystemItem[] = [
-  { label: "HKB Hotel Group", href: "https://hkbhotelgroup.com", external: true },
-  { label: "HKB Ventures",    href: "/ventures" },
-  { label: "HKB Capital",     href: "/capital"  },
+  { label: "HKB Ventures", href: "/ventures" },
+  { label: "HKB Capital",  href: "/capital"  },
 ];
 
 interface NavbarProps {
@@ -148,75 +147,80 @@ export default function Navbar({ domain }: NavbarProps) {
             </Link>
           </li>
 
-          {/* Investment Dropdown */}
-          <li ref={dropdownRef} className="relative">
-            <button
-              onClick={() => setInvestmentOpen((o) => !o)}
-              aria-haspopup="true"
-              aria-expanded={investmentOpen}
-              aria-label="Ecosystem menu"
-              className={`font-sans font-normal text-[13px] uppercase tracking-[0.06em] transition-colors duration-300 pb-1 inline-flex items-center gap-2 bg-transparent border-none cursor-pointer leading-none ${
-                ecosystemActive
-                  ? "text-hkb-gold border-b border-hkb-gold"
-                  : "text-hkb-white/80 hover:text-hkb-gold"
-              }`}
-            >
-              Ecosystem
-              <svg
-                width="10"
-                height="6"
-                viewBox="0 0 10 6"
-                fill="none"
-                aria-hidden="true"
-                className={`block shrink-0 transition-transform duration-300 ${investmentOpen ? "rotate-180" : ""}`}
+          {/* Investment Dropdown — investment domain only */}
+          {domain === 'investment' && (
+            <li ref={dropdownRef} className="relative">
+              <button
+                onClick={() => setInvestmentOpen((o) => !o)}
+                aria-haspopup="true"
+                aria-expanded={investmentOpen}
+                aria-label="Ecosystem menu"
+                className={`font-sans font-normal text-[13px] uppercase tracking-[0.06em] transition-colors duration-300 pb-1 inline-flex items-center gap-2 bg-transparent border-none cursor-pointer leading-none ${
+                  ecosystemActive
+                    ? "text-hkb-gold border-b border-hkb-gold"
+                    : "text-hkb-white/80 hover:text-hkb-gold"
+                }`}
               >
-                <path
-                  d="M1 1l4 4 4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
+                Ecosystem
+                <svg
+                  width="10"
+                  height="6"
+                  viewBox="0 0 10 6"
+                  fill="none"
+                  aria-hidden="true"
+                  className={`block shrink-0 transition-transform duration-300 ${investmentOpen ? "rotate-180" : ""}`}
+                >
+                  <path
+                    d="M1 1l4 4 4-4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
 
-            {/* Updated Dropdown Menu */}
-            <div
-              className={`absolute top-full right-1/2 translate-x-1/2 pt-6 w-55 transition-all duration-300 ${
-                investmentOpen
-                  ? "opacity-100 translate-y-0 pointer-events-auto"
-                  : "opacity-0 -translate-y-2 pointer-events-none"
-              }`}
-            >
-              <div className="bg-hkb-black/98 border border-white/10 py-2 shadow-2xl backdrop-blur-md">
-                {ecosystemItems.map((item) =>
-                  item.external ? (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
-                    >
-                      {item.label}
-                    </Link>
-                  )
-                )}
+              {/* Updated Dropdown Menu */}
+              <div
+                className={`absolute top-full right-1/2 translate-x-1/2 pt-6 w-55 transition-all duration-300 ${
+                  investmentOpen
+                    ? "opacity-100 translate-y-0 pointer-events-auto"
+                    : "opacity-0 -translate-y-2 pointer-events-none"
+                }`}
+              >
+                <div className="bg-hkb-black/98 border border-white/10 py-2 shadow-2xl backdrop-blur-md">
+                  {ecosystemItems.map((item) =>
+                    item.external ? (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  )}
+                </div>
               </div>
-            </div>
-          </li>
+            </li>
+          )}
 
-          <li>
-            <Link href="/news" className={linkClass("/news")}>
-              News
-            </Link>
-          </li>
+          {/* News — investment domain only */}
+          {domain === 'investment' && (
+            <li>
+              <Link href="/news" className={linkClass("/news")}>
+                News
+              </Link>
+            </li>
+          )}
 
           <li>
             <Link
@@ -270,56 +274,61 @@ export default function Navbar({ domain }: NavbarProps) {
             </Link>
           </li>
 
-          {/* Mobile Investment Accordion */}
-          <li>
-            <button
-              onClick={() => setMobileInvestmentOpen(!mobileInvestmentOpen)}
-              aria-expanded={mobileInvestmentOpen}
-              aria-label="Toggle Ecosystem links"
-              className="w-full text-left font-display text-4xl text-hkb-white bg-transparent border-none p-0 flex items-center justify-between"
-            >
-              Ecosystem
-              <span
-                className={`text-2xl transition-transform duration-300 ${mobileInvestmentOpen ? "rotate-45" : ""}`}
+          {/* Mobile Investment Accordion — investment domain only */}
+          {domain === 'investment' && (
+            <li>
+              <button
+                onClick={() => setMobileInvestmentOpen(!mobileInvestmentOpen)}
+                aria-expanded={mobileInvestmentOpen}
+                aria-label="Toggle Ecosystem links"
+                className="w-full text-left font-display text-4xl text-hkb-white bg-transparent border-none p-0 flex items-center justify-between"
               >
-                +
-              </span>
-            </button>
-            <div
-              className={`overflow-hidden transition-all duration-300 ${mobileInvestmentOpen ? "max-h-60 mt-6" : "max-h-0"}`}
-            >
-              <ul className="list-none p-0 flex flex-col gap-5 pl-4">
-                {ecosystemItems.map((item) => (
-                  <li key={item.label}>
-                    {item.external ? (
-                      <a
-                        href={item.href}
-                        className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-gold transition-colors"
-                      >
-                        {item.label}
-                      </a>
-                    ) : (
-                      <Link
-                        href={item.href}
-                        className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-gold transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
+                Ecosystem
+                <span
+                  className={`text-2xl transition-transform duration-300 ${mobileInvestmentOpen ? "rotate-45" : ""}`}
+                >
+                  +
+                </span>
+              </button>
+              <div
+                className={`overflow-hidden transition-all duration-300 ${mobileInvestmentOpen ? "max-h-60 mt-6" : "max-h-0"}`}
+              >
+                <ul className="list-none p-0 flex flex-col gap-5 pl-4">
+                  {ecosystemItems.map((item) => (
+                    <li key={item.label}>
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-gold transition-colors"
+                        >
+                          {item.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-gold transition-colors"
+                        >
+                          {item.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          )}
 
-          <li>
-            <Link
-              href="/news"
-              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-gold transition-colors"
-            >
-              News
-            </Link>
-          </li>
+          {/* News — investment domain only */}
+          {domain === 'investment' && (
+            <li>
+              <Link
+                href="/news"
+                className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-gold transition-colors"
+              >
+                News
+              </Link>
+            </li>
+          )}
           <li>
             <Link
               href="/contact"
