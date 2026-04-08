@@ -5,7 +5,7 @@ import AboutHero from '@/components/about/AboutHero';
 import OurStory from '@/components/about/OurStory';
 import CharitableSection from '@/components/about/CharitableSection';
 import TeamGrid from '@/components/about/TeamGrid';
-import { getPeople } from '@/lib/sanity.fetch';
+import { getPeople, getAttorneys } from '@/lib/sanity.fetch';
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = BRAND[await resolveDomain()];
@@ -22,7 +22,11 @@ export default async function AboutPage() {
     headersList.get('host') === 'hkbinvestmentgroup.com' ||
     headersList.get('host') === 'www.hkbinvestmentgroup.com';
 
-  const members = await getPeople(isInvestmentDomain ? 'investment' : 'hotel');
+  const category = isInvestmentDomain ? 'investment' : 'hotel';
+  const [members, attorneys] = await Promise.all([
+    getPeople(category),
+    getAttorneys(category),
+  ]);
 
   return (
     <>
@@ -30,7 +34,7 @@ export default async function AboutPage() {
         <AboutHero />
         <OurStory />
         <CharitableSection />
-        <TeamGrid members={members} />
+        <TeamGrid members={members} attorneys={attorneys} />
       </main>
     </>
   );

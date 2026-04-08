@@ -110,6 +110,7 @@ export interface SanityPerson {
   position: string | null;
   image: { asset: { _ref: string }; alt?: string } | null;
   bio: SanityBlock[] | null;
+  isAttorney: boolean;
   order: number;
 }
 
@@ -119,11 +120,17 @@ const PERSON_FIELDS = `
   position,
   image { asset, alt },
   bio,
+  isAttorney,
   order
 `;
 
 export async function getPeople(category: 'hotel' | 'investment'): Promise<SanityPerson[]> {
-  const query = `*[_type == "person" && $category in categories] | order(order asc) { ${PERSON_FIELDS} }`;
+  const query = `*[_type == "person" && $category in categories && isAttorney != true] | order(order asc) { ${PERSON_FIELDS} }`;
+  return client.fetch<SanityPerson[]>(query, { category }, { next: { revalidate: 60 } });
+}
+
+export async function getAttorneys(category: 'hotel' | 'investment'): Promise<SanityPerson[]> {
+  const query = `*[_type == "person" && $category in categories && isAttorney == true] | order(order asc) { ${PERSON_FIELDS} }`;
   return client.fetch<SanityPerson[]>(query, { category }, { next: { revalidate: 60 } });
 }
 

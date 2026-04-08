@@ -78,6 +78,13 @@ export const personType = defineType({
       validation: (rule) => rule.min(1).error('Select at least one brand.'),
     }),
     defineField({
+      name: 'isAttorney',
+      title: 'Attorney',
+      type: 'boolean',
+      description: 'Mark if this person is an attorney (displays "Attorney" designation).',
+      initialValue: false,
+    }),
+    defineField({
       name: 'order',
       title: 'Display Order',
       type: 'number',

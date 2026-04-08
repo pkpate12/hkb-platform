@@ -9,6 +9,7 @@ import { urlFor } from "@/lib/sanity.image";
 
 interface TeamGridProps {
   members: SanityPerson[];
+  attorneys?: SanityPerson[];
 }
 
 function toTeamMember(person: SanityPerson): TeamMember {
@@ -21,63 +22,117 @@ function toTeamMember(person: SanityPerson): TeamMember {
   };
 }
 
-export default function TeamGrid({ members }: TeamGridProps) {
-  const team = members.map(toTeamMember);
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+type ModalSource = 'team' | 'attorney';
 
-  // Body scroll lock — prevents background scroll while modal is open
+export default function TeamGrid({ members, attorneys = [] }: TeamGridProps) {
+  const team = members.map(toTeamMember);
+  const attorneyList = attorneys.map(toTeamMember);
+
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [modalSource, setModalSource] = useState<ModalSource>('team');
+
+  const activeList = modalSource === 'team' ? team : attorneyList;
+
   useEffect(() => {
     document.body.style.overflow = selectedIndex !== null ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, [selectedIndex]);
 
   const handleClose = useCallback(() => setSelectedIndex(null), []);
 
   const handlePrev = useCallback(() => {
     setSelectedIndex((i) =>
-      i === null ? 0 : (i - 1 + team.length) % team.length,
+      i === null ? 0 : (i - 1 + activeList.length) % activeList.length,
     );
-  }, [team.length]);
+  }, [activeList.length]);
 
   const handleNext = useCallback(() => {
-    setSelectedIndex((i) => (i === null ? 0 : (i + 1) % team.length));
-  }, [team.length]);
+    setSelectedIndex((i) => (i === null ? 0 : (i + 1) % activeList.length));
+  }, [activeList.length]);
 
-  if (members.length === 0) return null;
+  const openModal = (index: number, source: ModalSource) => {
+    setModalSource(source);
+    setSelectedIndex(index);
+  };
+
+  if (members.length === 0 && attorneys.length === 0) return null;
 
   return (
     <>
-      <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] py-20 md:py-30 lg:py-40 border-t border-hkb-border-divider">
-        <div className="reveal-in">
-          <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-4">
-            Leadership
-          </p>
-          <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white mb-10 lg:mb-16">
-            Meet Your Team
-          </h2>
-        </div>
+      <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-20 md:pb-30 lg:pb-40 border-t border-hkb-border-divider">
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {team.map((member, i) => (
-            <TeamCard
-              key={member.name}
-              {...member}
-              onClick={() => setSelectedIndex(i)}
-            />
-          ))}
-        </div>
+        {/* ── Team ───────────────────────────────────────────── */}
+        {members.length > 0 && (
+          <>
+            <div className="reveal-in">
+              <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-4">
+                Leadership
+              </p>
+              <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white mb-10 lg:mb-16">
+                Meet Your Team
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {team.map((member, i) => (
+                <TeamCard
+                  key={member.name}
+                  {...member}
+                  onClick={() => openModal(i, 'team')}
+                />
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* ── Divider ─────────────────────────────────────────── */}
+        {members.length > 0 && attorneys.length > 0 && (
+          <div className="border-t border-hkb-border-divider mt-16 lg:mt-20 pt-14 lg:pt-16">
+            <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-10 lg:mb-14">
+              Legal
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {attorneyList.map((member, i) => (
+                <TeamCard
+                  key={member.name}
+                  {...member}
+                  onClick={() => openModal(i, 'attorney')}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Attorneys only (no team members) */}
+        {members.length === 0 && attorneys.length > 0 && (
+          <>
+            <div className="reveal-in">
+              <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-4">
+                Legal
+              </p>
+              <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white mb-10 lg:mb-16">
+                Our Attorneys
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {attorneyList.map((member, i) => (
+                <TeamCard
+                  key={member.name}
+                  {...member}
+                  onClick={() => openModal(i, 'attorney')}
+                />
+              ))}
+            </div>
+          </>
+        )}
       </section>
 
-      {/* Modal — AnimatePresence detects mount/unmount and runs exit animation */}
       <AnimatePresence>
         {selectedIndex !== null && (
           <TeamModal
             key="team-modal"
-            member={team[selectedIndex]}
+            member={activeList[selectedIndex]}
             memberIndex={selectedIndex}
-            totalMembers={team.length}
+            totalMembers={activeList.length}
             onClose={handleClose}
             onPrev={handlePrev}
             onNext={handleNext}

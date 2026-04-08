@@ -108,29 +108,7 @@ export default function HotelGrid({ hotels }: HotelGridProps) {
       : hotels.filter((h) => h.filter === activeTab);
 
   return (
-    <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-20 md:pb-30 lg:pb-40">
-
-      {/* Section header */}
-      <div className="flex items-start gap-6 lg:gap-10 mb-10 md:mb-14 pb-8 md:pb-10 border-b border-white/12">
-        <span
-          className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-none shrink-0"
-          style={{ color: "rgba(209, 213, 219, 0.70)" }}
-          aria-hidden="true"
-        >
-          01
-        </span>
-        <div className="pt-3">
-          <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-3">
-            Hospitality
-          </p>
-          <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-hkb-white">
-            Hotel Portfolio
-          </h2>
-          <p className="font-sans font-normal text-[16px] leading-[1.6] text-hkb-text-body mt-3 max-w-125">
-            A diversified collection of select-service and full-service hotel assets across high-traffic transit and business corridors.
-          </p>
-        </div>
-      </div>
+    <div>
 
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 mb-10 md:mb-14">
@@ -164,6 +142,6 @@ export default function HotelGrid({ hotels }: HotelGridProps) {
           No hotels in this category yet.
         </p>
       )}
-    </section>
+    </div>
   );
 }

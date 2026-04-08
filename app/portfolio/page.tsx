@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { resolveDomain, BRAND } from "@/lib/domain";
 import PortfolioHero from "@/components/portfolio/PortfolioHero";
-import BrandGrid from "@/components/portfolio/BrandGrid";
-import PropertyGrid from "@/components/portfolio/PropertyGrid";
 import HotelGrid from "@/components/portfolio/HotelGrid";
+import HospitalityContent from "@/components/portfolio/HospitalityContent";
+import { ResidentialContent, CommercialContent } from "@/components/portfolio/PropertyGrid";
+import PortfolioAccordion from "@/components/portfolio/PortfolioAccordion";
 import InteractiveMapClient from "@/components/portfolio/InteractiveMapClient";
 import { getHotels } from "@/lib/sanity.fetch";
 
@@ -47,12 +48,47 @@ export default async function PortfolioPage() {
       <main className="bg-hkb-black">
         <PortfolioHero />
         {isInvestmentDomain ? (
-          <>
-            <BrandGrid />
-            <PropertyGrid />
-          </>
+          <PortfolioAccordion
+            sections={[
+              {
+                id: "hospitality",
+                index: "01",
+                eyebrow: "Hospitality",
+                title: "Hospitality Portfolio",
+                subtitle: "A diversified collection of select-service and full-service hotel assets across high-traffic transit and business corridors.",
+                children: <HospitalityContent />,
+              },
+              {
+                id: "residential",
+                index: "02",
+                eyebrow: "Residential",
+                title: "Residential Portfolio",
+                subtitle: "Single-family and multi-family residential assets positioned in high-growth suburban and urban markets.",
+                children: <ResidentialContent />,
+              },
+              {
+                id: "commercial",
+                index: "03",
+                eyebrow: "Commercial",
+                title: "Commercial Portfolio",
+                subtitle: "Retail, mixed-use, and office assets in strategically positioned corridors with long-term growth potential.",
+                children: <CommercialContent />,
+              },
+            ]}
+          />
         ) : (
-          <HotelGrid hotels={hotels} />
+          <PortfolioAccordion
+            sections={[
+              {
+                id: "hotels",
+                index: "01",
+                eyebrow: "Hotels",
+                title: "Hotel Portfolio",
+                subtitle: "50+ branded properties across the Southeast United States — full service, upscale, and select service.",
+                children: <HotelGrid hotels={hotels} />,
+              },
+            ]}
+          />
         )}
         <InteractiveMapClient />
       </main>

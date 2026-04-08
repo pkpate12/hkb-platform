@@ -9,6 +9,7 @@ export const BRAND_CATEGORIES = [
       { name: "Radisson", src: "/brands/radisson.png" },
       { name: "Wyndham", src: "/brands/wyndham.png" },
       { name: "12-midtown", src: "/brands/12-midtown.png" },
+      { name: "12-downtown", src: "/brands/12-downtown.jpeg" },
     ],
   },
   {
@@ -105,6 +106,13 @@ export const COMMERCIAL_PROPERTIES: Property[] = [
     status: "Active",
     src: "/portfolio/mayfair.webp",
     alt: "Mayfair — Atlanta, GA",
+  },
+  {
+    name: "Lake Hartwell Apartments",
+    location: "Atlanta, GA",
+    status: "Active",
+    src: "/portfolio/hartwell.png",
+    alt: "Lake Hartwell Apartments — Atlanta, GA",
   },
 ];
 
@@ -295,7 +303,9 @@ export const MAP_FILTERS: { label: string; value: MapCategory }[] = [
 ];
 
 export const MAP_STATS = [
-  { value: "32", label: "Properties" },
+  { value: "50+", label: "Lifetime Properties" },
+  { value: "32", label: "CurrentProperties" },
   { value: "12", label: "States" },
-  { value: "4,500+", label: "Rooms" },
+  { value: "4,500+", label: "Lifetime Rooms" },
+  { value: "3,500+", label: "Currently Operated Rooms" },
 ];

@@ -22,6 +22,8 @@ const TOTAL_STATS = [
   { value: "32", label: "Properties" },
   { value: "12", label: "States" },
   { value: "4,500+", label: "Rooms" },
+  { value: "50+", label: "Lifetime Properties" },
+  { value: "3,500+", label: "Currently Operated Rooms" },
 ];
 
 // ─── Env vars ────────────────────────────────────────────────────────────────
