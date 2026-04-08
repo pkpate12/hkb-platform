@@ -1,7 +1,7 @@
 const STATS = [
   {
     index: "01",
-    value: "$1B+",
+    value: "$700M+",
     label: "Assets Under Management",
     description:
       "A robust multi-asset portfolio built on a foundation of disciplined acquisition and operational excellence.",

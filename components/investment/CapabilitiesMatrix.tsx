@@ -30,7 +30,7 @@ const CAPABILITIES = [
       "Portfolio-level refinance execution",
       "CMBS, agency, and balance-sheet lending access",
     ],
-    stat: { value: "$1B+", label: "Capital Deployed" },
+    stat: { value: "$700M+", label: "Capital Deployed" },
   },
 ] as const;
 
@@ -56,7 +56,9 @@ export default function CapabilitiesMatrix() {
           <div
             key={cap.eyebrow}
             className={`py-10 lg:py-0 lg:px-12 first:lg:pl-0 last:lg:pr-0 ${
-              i !== 0 ? "lg:border-l border-t lg:border-t-0 border-[#1F2937]" : ""
+              i !== 0
+                ? "lg:border-l border-t lg:border-t-0 border-[#1F2937]"
+                : ""
             }`}
           >
             {/* Index */}
@@ -69,9 +71,7 @@ export default function CapabilitiesMatrix() {
             </span>
 
             {/* Title */}
-            <h3
-              className="font-display font-bold italic text-[24px] md:text-[26px] leading-tight text-hkb-white mb-6 whitespace-pre-line"
-            >
+            <h3 className="font-display font-bold italic text-[24px] md:text-[26px] leading-tight text-hkb-white mb-6 whitespace-pre-line">
               {cap.title}
             </h3>
 

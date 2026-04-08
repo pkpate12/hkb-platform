@@ -49,13 +49,12 @@ export default function VenturesPage() {
               className="font-sans text-hkb-text-body text-[16px] md:text-[17px] lg:text-[18px] max-w-md leading-[1.75] mb-10 animate-fade-up"
               style={{ animationDelay: "1.1s" }}
             >
-              HKB Ventures is the strategic technology investment arm of HKB
-              Group. We identify and partner with high-potential platforms
-              across hospitality, travel tech, and other sectors that possess
-              the power to transform the global marketplace. By combining growth
-              capital with a live operational environment, we offer our partners
-              a unique platform to test, refine, and scale emerging
-              technologies.
+              HKB Ventures is the strategic technology investment arm of HKB. We
+              identify and partner with high-potential platforms across
+              hospitality, travel tech, and other sectors that possess the power
+              to transform the global marketplace. By combining growth capital
+              with a live operational environment, we offer our partners a
+              unique platform to test, refine, and scale emerging technologies.
             </p>
 
             <div className="animate-fade-up" style={{ animationDelay: "1.4s" }}>

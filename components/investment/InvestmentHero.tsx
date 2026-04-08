@@ -58,7 +58,7 @@ export default function InvestmentHero() {
             HKB Investment Group is a vertically integrated owner, developer,
             and operator of high-performance real estate assets. Since 2016, we
             have leveraged our foundation in hospitality to build a diversified
-            $1B+ portfolio spanning residential, commercial, and healthcare
+            $700M+ portfolio spanning residential, commercial, and healthcare
             sectors — uniting institutional discipline with an entrepreneurial
             mindset to deliver lasting value.
           </p>

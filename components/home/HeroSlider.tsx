@@ -24,7 +24,7 @@ const SLIDES = [
 
 const STATS = [
   // {
-  //   number: "$1B",
+  //   number: "$700M",
   //   label: "ASSETS UNDER MANAGEMENT",
   //   description:
   //     "A disciplined investment track record built on over a decade of institutional expertise and growth.",
