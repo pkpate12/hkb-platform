@@ -11,25 +11,33 @@ export default function BrandGrid() {
       </p>
 
       {/* ── Hospitality header — mirrors PropertySection style ────────────── */}
-      <div className="flex items-start gap-6 lg:gap-10 mb-10 md:mb-14 pb-8 md:pb-10 border-b border-hkb-white/[0.12]">
-        <span
-          className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-none shrink-0"
-          style={{ color: 'rgba(197, 160, 89, 0.70)' }}
-          aria-hidden="true"
-        >
-          01
-        </span>
-        <div className="pt-3">
-          <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.25em] mb-3">
-            Hospitality
-          </p>
-          <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-[#F5F5F5]">
-            Hospitality Portfolio
-          </h2>
-          <p className="font-sans font-normal text-[16px] leading-[1.6] text-hkb-text-body mt-3 max-w-125">
-            A diversified collection of select-service and full-service hotel assets across high-traffic transit and business corridors.
-          </p>
+      <div className="flex items-start justify-between gap-6 lg:gap-10 mb-10 md:mb-14 pb-8 md:pb-10 border-b border-hkb-white/[0.12]">
+        <div className="flex items-start gap-6 lg:gap-10">
+          <span
+            className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-none shrink-0"
+            style={{ color: 'rgba(197, 160, 89, 0.70)' }}
+            aria-hidden="true"
+          >
+            01
+          </span>
+          <div className="pt-3">
+            <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.25em] mb-3">
+              Hospitality
+            </p>
+            <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-[#F5F5F5]">
+              Hospitality Portfolio
+            </h2>
+            <p className="font-sans font-normal text-[16px] leading-[1.6] text-hkb-text-body mt-3 max-w-125">
+              A diversified collection of select-service and full-service hotel assets across high-traffic transit and business corridors.
+            </p>
+          </div>
         </div>
+        <a
+          href="https://hkbhotelgroup.com/portfolio"
+          className="shrink-0 self-center inline-flex items-center gap-3 px-8 py-3 font-sans font-medium text-[11px] uppercase tracking-[0.15em] border border-white/20 text-hkb-white no-underline transition-all duration-300 hover:border-hkb-gold hover:text-hkb-gold"
+        >
+          View Hotel Portfolio →
+        </a>
       </div>
 
       {/* ── Brand logo categories ─────────────────────────────────────────── */}
@@ -73,6 +81,7 @@ export default function BrandGrid() {
           )}
         </div>
       ))}
+
     </section>
   );
 }

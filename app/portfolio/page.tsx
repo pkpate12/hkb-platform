@@ -3,7 +3,9 @@ import { headers } from 'next/headers';
 import PortfolioHero from '@/components/portfolio/PortfolioHero';
 import BrandGrid from '@/components/portfolio/BrandGrid';
 import PropertyGrid from '@/components/portfolio/PropertyGrid';
+import HotelGrid from '@/components/portfolio/HotelGrid';
 import InteractiveMapClient from '@/components/portfolio/InteractiveMapClient';
+import { getHotels } from '@/lib/sanity.fetch';
 
 export const metadata: Metadata = {
   title: 'Portfolio — HKB Hotel Group',
@@ -18,12 +20,20 @@ export default async function PortfolioPage() {
     headersList.get('host') === 'hkbinvestmentgroup.com' ||
     headersList.get('host') === 'www.hkbinvestmentgroup.com';
 
+  const hotels = isInvestmentDomain ? [] : await getHotels();
+
   return (
     <>
       <main className="bg-hkb-black">
         <PortfolioHero />
-        <BrandGrid />
-        {isInvestmentDomain && <PropertyGrid />}
+        {isInvestmentDomain ? (
+          <>
+            <BrandGrid />
+            <PropertyGrid />
+          </>
+        ) : (
+          <HotelGrid hotels={hotels} />
+        )}
         <InteractiveMapClient />
       </main>
     </>

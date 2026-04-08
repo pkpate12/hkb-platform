@@ -83,6 +83,72 @@ export async function getPost(slug: string): Promise<SanityPost | null> {
   return client.fetch<SanityPost | null>(query, { slug }, { next: { revalidate: 60 } });
 }
 
+// ─── Person types & fetcher ───────────────────────────────────────────────────
+
+export interface SanitySpan {
+  _key: string;
+  _type: 'span';
+  text: string;
+  marks: string[];
+}
+
+export interface SanityBlock {
+  _key: string;
+  _type: 'block';
+  children: SanitySpan[];
+  markDefs: Array<{ _key: string; _type: string; href?: string }>;
+}
+
+export interface SanityPerson {
+  _id: string;
+  name: string;
+  position: string | null;
+  image: { asset: { _ref: string }; alt?: string } | null;
+  bio: SanityBlock[] | null;
+  order: number;
+}
+
+const PERSON_FIELDS = `
+  _id,
+  name,
+  position,
+  image { asset, alt },
+  bio,
+  order
+`;
+
+export async function getPeople(category: 'hotel' | 'investment'): Promise<SanityPerson[]> {
+  const query = `*[_type == "person" && $category in categories] | order(order asc) { ${PERSON_FIELDS} }`;
+  return client.fetch<SanityPerson[]>(query, { category }, { next: { revalidate: 60 } });
+}
+
+// ─── Hotel types & fetcher ────────────────────────────────────────────────────
+
+export interface SanityHotel {
+  _id: string;
+  name: string;
+  image: { asset: { _ref: string }; alt?: string } | null;
+  url: string | null;
+  status: 'active' | 'sold';
+  location: { city: string; state: string };
+  filter: string;
+}
+
+const HOTEL_FIELDS = `
+  _id,
+  name,
+  image { asset, alt },
+  url,
+  status,
+  location { city, state },
+  filter
+`;
+
+export async function getHotels(): Promise<SanityHotel[]> {
+  const query = `*[_type == "hotel"] | order(name asc) { ${HOTEL_FIELDS} }`;
+  return client.fetch<SanityHotel[]>(query, {}, { next: { revalidate: 60 } });
+}
+
 // ─── Date helper ──────────────────────────────────────────────────────────────
 
 /** Format ISO date "2026-02-01" → "Feb 2026" */

@@ -16,7 +16,7 @@
  *   /hkb-venture.png
  */
 
-export type Domain = 'investment' | 'hotel';
+export type Domain = "investment" | "hotel";
 
 export interface LogoConfig {
   src: string;
@@ -25,16 +25,16 @@ export interface LogoConfig {
 
 export function getLogoConfig(pathname: string, domain: Domain): LogoConfig {
   // Level 1 — path wins regardless of domain
-  if (pathname.startsWith('/capital')) {
-    return { src: '/hkb-capital.png', alt: 'HKB Capital Logo' };
+  if (pathname.startsWith("/capital")) {
+    return { src: "/hkb-capital.png", alt: "HKB Capital Logo" };
   }
-  if (pathname.startsWith('/ventures')) {
-    return { src: '/hkb-venture.png', alt: 'HKB Ventures Logo' };
+  if (pathname.startsWith("/ventures")) {
+    return { src: "/hkb-venture.png", alt: "HKB Ventures Logo" };
   }
   // Level 2 — domain fallback
-  if (domain === 'investment') {
-    return { src: '/hkb-investments.png', alt: 'HKB Investments Logo' };
+  if (domain === "investment") {
+    return { src: "/hkb-investments.png", alt: "HKB Investments Logo" };
   }
   // Level 3 — default
-  return { src: '/hkb-hotel.png', alt: 'HKB Hotel Group' };
+  return { src: "/hkb-hotel.png", alt: "HKB Hotel Group" };
 }

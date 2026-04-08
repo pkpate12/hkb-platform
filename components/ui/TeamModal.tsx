@@ -3,14 +3,51 @@
 import { useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import type { SanityBlock, SanitySpan } from "@/lib/sanity.fetch";
 
 export interface TeamMember {
   name: string;
   role: string;
   src: string | null;
   alt: string;
-  bio: string;
+  bio: SanityBlock[] | null;
   linkedIn?: string;
+}
+
+// ── Minimal Portable Text renderer ───────────────────────────────────────────
+// Handles: normal paragraphs, em, strong, links — matches the person schema.
+function renderSpan(span: SanitySpan, markDefs: TeamMember['bio'][number]['markDefs']) {
+  let content: React.ReactNode = span.text;
+
+  for (const mark of span.marks) {
+    if (mark === 'em')     { content = <em key={mark}>{content}</em>; continue; }
+    if (mark === 'strong') { content = <strong key={mark}>{content}</strong>; continue; }
+    // Link annotation — look up the markDef by _key
+    const def = markDefs?.find((d) => d._key === mark);
+    if (def?._type === 'link' && def.href) {
+      content = (
+        <a key={mark} href={def.href} target="_blank" rel="noopener noreferrer"
+          className="text-hkb-gold underline underline-offset-2 hover:opacity-80 transition-opacity">
+          {content}
+        </a>
+      );
+    }
+  }
+  return content;
+}
+
+function PortableTextBio({ blocks }: { blocks: SanityBlock[] }) {
+  return (
+    <div className="flex flex-col gap-4">
+      {blocks.map((block) => (
+        <p key={block._key} className="font-sans font-normal text-[15px] md:text-[16px] leading-[1.8] text-hkb-text-body max-w-100">
+          {block.children.map((span) => (
+            <span key={span._key}>{renderSpan(span, block.markDefs)}</span>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
 }
 
 interface Props {
@@ -141,10 +178,10 @@ export default function TeamModal({ member, memberIndex, totalMembers, onClose, 
           {/* Gold rule */}
           <div className="w-8 h-0.5 bg-hkb-gold mb-7 shrink-0" />
 
-          {/* Bio — full text, no clamping */}
-          <p className="font-sans font-normal text-[15px] md:text-[16px] leading-[1.8] text-hkb-text-body max-w-100">
-            {member.bio}
-          </p>
+          {/* Bio */}
+          {member.bio && member.bio.length > 0 && (
+            <PortableTextBio blocks={member.bio} />
+          )}
 
          
         </div>
