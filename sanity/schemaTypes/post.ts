@@ -64,6 +64,29 @@ export const postType = defineType({
       of: [{ type: 'block' }],
     }),
     defineField({
+      name: 'order',
+      title: 'Display Order',
+      type: 'number',
+      description: 'Lower numbers appear first (e.g. 1 for top story).',
+      initialValue: 99,
+      validation: (rule) => rule.integer().positive(),
+    }),
+    defineField({
+      name: 'page',
+      title: 'Page',
+      description: 'Select which site(s) this post should appear on.',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        list: [
+          { title: 'Investment', value: 'investment' },
+          { title: 'Hotel',      value: 'hotel'      },
+        ],
+        layout: 'grid',
+      },
+      validation: (rule) => rule.min(1).error('Select at least one page.'),
+    }),
+    defineField({
       name: 'image',
       title: 'Featured Image',
       type: 'image',

@@ -213,14 +213,11 @@ export default function Navbar({ domain }: NavbarProps) {
             </li>
           )}
 
-          {/* News — investment domain only */}
-          {domain === 'investment' && (
-            <li>
-              <Link href="/news" className={linkClass("/news")}>
-                News
-              </Link>
-            </li>
-          )}
+          <li>
+            <Link href="/news" className={linkClass("/news")}>
+              News
+            </Link>
+          </li>
 
           <li>
             <Link
@@ -318,17 +315,14 @@ export default function Navbar({ domain }: NavbarProps) {
             </li>
           )}
 
-          {/* News — investment domain only */}
-          {domain === 'investment' && (
-            <li>
-              <Link
-                href="/news"
-                className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-gold transition-colors"
-              >
-                News
-              </Link>
-            </li>
-          )}
+          <li>
+            <Link
+              href="/news"
+              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-gold transition-colors"
+            >
+              News
+            </Link>
+          </li>
           <li>
             <Link
               href="/contact"

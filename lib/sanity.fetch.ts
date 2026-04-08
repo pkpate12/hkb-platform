@@ -28,6 +28,7 @@ const POST_FIELDS = `
   excerpt,
   readTime,
   isFeatured,
+  order,
   body,
   image {
     asset,
@@ -46,23 +47,27 @@ const POST_FIELDS = `
  * Fetch the single most-recent post flagged isFeatured == true.
  * Returns null when none are flagged so the UI can fall back gracefully.
  */
-export async function getFeaturedPost(): Promise<SanityPost | null> {
-  const query = `*[_type == "post" && isFeatured == true] | order(publishedDate desc) [0] { ${POST_FIELDS} }`;
-  return client.fetch<SanityPost | null>(query, {}, { next: { revalidate: 60 } });
+export async function getFeaturedPost(page?: 'hotel' | 'investment'): Promise<SanityPost | null> {
+  const pageFilter = page ? ` && $page in page` : '';
+  const query = `*[_type == "post" && isFeatured == true${pageFilter}] | order(order asc, publishedDate desc) [0] { ${POST_FIELDS} }`;
+  const params = page ? { page } : {};
+  return client.fetch<SanityPost | null>(query, params, { next: { revalidate: 60 } });
 }
 
 /**
  * Fetch posts ordered by recency.
+ * Pass page to filter by site ('hotel' | 'investment').
  * Pass excludeId to omit a post already shown in the featured slot.
  * Pass a limit to cap the result (e.g. 3 for the home-page preview).
  */
-export async function getNews(limit?: number, excludeId?: string): Promise<SanityPost[]> {
-  const filter = excludeId
-    ? `*[_type == "post" && _id != $excludeId]`
-    : `*[_type == "post"]`;
+export async function getNews(limit?: number, excludeId?: string, page?: 'hotel' | 'investment'): Promise<SanityPost[]> {
+  const pageFilter = page ? ` && $page in page` : '';
+  const excludeFilter = excludeId ? ` && _id != $excludeId` : '';
   const slice = limit ? `[0...${limit}]` : '';
-  const query = `${filter} | order(publishedDate desc) ${slice} { ${POST_FIELDS} }`;
-  const params = excludeId ? { excludeId } : {};
+  const query = `*[_type == "post"${pageFilter}${excludeFilter}] | order(order asc, publishedDate desc) ${slice} { ${POST_FIELDS} }`;
+  const params: Record<string, string> = {};
+  if (page) params.page = page;
+  if (excludeId) params.excludeId = excludeId;
   return client.fetch<SanityPost[]>(query, params, { next: { revalidate: 60 } });
 }
 

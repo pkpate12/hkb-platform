@@ -14,9 +14,10 @@ const COMPANY_LINKS = [
 ];
 
 const HOTEL_COMPANY_LINKS = [
-  { label: "About Us",  href: "/about"     },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Contact",   href: "/contact"   },
+  { label: "About Us",    href: "/about"     },
+  { label: "Portfolio",   href: "/portfolio" },
+  { label: "News & Press",href: "/news"      },
+  { label: "Contact",     href: "/contact"   },
 ];
 
 const SHARED_ECOSYSTEM_LINKS = [

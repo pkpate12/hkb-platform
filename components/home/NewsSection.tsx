@@ -2,8 +2,12 @@ import Link from 'next/link';
 import NewsCard from '@/components/ui/NewsCard';
 import { getNews, formatPostDate } from '@/lib/sanity.fetch';
 
-export default async function NewsSection() {
-  const posts = await getNews(3);
+interface NewsSectionProps {
+  page?: 'hotel' | 'investment';
+}
+
+export default async function NewsSection({ page }: NewsSectionProps) {
+  const posts = await getNews(3, undefined, page);
 
   return (
     <section

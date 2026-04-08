@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import NewsHero from '@/components/news/NewsHero';
 import NewsGrid from '@/components/news/NewsGrid';
 import { getFeaturedPost, getNews } from '@/lib/sanity.fetch';
@@ -10,8 +11,15 @@ export const metadata: Metadata = {
 };
 
 export default async function NewsPage() {
-  const featured = await getFeaturedPost();
-  const posts = await getNews(undefined, featured?._id);
+  const headersList = await headers();
+  const isInvestmentDomain =
+    headersList.get('x-domain') === 'investment' ||
+    headersList.get('host') === 'hkbinvestmentgroup.com' ||
+    headersList.get('host') === 'www.hkbinvestmentgroup.com';
+
+  const page = isInvestmentDomain ? 'investment' : 'hotel';
+  const featured = await getFeaturedPost(page);
+  const posts = await getNews(undefined, featured?._id, page);
 
   return (
     <>
