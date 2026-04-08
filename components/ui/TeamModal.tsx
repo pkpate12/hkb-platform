@@ -16,7 +16,7 @@ export interface TeamMember {
 
 // ── Minimal Portable Text renderer ───────────────────────────────────────────
 // Handles: normal paragraphs, em, strong, links — matches the person schema.
-function renderSpan(span: SanitySpan, markDefs: TeamMember['bio'][number]['markDefs']) {
+function renderSpan(span: SanitySpan, markDefs: SanityBlock['markDefs']) {
   let content: React.ReactNode = span.text;
 
   for (const mark of span.marks) {
