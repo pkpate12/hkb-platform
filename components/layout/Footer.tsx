@@ -26,10 +26,10 @@ const SHARED_ECOSYSTEM_LINKS = [
 ];
 
 const colHeadingClass =
-  "font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.20em] mb-6";
+  "font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-[0.20em] mb-6";
 
 const colLinkClass =
-  "font-sans font-bold text-[14px] text-[#F5F5F5] uppercase tracking-[0.04em] no-underline transition-colors duration-300 hover:text-hkb-gold";
+  "font-sans font-bold text-[14px] text-[#F5F5F5] uppercase tracking-[0.04em] no-underline transition-colors duration-300 hover:text-hkb-silver-light";
 
 interface FooterProps {
   domain: Domain;

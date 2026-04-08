@@ -1,16 +1,19 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
+import { resolveDomain, BRAND } from '@/lib/domain';
 import AboutHero from '@/components/about/AboutHero';
 import OurStory from '@/components/about/OurStory';
 import CharitableSection from '@/components/about/CharitableSection';
 import TeamGrid from '@/components/about/TeamGrid';
 import { getPeople } from '@/lib/sanity.fetch';
 
-export const metadata: Metadata = {
-  title: 'About Us — HKB Hotel Group',
-  description:
-    'Learn about HKB Hotel Group — our vision, mission, story, and the team behind the platform.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = BRAND[await resolveDomain()];
+  return {
+    title: `About Us — ${brand}`,
+    description: `Learn about ${brand} — our vision, mission, story, and the team behind the platform.`,
+  };
+}
 
 export default async function AboutPage() {
   const headersList = await headers();

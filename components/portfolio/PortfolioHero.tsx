@@ -170,7 +170,7 @@ export default function PortfolioHero() {
       {/* Center headline */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-4 text-center pointer-events-none w-full px-4 md:px-12 lg:px-12 xl:px-[120px]">
         <p
-          className="font-sans font-bold text-[13px] md:text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-4 md:mb-5 animate-fade-up"
+          className="font-sans font-bold text-[13px] md:text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-4 md:mb-5 animate-fade-up"
           style={{ animationDelay: "0.6s" }}
         >
           Our Portfolio
@@ -228,7 +228,7 @@ export default function PortfolioHero() {
         >
           {labelText}
         </div>
-        <div className="w-10 h-px bg-hkb-gold mt-2 ml-auto" />
+        <div className="w-10 h-px bg-blue-accent mt-2 ml-auto" />
       </div>
     </section>
   );

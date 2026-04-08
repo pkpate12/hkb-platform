@@ -27,7 +27,7 @@ function renderSpan(span: SanitySpan, markDefs: SanityBlock['markDefs']) {
     if (def?._type === 'link' && def.href) {
       content = (
         <a key={mark} href={def.href} target="_blank" rel="noopener noreferrer"
-          className="text-hkb-gold underline underline-offset-2 hover:opacity-80 transition-opacity">
+          className="text-hkb-silver-light underline underline-offset-2 hover:opacity-80 transition-opacity">
           {content}
         </a>
       );
@@ -155,7 +155,7 @@ export default function TeamModal({ member, memberIndex, totalMembers, onClose, 
             </>
           ) : (
             <div className="w-full h-full bg-[#111827] flex items-center justify-center">
-              <span className="font-display font-bold text-[96px] leading-none text-hkb-gold/80 select-none">
+              <span className="font-display font-bold text-[96px] leading-none text-hkb-silver select-none">
                 {(member.name.trim().split(/\s+/)[0]?.[0] ?? '') +
                  (member.name.trim().split(/\s+/).at(-1)?.[0] ?? '')}
               </span>
@@ -166,7 +166,7 @@ export default function TeamModal({ member, memberIndex, totalMembers, onClose, 
         {/* ── Right: Info ───────────────────────────────────────────── */}
         <div className="flex flex-col px-8 md:px-10 pt-10 pb-8 min-h-0 max-h-[90vh] overflow-y-auto">
           {/* Role */}
-          <p className="font-sans font-bold text-[11px] text-hkb-gold uppercase tracking-[0.25em] mb-5 shrink-0">
+          <p className="font-sans font-bold text-[11px] text-hkb-silver-light uppercase tracking-[0.25em] mb-5 shrink-0">
             {member.role}
           </p>
 
@@ -176,7 +176,7 @@ export default function TeamModal({ member, memberIndex, totalMembers, onClose, 
           </h2>
 
           {/* Gold rule */}
-          <div className="w-8 h-0.5 bg-hkb-gold mb-7 shrink-0" />
+          <div className="w-8 h-0.5 bg-blue-accent mb-7 shrink-0" />
 
           {/* Bio */}
           {member.bio && member.bio.length > 0 && (

@@ -4,7 +4,7 @@ export default function OurStory() {
   return (
     <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pb-20 md:pb-30 lg:pb-40">
       {/* Section label */}
-      <p className="reveal-in font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] pt-20 md:pt-30 lg:pt-40 pb-0 mb-10 md:mb-14 lg:mb-16 border-t border-hkb-border-divider">
+      <p className="reveal-in font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] pt-20 md:pt-30 lg:pt-40 pb-0 mb-10 md:mb-14 lg:mb-16 border-t border-hkb-border-divider">
         Our Story
       </p>
       {/* Segment A — Photo left, text right */}
@@ -23,7 +23,7 @@ export default function OurStory() {
         <div>
           <div
             className="font-display font-bold text-[64px] leading-none mb-4"
-            style={{ color: "rgba(197, 160, 89, 0.70)" }}
+            style={{ color: "rgba(209, 213, 219, 0.70)" }}
             aria-hidden="true"
           >
             2016
@@ -45,7 +45,7 @@ export default function OurStory() {
       {/* Corrected: Only one closing div here */}
       {/* Segment B — Centered pull quote */}
       <div className="reveal-in max-w-200 mx-auto mb-20 md:mb-section-bottom lg:mb-30 text-center relative">
-        <div className="w-12 h-0.5 bg-hkb-gold mx-auto mb-12" />
+        <div className="w-12 h-0.5 bg-blue-accent mx-auto mb-12" />
 
         <blockquote className="font-display font-normal not-italic text-[20px] md:text-[22px] lg:text-[24px] leading-[1.6] text-hkb-white mb-6">
           <span className="italic">
@@ -67,7 +67,7 @@ export default function OurStory() {
         <div>
           <div
             className="font-display font-bold text-[64px] leading-none mb-4"
-            style={{ color: "rgba(197, 160, 89, 0.70)" }}
+            style={{ color: "rgba(209, 213, 219, 0.70)" }}
             aria-hidden="true"
           >
             Today

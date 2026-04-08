@@ -31,7 +31,7 @@ export default function NewsGrid({ posts }: { posts: SanityPost[] }) {
                 {f.label}
                 {/* Gold underline indicator */}
                 <span
-                  className={`absolute bottom-0 left-0 right-0 h-0.5 bg-hkb-gold origin-left transition-transform duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${
+                  className={`absolute bottom-0 left-0 right-0 h-0.5 bg-blue-accent origin-left transition-transform duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />

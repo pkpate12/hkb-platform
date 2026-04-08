@@ -6,7 +6,7 @@ export default function BrandGrid() {
     <section className="reveal-in w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-20 md:pb-30 lg:pb-40">
 
       {/* ── Section label ────────────────────────────────────────────────── */}
-      <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-10 md:mb-14">
+      <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-10 md:mb-14">
         Our Managed Portfolio
       </p>
 
@@ -15,13 +15,13 @@ export default function BrandGrid() {
         <div className="flex items-start gap-6 lg:gap-10">
           <span
             className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-none shrink-0"
-            style={{ color: 'rgba(197, 160, 89, 0.70)' }}
+            style={{ color: 'rgba(209, 213, 219, 0.70)' }}
             aria-hidden="true"
           >
             01
           </span>
           <div className="pt-3">
-            <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.25em] mb-3">
+            <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.25em] mb-3">
               Hospitality
             </p>
             <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-[#F5F5F5]">
@@ -34,7 +34,7 @@ export default function BrandGrid() {
         </div>
         <a
           href="https://hkbhotelgroup.com/portfolio"
-          className="shrink-0 self-center inline-flex items-center gap-3 px-8 py-3 font-sans font-medium text-[11px] uppercase tracking-[0.15em] border border-white/20 text-hkb-white no-underline transition-all duration-300 hover:border-hkb-gold hover:text-hkb-gold"
+          className="shrink-0 self-center inline-flex items-center gap-3 px-8 py-3 font-sans font-medium text-[11px] uppercase tracking-[0.15em] text-hkb-white no-underline transition-all duration-300"
         >
           View Hotel Portfolio →
         </a>

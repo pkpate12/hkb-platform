@@ -10,6 +10,7 @@ import ArticleHeader from '@/components/news/ArticleHeader';
 import ArticleBody from '@/components/news/ArticleBody';
 import RelatedArticles from '@/components/news/RelatedArticles';
 import { ALL_ARTICLES } from '@/constants/news';
+import { resolveDomain, BRAND } from '@/lib/domain';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -21,17 +22,18 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const brand = BRAND[await resolveDomain()];
   const post = await getPost(slug);
   if (post) {
     return {
-      title: `${post.title} — HKB Hotel Group`,
+      title: `${post.title} — ${brand}`,
       description: post.excerpt,
     };
   }
   const article = ALL_ARTICLES.find((a) => a.slug === slug);
   if (!article) return {};
   return {
-    title: `${article.headline} — HKB Hotel Group`,
+    title: `${article.headline} — ${brand}`,
     description: article.summary,
   };
 }
@@ -64,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
         <header className="px-4 md:px-12 lg:px-12 xl:px-[120px] mb-8">
           {/* Category + date */}
           <div className="flex items-center gap-3 mb-6">
-            <span className="font-sans font-bold text-[11px] uppercase tracking-[0.16em] text-hkb-gold">
+            <span className="font-sans font-bold text-[11px] uppercase tracking-[0.16em] text-hkb-silver-light">
               {post.category}
             </span>
             <span className="text-hkb-white/20 text-[11px]">·</span>

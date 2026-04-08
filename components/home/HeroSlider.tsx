@@ -36,7 +36,7 @@ const STATS = [
       "A robust portfolio with a primary focus on high-growth markets across the Southeast United States.",
   },
   {
-    number: "4500+",
+    number: "3500+",
     label: "GUEST ROOMS",
     description:
       "Expertly managed across the Choice, Wyndham, Hyatt, IHG, Best Western, and Radisson families.",
@@ -209,7 +209,7 @@ export default function HeroSlider() {
         style={{ willChange: "transform" }}
       >
         <div
-          className="w-12 h-0.5 bg-hkb-gold mb-6 lg:mb-8 animate-line-reveal origin-left"
+          className="w-12 h-0.5 bg-blue-accent mb-6 lg:mb-8 animate-line-reveal origin-left"
           style={{ animationDelay: "0.6s" }}
         />
         <h1
@@ -234,13 +234,13 @@ export default function HeroSlider() {
         >
           <Link
             href="/portfolio"
-            className="inline-flex items-center justify-center min-h-11 px-7 lg:px-9 py-3 lg:py-4 font-sans font-medium text-[14px] lg:text-[15px] tracking-[0.02em] text-black bg-hkb-gold border border-hkb-gold transition-all duration-350 hover:bg-hkb-gold-hover hover:border-hkb-gold-hover hover:-translate-y-0.5 hover:shadow-gold-hover"
+            className="inline-flex items-center justify-center min-h-11 px-7 lg:px-9 py-3 lg:py-4 font-sans font-bold text-[12px] uppercase tracking-[0.15em] text-hkb-black bg-silver-gradient transition-all duration-300 hover:opacity-90"
           >
             Explore Our Portfolio
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center min-h-11 px-7 lg:px-9 py-3 lg:py-4 font-sans font-medium text-[14px] lg:text-[15px] tracking-[0.02em] text-hkb-white bg-transparent border border-white transition-all duration-350 hover:bg-white/8 hover:-translate-y-0.5 hover:shadow-white-hover"
+            className="inline-flex items-center justify-center min-h-11 px-7 lg:px-9 py-3 lg:py-4 font-sans font-medium text-[14px] lg:text-[15px] tracking-[0.02em] text-hkb-white bg-transparent transition-all duration-300 hover:bg-white/8"
           >
             Partner With Us
           </Link>
@@ -276,7 +276,7 @@ export default function HeroSlider() {
           <div className="font-sans font-medium text-[14px] text-hkb-white uppercase tracking-widest whitespace-nowrap">
             {labelText}
           </div>
-          <div className="w-10 h-px bg-hkb-gold mt-2 ml-auto" />
+          <div className="w-10 h-px bg-blue-accent mt-2 ml-auto" />
         </div>
       </div>
 
@@ -304,7 +304,7 @@ export default function HeroSlider() {
                   i !== STATS.length - 1 ? "lg:border-r" : ""
                 } ${i !== 0 ? "lg:pl-12" : ""} lg:pr-12 last:lg:pr-0`}
               >
-                <div className="font-display font-bold text-[28px] lg:text-[36px] text-hkb-gold mb-1 leading-tight">
+                <div className="font-display font-bold text-[28px] lg:text-[36px] text-hkb-silver-light mb-1 leading-tight">
                   {stat.number}
                 </div>
                 <div className="font-sans font-bold text-[12px] text-hkb-white uppercase tracking-widest mb-3">

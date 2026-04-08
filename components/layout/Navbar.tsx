@@ -91,17 +91,18 @@ export default function Navbar({ domain }: NavbarProps) {
   }, []);
 
   const ecosystemActive =
-    pathname.startsWith("/investment") ||
+    !!pathname &&
+    (pathname.startsWith("/investment") ||
     pathname.startsWith("/capital") ||
-    pathname.startsWith("/ventures");
+    pathname.startsWith("/ventures"));
 
   const linkClass = (href: string) => {
     const isActive =
       pathname === href || (href !== "/" && pathname.startsWith(href));
     return `relative font-sans font-normal text-[13px] uppercase tracking-[0.06em] no-underline transition-colors duration-300 pb-1 ${
       isActive
-        ? "text-hkb-gold border-b border-hkb-gold"
-        : "text-hkb-white/80 hover:text-hkb-gold"
+        ? "text-hkb-silver-light border-b border-[#3B75F2]"
+        : "text-hkb-white/80 hover:text-hkb-silver-light"
     }`;
   };
 
@@ -122,7 +123,7 @@ export default function Navbar({ domain }: NavbarProps) {
         {/* Logo — resolves via hierarchy: path override → domain → default */}
         <Link
           href="/"
-          className="relative shrink-0 block h-14 w-40"
+          className="relative shrink-0 block h-18 w-52"
           aria-label={`${logo.alt} — Home`}
         >
           <Image
@@ -157,8 +158,8 @@ export default function Navbar({ domain }: NavbarProps) {
                 aria-label="Ecosystem menu"
                 className={`font-sans font-normal text-[13px] uppercase tracking-[0.06em] transition-colors duration-300 pb-1 inline-flex items-center gap-2 bg-transparent border-none cursor-pointer leading-none ${
                   ecosystemActive
-                    ? "text-hkb-gold border-b border-hkb-gold"
-                    : "text-hkb-white/80 hover:text-hkb-gold"
+                    ? "text-hkb-silver-light border-b border-[#3B75F2]"
+                    : "text-hkb-white/80 hover:text-hkb-silver-light"
                 }`}
               >
                 Ecosystem
@@ -194,7 +195,7 @@ export default function Navbar({ domain }: NavbarProps) {
                       <a
                         key={item.label}
                         href={item.href}
-                        className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
+                        className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-silver-light hover:bg-white/5 transition-colors no-underline"
                       >
                         {item.label}
                       </a>
@@ -202,7 +203,7 @@ export default function Navbar({ domain }: NavbarProps) {
                       <Link
                         key={item.label}
                         href={item.href}
-                        className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-gold hover:bg-white/5 transition-colors no-underline"
+                        className="block px-6 py-4 font-sans text-[12px] uppercase tracking-widest text-hkb-white/70 hover:text-hkb-silver-light hover:bg-white/5 transition-colors no-underline"
                       >
                         {item.label}
                       </Link>
@@ -222,7 +223,7 @@ export default function Navbar({ domain }: NavbarProps) {
           <li>
             <Link
               href="/contact"
-              className="font-sans font-medium text-[11px] uppercase tracking-[0.15em] px-6 py-3 border border-white/20 text-hkb-white hover:border-hkb-gold hover:text-hkb-gold transition-all duration-300 no-underline"
+              className="font-sans font-medium text-[11px] uppercase tracking-[0.15em] px-6 py-3 border border-white/20 text-hkb-white hover:border-[#3B75F2] hover:text-hkb-silver-light transition-all duration-300 no-underline"
             >
               Contact
             </Link>
@@ -257,7 +258,7 @@ export default function Navbar({ domain }: NavbarProps) {
           <li>
             <Link
               href="/about"
-              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-gold transition-colors"
+              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-silver-light transition-colors"
             >
               About Us
             </Link>
@@ -265,7 +266,7 @@ export default function Navbar({ domain }: NavbarProps) {
           <li>
             <Link
               href="/portfolio"
-              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-gold transition-colors"
+              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-silver-light transition-colors"
             >
               Portfolio
             </Link>
@@ -296,14 +297,14 @@ export default function Navbar({ domain }: NavbarProps) {
                       {item.external ? (
                         <a
                           href={item.href}
-                          className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-gold transition-colors"
+                          className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-silver-light transition-colors"
                         >
                           {item.label}
                         </a>
                       ) : (
                         <Link
                           href={item.href}
-                          className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-gold transition-colors"
+                          className="font-sans text-sm uppercase tracking-widest text-hkb-white/60 no-underline hover:text-hkb-silver-light transition-colors"
                         >
                           {item.label}
                         </Link>
@@ -318,7 +319,7 @@ export default function Navbar({ domain }: NavbarProps) {
           <li>
             <Link
               href="/news"
-              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-gold transition-colors"
+              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-silver-light transition-colors"
             >
               News
             </Link>
@@ -326,7 +327,7 @@ export default function Navbar({ domain }: NavbarProps) {
           <li>
             <Link
               href="/contact"
-              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-gold transition-colors"
+              className="font-display text-4xl text-hkb-white no-underline hover:text-hkb-silver-light transition-colors"
             >
               Contact
             </Link>

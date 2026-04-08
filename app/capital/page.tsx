@@ -27,7 +27,7 @@ export default function CapitalPage() {
           {/* Left — Text */}
           <div>
             <p
-              className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.3em] mb-6 animate-fade-up"
+              className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-[0.3em] mb-6 animate-fade-up"
               style={{ animationDelay: "0.4s" }}
             >
               HKB CAPITAL
@@ -43,7 +43,7 @@ export default function CapitalPage() {
             </h1>
 
             <div
-              className="w-12 h-0.5 bg-hkb-gold my-8 animate-line-reveal origin-left"
+              className="w-12 h-0.5 bg-blue-accent my-8 animate-line-reveal origin-left"
               style={{ animationDelay: "0.8s" }}
             />
 
@@ -63,7 +63,7 @@ export default function CapitalPage() {
             >
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center min-h-11 px-8 py-3 bg-hkb-gold text-black font-sans font-bold text-[12px] uppercase tracking-[0.15em] transition-colors duration-300 hover:bg-hkb-gold-hover"
+                className="inline-flex items-center justify-center min-h-11 px-8 py-3 bg-silver-gradient text-hkb-black font-sans font-bold text-[12px] uppercase tracking-[0.15em] transition-all duration-300 hover:opacity-90"
               >
                 Contact Us
               </Link>
@@ -92,13 +92,13 @@ export default function CapitalPage() {
       <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pb-20 md:pb-30 lg:pb-40">
 
         <div className="reveal-in mb-12 md:mb-16">
-          <p className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.2em] mb-5">
+          <p className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-[0.2em] mb-5">
             WHAT WE DO
           </p>
           <h2 className="font-display font-bold text-[28px] md:text-[36px] lg:text-[40px] text-hkb-white mb-6">
             Our Capabilities
           </h2>
-          <div className="w-12 h-0.5 bg-hkb-gold" />
+          <div className="w-12 h-0.5 bg-blue-accent" />
         </div>
 
         {/* Single col on mobile/tablet, 3-col on lg+ */}
@@ -108,7 +108,7 @@ export default function CapitalPage() {
               key={cap.title}
               className={`reveal-in p-6 lg:p-10 ${i < CAPABILITIES.length - 1 ? "lg:border-r border-white/10" : ""} border-b lg:border-b-0 border-white/10`}
             >
-              <h3 className="font-display font-bold text-[18px] md:text-[20px] text-hkb-gold mb-5">
+              <h3 className="font-display font-bold text-[18px] md:text-[20px] text-hkb-silver-light mb-5">
                 {cap.title}
               </h3>
               <p className="font-sans text-[15px] leading-[1.8] text-hkb-text-body">

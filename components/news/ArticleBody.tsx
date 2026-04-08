@@ -37,12 +37,12 @@ function renderBlock(block: BodyBlock, index: number) {
       return (
         <blockquote
           key={index}
-          className="relative my-12 md:my-16 pl-6 md:pl-10 border-l-row border-hkb-gold py-8 md:py-12"
+          className="relative my-12 md:my-16 pl-6 md:pl-10 border-l-row border-hkb-silver-dark py-8 md:py-12"
         >
           <p className="font-display font-normal italic text-[22px] md:text-[26px] leading-[1.55] text-hkb-white mb-5">
             {block.text}
           </p>
-          <cite className="font-sans font-medium text-[14px] text-hkb-gold not-italic">
+          <cite className="font-sans font-medium text-[14px] text-hkb-silver-light not-italic">
             {block.attribution}
           </cite>
         </blockquote>
@@ -69,7 +69,7 @@ export default function ArticleBody({ article }: { article: NewsArticle }) {
           <Link
             key={tag}
             href="/news"
-            className="font-sans font-medium text-[12px] text-hkb-white/45 px-4 py-1.5 border border-[rgba(255,255,255,0.10)] no-underline transition-all duration-300 hover:border-[rgba(197,160,89,0.40)] hover:text-hkb-gold"
+            className="font-sans font-medium text-[12px] text-hkb-white/45 px-4 py-1.5 border border-[rgba(255,255,255,0.10)] no-underline transition-all duration-300 hover:border-[rgba(209,213,219,0.40)] hover:text-hkb-silver-light"
           >
             {tag}
           </Link>

@@ -8,7 +8,7 @@ export default function ArticleHeader({ article }: { article: NewsArticle }) {
       </h1>
 
       {/* Gold divider */}
-      <div className="w-14 h-0.5 bg-hkb-gold mb-10" />
+      <div className="w-14 h-0.5 bg-blue-accent mb-10" />
 
       {/* Byline */}
       <p className="font-sans font-normal text-[14px] text-hkb-white/40 tracking-[0.04em] mb-3 text-left">

@@ -24,7 +24,8 @@
       "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d['version']\\)\")",
       "Bash(ls:*)",
       "WebFetch(domain:unsplash.com)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(xargs sed:*)"
     ]
   }
 }

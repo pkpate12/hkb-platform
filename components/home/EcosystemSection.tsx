@@ -54,7 +54,7 @@ export default function EcosystemSection() {
               style={{ gridTemplateColumns: "100px 1.2fr 2.8fr" }}
             >
               {/* Column 1: Index */}
-              <span className="font-display font-bold text-[32px] text-hkb-text-faded transition-colors duration-400 group-hover:text-hkb-gold/60">
+              <span className="font-display font-bold text-[32px] text-hkb-text-faded transition-colors duration-400 group-hover:text-hkb-silver-dark">
                 {pillar.index}
               </span>
 
@@ -81,7 +81,7 @@ export default function EcosystemSection() {
                   : ""
               }`}
             >
-              <span className="font-display font-bold text-[22px] text-hkb-gold/40 mb-1">
+              <span className="font-display font-bold text-[22px] text-hkb-silver-dark mb-1">
                 {pillar.index}
               </span>
               <h3 className="font-display font-bold text-[26px] md:text-[30px] leading-[1.2] text-hkb-white mb-2">

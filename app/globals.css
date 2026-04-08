@@ -11,10 +11,10 @@
   --color-hkb-bg-elevated: #0b0c10;
   --color-hkb-bg-hover: #0a111f;
 
-  /* ── Gold brand colors ──────────────────────────────── */
-  --color-hkb-gold: #c5a059;
-  --color-hkb-gold-hover: #d4b06a;
-  --color-hkb-gold-error: #d4a054;
+  /* ── Silver brand colors ─────────────────────────────── */
+  --color-hkb-silver-light: #F8F9FA;
+  --color-hkb-silver: #D1D5DB;
+  --color-hkb-silver-dark: #9CA3AF;
 
   /* ── White ─────────────────────────────────────────── */
   --color-hkb-white: #F5F5F5;
@@ -57,11 +57,17 @@
   --border-width-row: 3px;
 
   /* ── Box shadows ────────────────────────────────────── */
-  --shadow-gold-hover: 0 8px 30px rgba(197, 160, 89, 0.25);
-  --shadow-gold-large: 0 16px 48px rgba(197, 160, 89, 0.3);
-  --shadow-gold-card: 0 16px 48px rgba(197, 160, 89, 0.08);
+  --shadow-silver-hover: 0 8px 30px rgba(209, 213, 219, 0.15);
+  --shadow-silver-large: 0 16px 48px rgba(209, 213, 219, 0.18);
+  --shadow-silver-card: 0 16px 48px rgba(209, 213, 219, 0.06);
   --shadow-white-hover: 0 8px 30px rgba(255, 255, 255, 0.06);
   --shadow-white-large: 0 12px 40px rgba(255, 255, 255, 0.06);
+
+  /* ── Silver gradient ─────────────────────────────────── */
+  --background-image-silver-gradient: linear-gradient(135deg, #F8F9FA 0%, #D1D5DB 50%, #9CA3AF 100%);
+
+  /* ── Metallic blue accent ────────────────────────────── */
+  --background-image-blue-accent: linear-gradient(90deg, #1E4494, #3B75F2, #1E4494);
 
   /* ── Animations ─────────────────────────────────────── */
   --animate-fade-up: fadeUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
@@ -159,7 +165,7 @@ body {
   );
 }
 
-/* ── Ecosystem row: gold left-bar on hover ──────────────── */
+/* ── Ecosystem row: blue left-bar on hover ──────────────── */
 .ecosystem-row {
   position: relative;
 }
@@ -170,7 +176,8 @@ body {
   top: 0;
   bottom: 0;
   width: 3px;
-  background: var(--color-hkb-gold);
+  background: linear-gradient(to bottom, #1E4494, #3B75F2, #1E4494);
+  box-shadow: 0 0 15px rgba(42, 98, 212, 0.5);
   transform: scaleY(0);
   transform-origin: center;
   transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -265,7 +272,7 @@ body {
   height: 400px;
   background: radial-gradient(
     ellipse,
-    rgba(197, 160, 89, 0.06) 0%,
+    rgba(209, 213, 219, 0.04) 0%,
     transparent 70%
   );
   pointer-events: none;
@@ -294,7 +301,8 @@ body {
   transform: translateX(-50%) scaleX(0);
   width: calc(100% - 64px);
   height: 2px;
-  background: #ffffff;
+  background: linear-gradient(90deg, #1E4494, #3B75F2, #1E4494);
+  box-shadow: 0 0 8px rgba(42, 98, 212, 0.5);
   transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   transform-origin: center;
 }
@@ -311,7 +319,7 @@ body {
   transform: translateX(0) scaleX(1);
 }
 
-/* ── Story image: gold corner accents ───────────────────── */
+/* ── Story image: blue corner accents ───────────────────── */
 .hkb-story-image {
   position: relative;
   overflow: hidden;
@@ -323,8 +331,8 @@ body {
   left: 0;
   width: 40px;
   height: 40px;
-  border-top: 2px solid var(--color-hkb-gold);
-  border-left: 2px solid var(--color-hkb-gold);
+  border-top: 2px solid #3B75F2;
+  border-left: 2px solid #3B75F2;
   z-index: 2;
   pointer-events: none;
 }
@@ -335,8 +343,8 @@ body {
   right: 0;
   width: 40px;
   height: 40px;
-  border-bottom: 2px solid var(--color-hkb-gold);
-  border-right: 2px solid var(--color-hkb-gold);
+  border-bottom: 2px solid #3B75F2;
+  border-right: 2px solid #3B75F2;
   z-index: 2;
   pointer-events: none;
 }
@@ -350,7 +358,7 @@ body {
   line-height: 0.78;
   margin-right: 14px;
   margin-top: 10px;
-  color: var(--color-hkb-gold);
+  color: var(--color-hkb-silver);
 }
 
 /* ── Team card: bottom photo gradient ───────────────────── */

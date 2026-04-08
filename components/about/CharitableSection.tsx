@@ -19,7 +19,7 @@ export default function CharitableSection() {
             key={charity.name}
             className="group relative w-full h-section-bottom opacity-80 grayscale transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] cursor-pointer hover:opacity-100 hover:grayscale-0 hover:scale-[1.05]"
           >
-            <div className="w-full h-full flex items-center justify-center p-5 border border-hkb-white/8 transition-colors duration-500 group-hover:border-hkb-gold/30">
+            <div className="w-full h-full flex items-center justify-center p-5 border border-hkb-white/8 transition-colors duration-500 group-hover:border-hkb-silver-dark/50">
               <div className="relative w-full h-full">
                 <Image
                   src={charity.src}

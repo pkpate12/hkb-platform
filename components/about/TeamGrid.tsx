@@ -51,7 +51,7 @@ export default function TeamGrid({ members }: TeamGridProps) {
     <>
       <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] py-20 md:py-30 lg:py-40 border-t border-hkb-border-divider">
         <div className="reveal-in">
-          <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-4">
+          <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-4">
             Leadership
           </p>
           <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white mb-10 lg:mb-16">

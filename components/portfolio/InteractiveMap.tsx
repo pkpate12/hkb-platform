@@ -50,7 +50,7 @@ export default function InteractiveMap() {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           {/* Title block */}
           <div>
-            <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-4">
+            <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-4">
               National Presence
             </p>
             <h2 className="font-display font-bold italic text-[26px] md:text-[30px] lg:text-[32px] leading-[1.3] text-[#F5F5F5]">
@@ -62,7 +62,7 @@ export default function InteractiveMap() {
           <div className="flex items-end gap-10 lg:gap-14">
             {TOTAL_STATS.map((stat) => (
               <div key={stat.label} className="text-right">
-                <p className="font-display font-bold text-[22px] md:text-[26px] text-hkb-gold mb-1">
+                <p className="font-display font-bold text-[22px] md:text-[26px] text-hkb-silver-light mb-1">
                   {stat.value}
                 </p>
                 <p className="font-sans font-normal text-[12px] text-hkb-text-faded uppercase tracking-[0.06em]">
@@ -110,11 +110,11 @@ export default function InteractiveMap() {
                   <div className="relative flex items-center justify-center w-4 h-4">
                     <span
                       className="absolute w-full h-full rounded-full animate-ping"
-                      style={{ backgroundColor: "rgba(197,160,89,0.25)" }}
+                      style={{ backgroundColor: "rgba(59,117,242,0.3)" }}
                     />
                     <span
-                      className="relative w-2.5 h-2.5 rounded-full shadow-[0_0_6px_rgba(197,160,89,0.6)]"
-                      style={{ backgroundColor: "#C5A059" }}
+                      className="relative w-2.5 h-2.5 rounded-full shadow-[0_0_8px_rgba(42,98,212,0.7)]"
+                      style={{ backgroundColor: "#3B75F2" }}
                     />
                   </div>
                 </AdvancedMarker>
@@ -139,14 +139,14 @@ export default function InteractiveMap() {
                     onClick={() => setActiveFilter(filter)}
                     className={`relative font-sans font-bold text-[11px] uppercase tracking-[0.20em] px-7 py-5 bg-transparent border-none cursor-pointer whitespace-nowrap transition-colors duration-350 text-right ${
                       isActive
-                        ? "text-hkb-gold"
+                        ? "text-hkb-silver-light"
                         : "text-[#F5F5F5]/70 hover:text-[#F5F5F5]/70"
                     }`}
                   >
                     {filter}
                     {/* Gold vertical bar — right edge */}
                     {isActive && (
-                      <span className="absolute top-0 right-0 w-0.75 h-full bg-hkb-gold" />
+                      <span className="absolute top-0 right-0 w-0.75 h-full bg-blue-accent" />
                     )}
                   </button>
                 );

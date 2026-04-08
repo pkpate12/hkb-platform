@@ -38,7 +38,7 @@ export default function NewsHero({ post }: { post: SanityPost }) {
         <div className="bg-[#0A0B0F] border border-[rgba(255,255,255,0.06)] lg:border-l-0 px-6 py-8 md:px-8 md:py-10 lg:px-14 lg:py-14 flex flex-col justify-center">
           {/* Badge */}
           <div className="mb-6">
-            <span className="font-sans font-bold text-[11px] uppercase tracking-[0.16em] text-hkb-gold border border-hkb-gold px-3 py-1.5">
+            <span className="font-sans font-bold text-[11px] uppercase tracking-[0.16em] text-hkb-silver-light border border-hkb-silver-dark px-3 py-1.5">
               Featured
             </span>
           </div>
@@ -61,10 +61,10 @@ export default function NewsHero({ post }: { post: SanityPost }) {
           {/* Read link */}
           <Link href={`/news/${post.slug}`} className="no-underline">
             <div className="flex items-center gap-3">
-              <span className="font-sans font-semibold text-[13px] uppercase tracking-widest text-hkb-white transition-colors duration-300 hover:text-hkb-gold cursor-pointer">
+              <span className="font-sans font-semibold text-[13px] uppercase tracking-widest text-hkb-white transition-colors duration-300 hover:text-hkb-silver-light cursor-pointer">
                 Read Article
               </span>
-              <span className="w-8 h-8 flex items-center justify-center border border-[rgba(255,255,255,0.20)] text-hkb-white/60 text-[14px] transition-all duration-300 hover:border-hkb-gold hover:text-hkb-gold">
+              <span className="w-8 h-8 flex items-center justify-center border border-[rgba(255,255,255,0.20)] text-hkb-white/60 text-[14px] transition-all duration-300 hover:border-hkb-silver-dark hover:text-hkb-silver-light">
                 +
               </span>
             </div>

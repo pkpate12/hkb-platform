@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 interface TeamCardProps {
   name: string;
@@ -20,7 +19,6 @@ export default function TeamCard({
   role,
   src,
   alt,
-  linkedIn = "#",
   onClick,
 }: TeamCardProps) {
   return (
@@ -36,43 +34,18 @@ export default function TeamCard({
           />
         ) : (
           <div className="w-full h-full bg-[#111827] flex items-center justify-center transition-all duration-500 group-hover:bg-[#1a2535]">
-            <span className="font-display font-bold text-[52px] leading-none text-hkb-gold/80 select-none">
+            <span className="font-display font-bold text-[52px] leading-none text-hkb-silver select-none">
               {getInitials(name)}
             </span>
           </div>
         )}
-
-        {/* LinkedIn — fades in on hover. stopPropagation so clicking it
-            doesn't also trigger the card's onClick (modal open). */}
-        <Link
-          href={linkedIn}
-          aria-label={`${name} on LinkedIn`}
-          onClick={(e) => e.stopPropagation()}
-          className="absolute bottom-4 right-4 z-2 w-8 h-8 flex items-center justify-center bg-[rgba(5,5,5,0.6)] backdrop-blur-sm border border-white/12 text-hkb-white/50 no-underline opacity-0 translate-y-2 transition-all duration-350 group-hover:opacity-100 group-hover:translate-y-0 hover:border-hkb-gold hover:text-hkb-gold hover:bg-[rgba(5,5,5,0.8)]"
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-            <rect x="2" y="9" width="4" height="12" />
-            <circle cx="4" cy="4" r="2" />
-          </svg>
-        </Link>
       </div>
 
       {/* Info */}
       <p className="font-display font-bold text-[20px] text-hkb-white mb-1.5 transition-colors duration-300 group-hover:text-[#F0F0F0]">
         {name}
       </p>
-      <p className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-widest">
+      <p className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-widest">
         {role}
       </p>
     </div>

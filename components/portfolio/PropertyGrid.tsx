@@ -30,13 +30,13 @@ function PropertySection({
       <div className="flex items-start gap-6 lg:gap-10 mb-10 md:mb-14 pb-8 md:pb-10 border-b border-white/12">
         <span
           className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-none shrink-0"
-          style={{ color: "rgba(197, 160, 89, 0.70)" }}
+          style={{ color: "rgba(209, 213, 219, 0.70)" }}
           aria-hidden="true"
         >
           {index}
         </span>
         <div className="pt-3">
-          <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-3">
+          <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-3">
             {eyebrow}
           </p>
           <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-hkb-white">

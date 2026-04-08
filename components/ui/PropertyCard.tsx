@@ -34,7 +34,7 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
          */}
         <div
           className={`absolute top-4 right-4 z-2 w-15 h-6 flex items-center justify-center ${
-            isActive ? 'bg-[rgba(197,160,89,0.92)]' : 'bg-[rgba(5,5,5,0.88)]'
+            isActive ? 'bg-[rgba(209,213,219,0.92)]' : 'bg-[rgba(5,5,5,0.88)]'
           }`}
         >
           <span
@@ -60,7 +60,7 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
       </div>
 
       {/* Gold accent line — scaleX reveal on hover */}
-      <div className="w-full h-0.5 bg-hkb-gold origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 mt-4" />
+      <div className="w-full h-0.5 bg-blue-accent origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 mt-4" />
     </div>
   );
 }

@@ -152,7 +152,7 @@ export default function PortfolioSection() {
         >
           <Link
             href="/portfolio"
-            className="group inline-flex items-center justify-center gap-3 px-11 py-4.5 font-sans font-medium text-[15px] tracking-[0.04em] text-hkb-white bg-transparent border border-white no-underline transition-all duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:bg-white/8 hover:-translate-y-0.5 hover:shadow-white-large"
+            className="group inline-flex items-center justify-center gap-3 px-11 py-4.5 font-sans font-medium text-[15px] tracking-[0.04em] text-hkb-white bg-transparent no-underline transition-all duration-300 hover:bg-white/8"
           >
             Learn More{" "}
             <span className="inline-block transition-transform duration-350 group-hover:translate-x-1">
@@ -185,7 +185,7 @@ export default function PortfolioSection() {
             style={{ opacity: propVisible ? 1 : 0 }}
           >
             <div className="text-right">
-              <div className="font-display font-bold text-[22px] text-hkb-gold">
+              <div className="font-display font-bold text-[22px] text-hkb-silver-light">
                 {propInfo.rooms}
               </div>
               <div className="font-sans font-normal text-[12px] text-hkb-text-ghost uppercase tracking-[0.06em] mt-1">
@@ -193,7 +193,7 @@ export default function PortfolioSection() {
               </div>
             </div>
             <div className="text-right">
-              <div className="font-display font-bold text-[22px] text-hkb-gold">
+              <div className="font-display font-bold text-[22px] text-hkb-silver-light">
                 {propInfo.year}
               </div>
               <div className="font-sans font-normal text-[12px] text-hkb-text-ghost uppercase tracking-[0.06em] mt-1">

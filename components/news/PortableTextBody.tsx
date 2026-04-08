@@ -19,12 +19,12 @@ const components: PortableTextComponents = {
       </h3>
     ),
     h4: ({ children }) => (
-      <h4 className="font-sans font-semibold text-[16px] uppercase tracking-widest text-hkb-gold mt-10 mb-4">
+      <h4 className="font-sans font-semibold text-[16px] uppercase tracking-widest text-hkb-silver-light mt-10 mb-4">
         {children}
       </h4>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="relative my-12 md:my-16 pl-6 md:pl-10 border-l-row border-hkb-gold py-8 md:py-10">
+      <blockquote className="relative my-12 md:my-16 pl-6 md:pl-10 border-l-row border-hkb-silver-dark py-8 md:py-10">
         <p className="font-display font-normal italic text-[20px] md:text-[24px] leading-[1.55] text-hkb-white">
           {children}
         </p>
@@ -33,12 +33,12 @@ const components: PortableTextComponents = {
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="font-sans text-[16px] leading-[1.8] text-hkb-text-body mb-7 pl-5 space-y-2 list-disc marker:text-hkb-gold">
+      <ul className="font-sans text-[16px] leading-[1.8] text-hkb-text-body mb-7 pl-5 space-y-2 list-disc marker:text-hkb-silver">
         {children}
       </ul>
     ),
     number: ({ children }) => (
-      <ol className="font-sans text-[16px] leading-[1.8] text-hkb-text-body mb-7 pl-5 space-y-2 list-decimal marker:text-hkb-gold">
+      <ol className="font-sans text-[16px] leading-[1.8] text-hkb-text-body mb-7 pl-5 space-y-2 list-decimal marker:text-hkb-silver">
         {children}
       </ol>
     ),
@@ -55,7 +55,7 @@ const components: PortableTextComponents = {
       <em className="italic text-hkb-white/80">{children}</em>
     ),
     code: ({ children }) => (
-      <code className="font-mono text-[14px] text-hkb-gold bg-white/5 px-1.5 py-0.5 rounded">
+      <code className="font-mono text-[14px] text-hkb-silver-light bg-white/5 px-1.5 py-0.5 rounded">
         {children}
       </code>
     ),
@@ -64,7 +64,7 @@ const components: PortableTextComponents = {
         href={value?.href}
         target={value?.href?.startsWith('http') ? '_blank' : undefined}
         rel={value?.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-        className="text-hkb-gold underline underline-offset-2 decoration-hkb-gold/40 transition-colors duration-300 hover:decoration-hkb-gold"
+        className="text-hkb-silver-light underline underline-offset-2 decoration-hkb-silver-dark/40 transition-colors duration-300 hover:decoration-hkb-silver-dark"
       >
         {children}
       </a>

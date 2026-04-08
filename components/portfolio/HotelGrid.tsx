@@ -49,14 +49,17 @@ function HotelCard({ hotel }: HotelCardProps) {
         <div className="absolute inset-0 bg-linear-to-t from-[rgba(5,5,5,0.4)] to-transparent pointer-events-none transition-opacity duration-400 group-hover:opacity-60" />
 
         {/* Status tag */}
-        <div
-          className={`absolute top-4 right-4 z-2 px-3 h-6 flex items-center justify-center ${
-            isActive ? "bg-[rgba(197,160,89,0.92)]" : "bg-[rgba(5,5,5,0.88)]"
-          }`}
-        >
+        <div className="absolute top-4 right-4 z-2 px-3 h-6 flex items-center gap-1.5 justify-center bg-[rgba(5,5,5,0.55)] backdrop-blur-md border border-white/10">
+          <span
+            className="shrink-0 w-1.5 h-1.5 rounded-full"
+            style={isActive
+              ? { backgroundColor: "#3B75F2", boxShadow: "0 0 6px rgba(42,98,212,0.9)" }
+              : { backgroundColor: "rgba(255,255,255,0.25)" }
+            }
+          />
           <span
             className={`font-sans font-bold text-[10px] uppercase tracking-[0.12em] ${
-              isActive ? "text-black" : "text-hkb-white"
+              isActive ? "text-hkb-white" : "text-hkb-white/50"
             }`}
           >
             {isActive ? "Active" : "Sold"}
@@ -77,7 +80,7 @@ function HotelCard({ hotel }: HotelCardProps) {
       </div>
 
       {/* Gold accent line */}
-      <div className="w-full h-0.5 bg-hkb-gold origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 mt-4" />
+      <div className="w-full h-0.5 bg-blue-accent origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 mt-4" />
     </div>
   );
 
@@ -111,13 +114,13 @@ export default function HotelGrid({ hotels }: HotelGridProps) {
       <div className="flex items-start gap-6 lg:gap-10 mb-10 md:mb-14 pb-8 md:pb-10 border-b border-white/12">
         <span
           className="font-display font-bold text-[48px] md:text-[60px] lg:text-[72px] leading-none shrink-0"
-          style={{ color: "rgba(197, 160, 89, 0.70)" }}
+          style={{ color: "rgba(209, 213, 219, 0.70)" }}
           aria-hidden="true"
         >
           01
         </span>
         <div className="pt-3">
-          <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em] mb-3">
+          <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-3">
             Hospitality
           </p>
           <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-hkb-white">
@@ -139,7 +142,7 @@ export default function HotelGrid({ hotels }: HotelGridProps) {
               onClick={() => setActiveTab(tab.value)}
               className={`font-sans font-bold text-[11px] uppercase tracking-[0.15em] px-5 py-2.5 border transition-all duration-300 cursor-pointer bg-transparent ${
                 isActive
-                  ? "border-hkb-gold text-hkb-gold"
+                  ? "border-hkb-silver-dark text-hkb-silver-light"
                   : "border-white/20 text-hkb-white/60 hover:border-white/40 hover:text-hkb-white/80"
               }`}
             >

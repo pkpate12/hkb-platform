@@ -16,12 +16,12 @@ export default async function NewsSection({ page }: NewsSectionProps) {
     >
       {/* Header */}
       <div className="reveal-on-scroll flex justify-between items-center mb-14">
-        <h2 className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em]">
+        <h2 className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em]">
           News &amp; Press
         </h2>
         <Link
           href="/news"
-          className="group inline-flex items-center gap-2 font-sans font-medium text-[14px] text-hkb-text-muted no-underline tracking-[0.04em] transition-colors duration-300 hover:text-hkb-gold"
+          className="group inline-flex items-center gap-2 font-sans font-medium text-[14px] text-hkb-text-muted no-underline tracking-[0.04em] transition-colors duration-300 hover:text-hkb-silver-light"
         >
           View All{' '}
           <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">

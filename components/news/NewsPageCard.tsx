@@ -14,7 +14,7 @@ export default function NewsPageCard({ article }: { article: SanityPost }) {
     <article className="group relative bg-hkb-bg-card flex flex-col overflow-hidden cursor-pointer transition-all duration-400 hover:-translate-y-1">
       {/* Gold bottom accent line */}
       <div
-        className="absolute bottom-0 left-0 right-0 h-0.5 bg-hkb-gold origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 z-2"
+        className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-accent origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 z-2"
       />
 
       {/* Image */}
@@ -39,7 +39,7 @@ export default function NewsPageCard({ article }: { article: SanityPost }) {
       {/* Body */}
       <div className="flex flex-col flex-1 px-8 py-8">
         {/* Meta line */}
-        <p className="font-sans font-normal text-[11px] uppercase tracking-widest text-hkb-gold mb-3">
+        <p className="font-sans font-normal text-[11px] uppercase tracking-widest text-hkb-silver-light mb-3">
           {formatPostDate(article.publishedDate)}
           <span className="mx-2 text-hkb-text-faded">|</span>
           {article.category}

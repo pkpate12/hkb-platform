@@ -15,10 +15,10 @@ export default function AboutHero() {
 
           {/* Left — Vision */}
           <div className="animate-fade-up" style={{ animationDelay: "0.6s" }}>
-            <p className="font-sans font-bold text-[13px] text-hkb-gold uppercase tracking-[0.20em] mb-6 md:mb-8">
+            <p className="font-sans font-bold text-[13px] text-hkb-silver-light uppercase tracking-[0.20em] mb-6 md:mb-8">
               Vision
             </p>
-            <div className="w-12 h-0.5 bg-hkb-gold mb-6 md:mb-8" />
+            <div className="w-12 h-0.5 bg-blue-accent mb-6 md:mb-8" />
             <h1 className="font-display font-bold text-[20px] md:text-[28px] lg:text-[34px] leading-tight tracking-[-0.01em] text-hkb-white">
               To build a high-performance real estate platform that compounds
               asset value through ownership, operational excellence and
@@ -29,10 +29,10 @@ export default function AboutHero() {
 
           {/* Right — Mission */}
           <div className="animate-fade-up" style={{ animationDelay: "1.0s" }}>
-            <p className="font-sans font-bold text-[13px] text-hkb-gold uppercase tracking-[0.20em] mb-6 md:mb-8">
+            <p className="font-sans font-bold text-[13px] text-hkb-silver-light uppercase tracking-[0.20em] mb-6 md:mb-8">
               Mission
             </p>
-            <div className="w-12 h-0.5 bg-hkb-gold mb-6 md:mb-8" />
+            <div className="w-12 h-0.5 bg-blue-accent mb-6 md:mb-8" />
             <p className="font-sans font-normal text-[16px] md:text-[17px] lg:text-[18px] leading-[1.75] text-hkb-text-body mb-5">
               We acquire, develop, and manage hospitality assets with
               operational precision and a long-term value creation mindset. Our

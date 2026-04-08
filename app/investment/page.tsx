@@ -7,12 +7,16 @@ import CapabilitiesMatrix from "@/components/investment/CapabilitiesMatrix";
 import NewsSection from "@/components/home/NewsSection";
 import LeadershipSection from "@/components/home/LeadershipSection";
 import ContactHook from "@/components/effects/ContactHook";
+import { resolveDomain, BRAND } from '@/lib/domain';
 
-export const metadata: Metadata = {
-  title: "Investment Management — HKB Hotel Group",
-  description:
-    "HKB Investment Group is a vertically integrated owner, developer, and operator of high-performance real estate assets. Since 2016, we have leveraged our foundation in hospitality to build a diversified $1B+ portfolio spanning residential, commercial, and healthcare sectors. We unite institutional discipline with an entrepreneurial mindset to deliver lasting value for our partners and meaningful impact in the communities we serve.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = BRAND[await resolveDomain()];
+  return {
+    title: `Investment Management — ${brand}`,
+    description:
+      "HKB Investment Group is a vertically integrated owner, developer, and operator of high-performance real estate assets. Since 2016, we have leveraged our foundation in hospitality to build a diversified $1B+ portfolio spanning residential, commercial, and healthcare sectors. We unite institutional discipline with an entrepreneurial mindset to deliver lasting value for our partners and meaningful impact in the communities we serve.",
+  };
+}
 
 export default function InvestmentPage() {
   return (

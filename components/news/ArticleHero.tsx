@@ -46,18 +46,18 @@ export default function ArticleHero({ article }: { article: NewsArticle }) {
       {/* Back link */}
       <Link
         href="/news"
-        className="absolute top-22.5 md:top-27.5 lg:top-27.5 left-4 md:left-20 lg:left-[120px] z-10 inline-flex items-center gap-2 font-sans font-medium text-[13px] text-hkb-white/50 tracking-[0.04em] no-underline transition-colors duration-300 hover:text-hkb-gold min-h-11"
+        className="absolute top-22.5 md:top-27.5 lg:top-27.5 left-4 md:left-20 lg:left-[120px] z-10 inline-flex items-center gap-2 font-sans font-medium text-[13px] text-hkb-white/50 tracking-[0.04em] no-underline transition-colors duration-300 hover:text-hkb-silver-light min-h-11"
       >
         ← Back to News &amp; Press
       </Link>
 
       {/* Category + date */}
       <div className="absolute bottom-8 md:bottom-12 left-4 md:left-20 lg:left-[120px] z-2 flex items-center gap-4">
-        <span className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-widest px-4 py-1.5 border border-[rgba(197,160,89,0.35)]">
+        <span className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-widest px-4 py-1.5 border border-[rgba(209,213,219,0.35)]">
           {article.category}
         </span>
         <span className="text-[rgba(255,255,255,0.15)] text-[12px]">|</span>
-        <span className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-widest">
+        <span className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-widest">
           {article.date}
         </span>
       </div>

@@ -42,7 +42,7 @@ export default function CapabilitiesMatrix() {
     >
       {/* Section header */}
       <div className="mb-14 lg:mb-20">
-        <p className="font-sans font-bold text-[11px] text-hkb-gold uppercase tracking-[0.25em] mb-4">
+        <p className="font-sans font-bold text-[11px] text-hkb-silver-light uppercase tracking-[0.25em] mb-4">
           Our Capabilities
         </p>
         <h2 className="font-display font-bold text-[28px] md:text-[38px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white max-w-150">
@@ -62,7 +62,7 @@ export default function CapabilitiesMatrix() {
             {/* Index */}
             <span
               className="font-display font-bold text-[48px] leading-none block mb-6"
-              style={{ color: "rgba(197, 160, 89, 0.12)" }}
+              style={{ color: "rgba(209, 213, 219, 0.12)" }}
               aria-hidden="true"
             >
               {cap.eyebrow}
@@ -83,7 +83,7 @@ export default function CapabilitiesMatrix() {
                   className="font-sans font-normal text-[14px] leading-[1.6] text-hkb-text-body flex items-start gap-3"
                 >
                   <span
-                    className="shrink-0 w-1 h-1 rounded-full bg-hkb-gold mt-2.25"
+                    className="shrink-0 w-1 h-1 rounded-full bg-blue-accent mt-2.25"
                     aria-hidden="true"
                   />
                   {item}
@@ -93,7 +93,7 @@ export default function CapabilitiesMatrix() {
 
             {/* Stat callout */}
             <div className="pt-8 border-t border-white/8">
-              <p className="font-display font-bold text-[32px] text-hkb-gold leading-tight mb-1">
+              <p className="font-display font-bold text-[32px] text-hkb-silver-light leading-tight mb-1">
                 {cap.stat.value}
               </p>
               <p className="font-sans text-[11px] text-hkb-white/40 uppercase tracking-[0.12em]">

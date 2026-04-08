@@ -11,7 +11,7 @@ export default function ContactHook() {
       </p>
       <Link
         href="/contact"
-        className="relative inline-flex items-center justify-center px-14 py-5 font-sans font-semibold text-[15px] md:text-[16px] tracking-[0.04em] text-black bg-hkb-gold border border-hkb-gold no-underline transition-all duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:bg-hkb-gold-hover hover:border-hkb-gold-hover hover:-translate-y-0.75 hover:shadow-gold-large"
+        className="relative inline-flex items-center justify-center px-14 py-5 font-sans font-bold text-[12px] uppercase tracking-[0.15em] text-hkb-black bg-silver-gradient no-underline transition-all duration-300 hover:opacity-90"
       >
         Inquire Now
       </Link>

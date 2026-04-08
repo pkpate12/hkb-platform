@@ -29,8 +29,8 @@ export default function ContactForm() {
     return (
       <div className="text-center py-16">
         {/* Gold checkmark */}
-        <div className="w-16 h-16 rounded-full border border-hkb-gold flex items-center justify-center mx-auto mb-8">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C5A059" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <div className="w-16 h-16 rounded-full border border-hkb-silver-dark flex items-center justify-center mx-auto mb-8">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
@@ -42,7 +42,7 @@ export default function ContactForm() {
         </p>
         <button
           onClick={() => { setForm(INITIAL); setSubmitted(false); }}
-          className="font-sans font-semibold text-[12px] uppercase tracking-[0.12em] text-hkb-white/40 hover:text-hkb-gold transition-colors duration-300 cursor-pointer border-none bg-transparent"
+          className="font-sans font-semibold text-[12px] uppercase tracking-[0.12em] text-hkb-white/40 hover:text-hkb-silver-light transition-colors duration-300 cursor-pointer border-none bg-transparent"
         >
           Send Another →
         </button>
@@ -65,7 +65,7 @@ export default function ContactForm() {
             onChange={handleChange}
             placeholder="John Smith"
             required
-            className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
+            className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 transition-all duration-300 focus:border-hkb-silver-dark focus:shadow-[0_1px_0_0_#D1D5DB]"
           />
         </div>
         <div className="flex flex-col">
@@ -78,7 +78,7 @@ export default function ContactForm() {
             value={form.phone}
             onChange={handleChange}
             placeholder="+1 (555) 000-0000"
-            className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
+            className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 transition-all duration-300 focus:border-hkb-silver-dark focus:shadow-[0_1px_0_0_#D1D5DB]"
           />
         </div>
       </div>
@@ -95,7 +95,7 @@ export default function ContactForm() {
           onChange={handleChange}
           placeholder="john@company.com"
           required
-          className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
+          className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 transition-all duration-300 focus:border-hkb-silver-dark focus:shadow-[0_1px_0_0_#D1D5DB]"
         />
       </div>
 
@@ -111,14 +111,14 @@ export default function ContactForm() {
           placeholder="Tell us about the asset or opportunity you'd like to discuss..."
           rows={4}
           required
-          className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 resize-none transition-all duration-300 focus:border-hkb-gold focus:shadow-[0_1px_0_0_#C5A059]"
+          className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 resize-none transition-all duration-300 focus:border-hkb-silver-dark focus:shadow-[0_1px_0_0_#D1D5DB]"
         />
       </div>
 
       {/* Submit */}
       <button
         type="submit"
-        className="w-full py-5 bg-hkb-gold hover:bg-hkb-gold-hover text-black font-sans font-bold text-[13px] uppercase tracking-[0.14em] rounded-none border-none cursor-pointer transition-all duration-350 hover:shadow-gold-hover"
+        className="w-full min-h-11 py-3 bg-silver-gradient text-hkb-black font-sans font-bold text-[12px] uppercase tracking-[0.15em] rounded-none cursor-pointer transition-all duration-300 hover:opacity-90"
       >
         Send Inquiry
       </button>

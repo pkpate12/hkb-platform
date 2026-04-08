@@ -49,10 +49,10 @@ export default function GrowthPillars() {
               >
                 {/* Col 1: Index + Sub-label */}
                 <div className="flex flex-col justify-center self-start pt-1">
-                  <span className="font-display font-bold text-[30px] leading-none text-hkb-white/30 transition-colors duration-400 group-hover:text-hkb-gold/50">
+                  <span className="font-display font-bold text-[30px] leading-none text-hkb-white/30 transition-colors duration-400 group-hover:text-hkb-silver-dark">
                     {pillar.index}
                   </span>
-                  <span className="font-sans font-bold text-[10px] uppercase tracking-[0.14em] text-hkb-white/25 mt-1.5 transition-colors duration-400 group-hover:text-hkb-gold/40">
+                  <span className="font-sans font-bold text-[10px] uppercase tracking-[0.14em] text-hkb-white/25 mt-1.5 transition-colors duration-400 group-hover:text-hkb-silver-dark">
                     {pillar.subLabel}
                   </span>
                 </div>
@@ -68,7 +68,7 @@ export default function GrowthPillars() {
                 </p>
 
                 {/* Col 4: CTA */}
-                <span className="font-sans font-bold text-[11px] uppercase tracking-[0.12em] text-hkb-white/30 whitespace-nowrap transition-colors duration-400 group-hover:text-hkb-gold flex items-center gap-2 self-start pt-1">
+                <span className="font-sans font-bold text-[11px] uppercase tracking-[0.12em] text-hkb-white/30 whitespace-nowrap transition-colors duration-400 group-hover:text-hkb-silver-light flex items-center gap-2 self-start pt-1">
                   {pillar.cta}
                   <span className="inline-flex items-center justify-center w-6 h-6 border border-current text-[12px] font-normal shrink-0">
                     +
@@ -83,7 +83,7 @@ export default function GrowthPillars() {
                 }`}
               >
                 <div className="flex items-baseline gap-3 mb-1">
-                  <span className="font-display font-bold text-[22px] text-hkb-gold/30">
+                  <span className="font-display font-bold text-[22px] text-hkb-silver-dark">
                     {pillar.index}
                   </span>
                   <span className="font-sans font-bold text-[10px] uppercase tracking-[0.14em] text-hkb-white/25">
@@ -98,7 +98,7 @@ export default function GrowthPillars() {
                 </p>
                 <Link
                   href={pillar.href}
-                  className="inline-flex items-center gap-2 font-sans font-bold text-[11px] uppercase tracking-widest text-hkb-white/40 no-underline mt-2 min-h-11 w-fit hover:text-hkb-gold transition-colors duration-300"
+                  className="inline-flex items-center gap-2 font-sans font-bold text-[11px] uppercase tracking-widest text-hkb-white/40 no-underline mt-2 min-h-11 w-fit hover:text-hkb-silver-light transition-colors duration-300"
                 >
                   {pillar.cta}
                   <span className="inline-flex items-center justify-center w-6 h-6 border border-white/25 text-[12px] font-normal">

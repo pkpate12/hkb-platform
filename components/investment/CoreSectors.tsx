@@ -35,7 +35,7 @@ export default function CoreSectors() {
     >
       {/* Section header */}
       <div className="reveal-on-scroll mb-12 lg:mb-16">
-        <p className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.20em] mb-5">
+        <p className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-[0.20em] mb-5">
           Our Ecosystem
         </p>
         <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white">
@@ -62,7 +62,7 @@ export default function CoreSectors() {
             >
               {/* Col 1: Index + Sub-label */}
               <div className="flex flex-col justify-center">
-                <span className="font-display font-bold text-[30px] leading-none text-hkb-white/60 transition-colors duration-400 group-hover:text-hkb-gold/50">
+                <span className="font-display font-bold text-[30px] leading-none text-hkb-white/60 transition-colors duration-400 group-hover:text-hkb-silver-dark">
                   {sector.index}
                 </span>
                 
@@ -79,7 +79,7 @@ export default function CoreSectors() {
               </p>
 
               {/* Col 4: CTA */}
-              <span className="font-sans font-bold text-[11px] uppercase tracking-[0.12em] text-hkb-white/30 whitespace-nowrap transition-colors duration-400 group-hover:text-hkb-gold flex items-center gap-2">
+              <span className="font-sans font-bold text-[11px] uppercase tracking-[0.12em] text-hkb-white/30 whitespace-nowrap transition-colors duration-400 group-hover:text-hkb-silver-light flex items-center gap-2">
                 {sector.cta}
                 <span className="inline-flex items-center justify-center w-6 h-6 border border-current text-[12px] font-normal shrink-0">
                   +
@@ -94,7 +94,7 @@ export default function CoreSectors() {
               }`}
             >
               <div className="flex items-baseline gap-3 mb-1">
-                <span className="font-display font-bold text-[22px] text-hkb-gold/30">
+                <span className="font-display font-bold text-[22px] text-hkb-silver-dark">
                   {sector.index}
                 </span>
                 
@@ -107,7 +107,7 @@ export default function CoreSectors() {
               </p>
               <Link
                 href={sector.href}
-                className="inline-flex items-center gap-2 font-sans font-bold text-[11px] uppercase tracking-widest text-hkb-white/40 no-underline mt-2 min-h-11 w-fit hover:text-hkb-gold transition-colors duration-300"
+                className="inline-flex items-center gap-2 font-sans font-bold text-[11px] uppercase tracking-widest text-hkb-white/40 no-underline mt-2 min-h-11 w-fit hover:text-hkb-silver-light transition-colors duration-300"
               >
                 {sector.cta}
                 <span className="inline-flex items-center justify-center w-6 h-6 border border-white/25 text-[12px] font-normal">

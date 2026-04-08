@@ -16,12 +16,12 @@ export default async function RelatedArticles({
     <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-15 md:pt-20 lg:pt-30 pb-20 md:pb-30 lg:pb-40 border-t border-hkb-border-divider mt-16 md:mt-24">
       {/* Header */}
       <div className="flex justify-between items-center mb-10 md:mb-14">
-        <p className="font-sans font-bold text-[14px] text-hkb-gold uppercase tracking-[0.20em]">
+        <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em]">
           Related Articles
         </p>
         <Link
           href="/news"
-          className="font-sans font-medium text-[14px] text-hkb-white/50 no-underline tracking-[0.04em] transition-colors duration-300 hover:text-hkb-gold"
+          className="font-sans font-medium text-[14px] text-hkb-white/50 no-underline tracking-[0.04em] transition-colors duration-300 hover:text-hkb-silver-light"
         >
           View All →
         </Link>
@@ -47,7 +47,7 @@ function RelatedCard({ post }: { post: SanityPost }) {
       className="group relative block no-underline cursor-pointer transition-transform duration-450 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1"
     >
       {/* Gold bottom accent line */}
-      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-hkb-gold origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 z-2" />
+      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-accent origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 z-2" />
 
       {/* Image */}
       <div className="relative aspect-video overflow-hidden bg-[#111]">
@@ -72,7 +72,7 @@ function RelatedCard({ post }: { post: SanityPost }) {
 
       {/* Body */}
       <div className="pt-6 pb-2">
-        <p className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.08em] mb-3">
+        <p className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-[0.08em] mb-3">
           {formatPostDate(post.publishedDate)}
           <span className="text-hkb-white/15 mx-2.5 font-normal">|</span>
           {post.category}

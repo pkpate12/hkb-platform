@@ -38,7 +38,7 @@ export default function InvestmentStats() {
                   i !== STATS.length - 1 ? "lg:border-r" : ""
                 } ${i !== 0 ? "lg:pl-12" : ""} lg:pr-12 last:lg:pr-0`}
               >
-                <div className="font-display font-bold text-[28px] lg:text-[36px] text-hkb-gold mb-1 leading-tight">
+                <div className="font-display font-bold text-[28px] lg:text-[36px] text-hkb-silver-light mb-1 leading-tight">
                   {stat.value}
                 </div>
                 <div className="font-sans font-bold text-[12px] text-hkb-white uppercase tracking-widest mb-3">

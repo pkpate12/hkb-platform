@@ -1,11 +1,14 @@
 import type { Metadata } from 'next';
 import ContactForm from '@/components/contact/ContactForm';
+import { resolveDomain, BRAND } from '@/lib/domain';
 
-export const metadata: Metadata = {
-  title: 'Contact — HKB Hotel Group',
-  description:
-    'Get in touch with HKB Hotel Group to discuss acquisitions, partnerships, and investment opportunities.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = BRAND[await resolveDomain()];
+  return {
+    title: `Contact — ${brand}`,
+    description: `Get in touch with ${brand} to discuss acquisitions, partnerships, and investment opportunities.`,
+  };
+}
 
 export default function ContactPage() {
   return (
@@ -15,7 +18,7 @@ export default function ContactPage() {
 
           {/* Eyebrow */}
           <p
-            className="font-sans font-bold text-[12px] text-hkb-gold uppercase tracking-[0.20em] text-center mb-5 animate-fade-up"
+            className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-[0.20em] text-center mb-5 animate-fade-up"
             style={{ animationDelay: "0.4s" }}
           >
             Get in Touch
@@ -43,7 +46,7 @@ export default function ContactPage() {
 
           {/* Gold divider */}
           <div
-            className="w-10 h-0.5 bg-hkb-gold mx-auto mb-14 animate-line-reveal origin-center"
+            className="w-10 h-0.5 bg-blue-accent mx-auto mb-14 animate-line-reveal origin-center"
             style={{ animationDelay: "0.75s" }}
           />
 

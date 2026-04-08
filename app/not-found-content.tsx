@@ -51,7 +51,7 @@ export default function NotFoundContent() {
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(ellipse 70% 55% at 50% 48%, rgba(197, 160, 89, 0.07) 0%, transparent 72%)",
+            "radial-gradient(ellipse 70% 55% at 50% 48%, rgba(209, 213, 219, 0.07) 0%, transparent 72%)",
         }}
       />
 
@@ -76,7 +76,7 @@ export default function NotFoundContent() {
         {/* Gold accent divider */}
         <motion.div
           variants={lineReveal}
-          className="w-10 h-px bg-hkb-gold mb-10"
+          className="w-10 h-px bg-blue-accent mb-10"
           style={{ transformOrigin: "left" }}
           aria-hidden="true"
         />
@@ -84,7 +84,7 @@ export default function NotFoundContent() {
         {/* 404 numeral */}
         <motion.span
           variants={fadeUp}
-          className="font-display font-bold text-hkb-gold leading-none select-none"
+          className="font-display font-bold text-hkb-silver-light leading-none select-none"
           style={{ fontSize: "clamp(72px, 14vw, 136px)" }}
           aria-hidden="true"
         >
@@ -117,7 +117,7 @@ export default function NotFoundContent() {
           {/* Primary — Investment Group */}
           <a
             href="https://hkbinvestmentgroup.com"
-            className="inline-flex items-center justify-center px-8 py-[14px] border border-hkb-gold text-hkb-gold font-sans font-semibold text-[12px] tracking-[0.18em] uppercase transition-all duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:bg-hkb-gold hover:text-hkb-black focus:outline-none focus-visible:ring-2 focus-visible:ring-hkb-gold focus-visible:ring-offset-2 focus-visible:ring-offset-hkb-black"
+            className="inline-flex items-center justify-center px-8 py-[14px] text-hkb-white font-sans font-semibold text-[12px] tracking-[0.18em] uppercase transition-all duration-300 focus:outline-none"
           >
             Return to HKB Investment Group
           </a>

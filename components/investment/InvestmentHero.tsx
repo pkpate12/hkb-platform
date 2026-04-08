@@ -38,7 +38,7 @@ export default function InvestmentHero() {
         <div className="max-w-155">
           {/* Gold rule */}
           <div
-            className="w-10 h-0.5 bg-hkb-gold mb-8 animate-line-reveal origin-left"
+            className="w-10 h-0.5 bg-blue-accent mb-8 animate-line-reveal origin-left"
             style={{ animationDelay: "0.6s" }}
           />
 
@@ -66,7 +66,7 @@ export default function InvestmentHero() {
           {/* CTA */}
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 font-sans font-semibold text-[13px] uppercase tracking-[0.14em] bg-hkb-gold text-hkb-black px-8 py-4 no-underline transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(197,160,89,0.4)] animate-fade-up"
+            className="inline-flex items-center justify-center min-h-11 px-8 py-3 bg-silver-gradient text-hkb-black font-sans font-bold text-[12px] uppercase tracking-[0.15em] no-underline transition-all duration-300 hover:opacity-90 animate-fade-up"
             style={{ animationDelay: "1.4s" }}
           >
             Explore Our Portfolio
