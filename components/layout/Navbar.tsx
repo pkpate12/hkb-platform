@@ -189,7 +189,7 @@ export default function Navbar({ domain }: NavbarProps) {
                     : "opacity-0 -translate-y-2 pointer-events-none"
                 }`}
               >
-                <div className="bg-hkb-black/98 border border-white/10 py-2 shadow-2xl backdrop-blur-md">
+                <div className="bg-[rgba(5,5,5,0.99)] border border-white/10 py-2 shadow-2xl">
                   {ecosystemItems.map((item) =>
                     item.external ? (
                       <a

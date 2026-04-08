@@ -29,8 +29,7 @@ export default function NewsPageCard({ article }: { article: SanityPost }) {
         )}
         {/* Category tag overlay */}
         <span
-          className="absolute top-4 left-4 z-1 font-sans font-bold text-[10px] uppercase tracking-[0.12em] text-hkb-white px-2.5 py-1.5"
-          style={{ background: 'rgba(5,5,5,0.65)', backdropFilter: 'blur(6px)' }}
+          className="absolute top-4 left-4 z-1 font-sans font-bold text-[10px] uppercase tracking-[0.12em] text-hkb-white px-2.5 py-1.5 bg-[rgba(5,5,5,0.78)]"
         >
           {article.category}
         </span>

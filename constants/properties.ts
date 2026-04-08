@@ -79,7 +79,7 @@ export const RESIDENTIAL_PROPERTIES: Property[] = [
     name: "Pendergrass Luxury Apartments",
     location: "Pendergrass, GA",
     status: "Sold",
-    src: "/portfolio/pendergrass.jpg", 
+    src: "/portfolio/pendergrass.jpg",
     alt: "Single Family Lake Front Homes — Pendergrass",
   },
 ];
@@ -89,15 +89,22 @@ export const COMMERCIAL_PROPERTIES: Property[] = [
     name: "Public Storage Self-Storage",
     location: "Sandy Springs, GA",
     status: "Active",
-    src: "/portfolio/self-storage.jpg", 
+    src: "/portfolio/self-storage.jpg",
     alt: "Public Storage Self-Storage — Sandy Springs, GA",
   },
   {
     name: "Park Central",
     location: "Atlanta, GA",
     status: "Active",
-    src: "/portfolio/park-central.jpg", 
+    src: "/portfolio/park-central.jpg",
     alt: "Park Central — Atlanta, GA",
+  },
+  {
+    name: "Mayfair",
+    location: "Atlanta, GA",
+    status: "Active",
+    src: "/portfolio/mayfair.webp",
+    alt: "Mayfair — Atlanta, GA",
   },
 ];
 

@@ -7,26 +7,26 @@ import { getLogoConfig } from "@/lib/logo";
 import type { Domain } from "@/lib/logo";
 
 const COMPANY_LINKS = [
-  { label: "About Us",    href: "/about"      },
-  { label: "Portfolio",   href: "/portfolio"  },
-  { label: "News & Press",href: "/news"       },
-  { label: "Contact",     href: "/contact"    },
+  { label: "About Us", href: "/about" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "News & Press", href: "/news" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const HOTEL_COMPANY_LINKS = [
-  { label: "About Us",    href: "/about"     },
-  { label: "Portfolio",   href: "/portfolio" },
-  { label: "News & Press",href: "/news"      },
-  { label: "Contact",     href: "/contact"   },
+  { label: "About Us", href: "/about" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "News & Press", href: "/news" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const SHARED_ECOSYSTEM_LINKS = [
-  { label: "HKB Capital",  href: "/capital"  },
+  { label: "HKB Capital", href: "/capital" },
   { label: "HKB Ventures", href: "/ventures" },
 ];
 
 const colHeadingClass =
-  "font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-[0.20em] mb-6";
+  "font-sans font-bold text-[12px] text-[#2A62D4] uppercase tracking-[0.20em] mb-6";
 
 const colLinkClass =
   "font-sans font-bold text-[14px] text-[#F5F5F5] uppercase tracking-[0.04em] no-underline transition-colors duration-300 hover:text-hkb-silver-light";
@@ -37,14 +37,12 @@ interface FooterProps {
 
 export default function Footer({ domain }: FooterProps) {
   const pathname = usePathname();
-  const logo = getLogoConfig(pathname ?? '/', domain);
+  const logo = getLogoConfig(pathname ?? "/", domain);
 
   return (
     <footer className="w-full bg-hkb-black">
-
       {/* ── Main body ─────────────────────────────────────────────────── */}
       <div className="px-6 md:px-12 lg:px-12 xl:px-[120px] py-20 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-10">
-
         {/* Left — Brand (50%) */}
         <div className="flex flex-col">
           <Link
@@ -71,7 +69,10 @@ export default function Footer({ domain }: FooterProps) {
           <div>
             <p className={colHeadingClass}>Company</p>
             <ul className="flex flex-col space-y-4 list-none p-0 m-0">
-              {(domain === 'investment' ? COMPANY_LINKS : HOTEL_COMPANY_LINKS).map(({ label, href }) => (
+              {(domain === "investment"
+                ? COMPANY_LINKS
+                : HOTEL_COMPANY_LINKS
+              ).map(({ label, href }) => (
                 <li key={label}>
                   <Link href={href} className={colLinkClass}>
                     {label}
@@ -82,7 +83,7 @@ export default function Footer({ domain }: FooterProps) {
           </div>
 
           {/* Ecosystem — investment domain only */}
-          {domain === 'investment' && (
+          {domain === "investment" && (
             <div>
               <p className={colHeadingClass}>Ecosystem</p>
               <ul className="flex flex-col space-y-4 list-none p-0 m-0">
@@ -93,7 +94,7 @@ export default function Footer({ domain }: FooterProps) {
                     </Link>
                   </li>
                 ))}
-                </ul>
+              </ul>
             </div>
           )}
         </div>
@@ -110,24 +111,72 @@ export default function Footer({ domain }: FooterProps) {
           {/* Social icons */}
           <div className="flex items-center gap-5">
             {/* LinkedIn */}
-            <Link href="#" aria-label="LinkedIn" className="text-[#F5F5F5]/60 hover:text-[#F5F5F5] transition-colors duration-300">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <Link
+              href="#"
+              aria-label="LinkedIn"
+              className="text-[#F5F5F5]/60 hover:text-[#F5F5F5] transition-colors duration-300"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                 <rect x="2" y="9" width="4" height="12" />
                 <circle cx="4" cy="4" r="2" />
               </svg>
             </Link>
             {/* Instagram */}
-            <a href="https://www.instagram.com/hkbinvestmentgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-[#F5F5F5]/50 hover:text-[#F5F5F5] transition-colors duration-300">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <a
+              href="https://www.instagram.com/hkbinvestmentgroup/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="text-[#F5F5F5]/50 hover:text-[#F5F5F5] transition-colors duration-300"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                 <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  r="0.5"
+                  fill="currentColor"
+                  stroke="none"
+                />
               </svg>
             </a>
             {/* Facebook */}
-            <a href="https://www.facebook.com/profile.php?id=100066941072757" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-[#F5F5F5]/50 hover:text-[#F5F5F5] transition-colors duration-300">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <a
+              href="https://www.facebook.com/profile.php?id=100066941072757"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="text-[#F5F5F5]/50 hover:text-[#F5F5F5] transition-colors duration-300"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
               </svg>
             </a>
@@ -137,11 +186,14 @@ export default function Footer({ domain }: FooterProps) {
         {/* Copyright */}
         <div className="px-6 md:px-12 lg:px-12 xl:px-[120px] pb-6 text-center">
           <p className="font-sans font-normal text-[11px] text-[#F5F5F5]/60 tracking-[0.06em] uppercase">
-            &copy; 2026 {domain === 'investment' ? 'HKB Investment Group' : 'HKB Hotel Group'}. All Rights Reserved.
+            &copy; 2026{" "}
+            {domain === "investment"
+              ? "HKB Investment Group"
+              : "HKB Hotel Group"}
+            . All Rights Reserved.
           </p>
         </div>
       </div>
-
     </footer>
   );
 }

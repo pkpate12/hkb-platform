@@ -98,7 +98,7 @@ export default function TeamModal({ member, memberIndex, totalMembers, onClose, 
     >
       {/* Click-to-close scrim */}
       <div
-        className="absolute inset-0 bg-[rgba(5,5,5,0.90)] backdrop-blur-md"
+        className="absolute inset-0 bg-[rgba(5,5,5,0.95)]"
         onClick={onClose}
         aria-hidden="true"
       />

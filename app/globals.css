@@ -177,13 +177,13 @@ body {
   bottom: 0;
   width: 3px;
   background: linear-gradient(to bottom, #1E4494, #3B75F2, #1E4494);
-  box-shadow: 0 0 15px rgba(42, 98, 212, 0.5);
   transform: scaleY(0);
   transform-origin: center;
   transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 .ecosystem-row:hover::before {
   transform: scaleY(1);
+  filter: drop-shadow(0 0 8px rgba(42, 98, 212, 0.6));
 }
 
 /* ── Scroll-driven reveal (no JS needed) ────────────────── */

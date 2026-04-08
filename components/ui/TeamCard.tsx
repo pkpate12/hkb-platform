@@ -30,6 +30,7 @@ export default function TeamCard({
             src={src}
             alt={alt}
             fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
             className="object-cover object-top transition-all duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] grayscale-30 group-hover:grayscale-0 group-hover:scale-[1.04]"
           />
         ) : (

@@ -10,5 +10,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = studioViewport as Viewport;
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <NextStudioLayout>{children}</NextStudioLayout>;
+  return (
+    <div style={{ position: 'fixed', inset: 0, zIndex: 9999 }}>
+      <NextStudioLayout>{children}</NextStudioLayout>
+    </div>
+  );
 }

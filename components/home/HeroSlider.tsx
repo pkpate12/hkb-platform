@@ -187,6 +187,8 @@ export default function HeroSlider() {
                   priority={i === 0}
                   decoding={i === 0 ? "sync" : "async"}
                   sizes="100vw"
+                  placeholder="blur"
+                  blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 810'%3E%3Crect fill='%23050505' width='1440' height='810'/%3E%3C/svg%3E"
                   className="object-cover object-center"
                 />
               </div>
