@@ -39,7 +39,7 @@ function ChevronIcon({ open }: { open: boolean }) {
 }
 
 export default function PortfolioAccordion({ sections }: Props) {
-  const [openId, setOpenId] = useState<string>(sections[0]?.id ?? "");
+  const [openId, setOpenId] = useState<string>("");
 
   return (
     <div className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px]">
