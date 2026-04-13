@@ -64,8 +64,8 @@ export default function NotFoundContent() {
         {/* Logo */}
         <motion.div variants={fadeUp} className="mb-10">
           <Image
-            src="/hkb-main.png"
-            alt="HKB Group"
+            src="/hkb-hotel-group.png"
+            alt="HKB Hotel Group"
             width={160}
             height={56}
             priority

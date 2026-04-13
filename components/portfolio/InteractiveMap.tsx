@@ -15,7 +15,7 @@ const CATEGORY_TO_FILTER: Record<string, Filter> = {
 };
 
 const MAP_CENTER = { lat: 38.0, lng: -85.0 };
-const MAP_ZOOM = 5.2;
+const MAP_ZOOM = 5.0;
 
 // ─── Fixed portfolio-wide stats ───────────────────────────────────────────────
 const TOTAL_STATS = [
@@ -28,7 +28,7 @@ const TOTAL_STATS = [
 
 // ─── Env vars ────────────────────────────────────────────────────────────────
 const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
-const MAP_ID  = process.env.NEXT_PUBLIC_MAP_ID ?? "";
+const MAP_ID = process.env.NEXT_PUBLIC_MAP_ID ?? "";
 
 // ─── Component ───────────────────────────────────────────────────────────────
 export default function InteractiveMap() {
@@ -46,7 +46,6 @@ export default function InteractiveMap() {
 
   return (
     <section className="reveal-in w-full border-t border-hkb-border-divider bg-hkb-black">
-
       {/* ── Header — padded, sits above the full-width map ──────────────── */}
       <div className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-10 md:pb-14">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
