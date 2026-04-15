@@ -26,6 +26,7 @@ export default function LeadershipSection({
             alt={`${attribution} — leadership portrait`}
             fill
             decoding="async"
+            sizes="(max-width: 1024px) 100vw, 450px"
             className="object-contain object-center grayscale contrast-[1.1] transition-[filter] duration-600 hover:grayscale-80 hover:contrast-[1.05]"
           />
         </div>

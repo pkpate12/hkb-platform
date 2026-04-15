@@ -21,8 +21,9 @@ const HOTEL_COMPANY_LINKS = [
 ];
 
 const SHARED_ECOSYSTEM_LINKS = [
-  { label: "HKB Capital", href: "/capital" },
-  { label: "HKB Ventures", href: "/ventures" },
+  { label: "HKB Hotel Group", href: "https://hkbhotelgroup.com", external: true },
+  { label: "HKB Capital",     href: "/capital" },
+  { label: "HKB Ventures",    href: "/ventures" },
 ];
 
 const colHeadingClass =
@@ -54,6 +55,7 @@ export default function Footer({ domain }: FooterProps) {
               src={logo.src}
               alt={logo.alt}
               fill
+              sizes="220px"
               className="object-contain object-left"
             />
           </Link>
@@ -87,11 +89,17 @@ export default function Footer({ domain }: FooterProps) {
             <div>
               <p className={colHeadingClass}>Ecosystem</p>
               <ul className="flex flex-col space-y-4 list-none p-0 m-0">
-                {SHARED_ECOSYSTEM_LINKS.map(({ label, href }) => (
+                {SHARED_ECOSYSTEM_LINKS.map(({ label, href, external }) => (
                   <li key={label}>
-                    <Link href={href} className={colLinkClass}>
-                      {label}
-                    </Link>
+                    {external ? (
+                      <a href={href} className={colLinkClass}>
+                        {label}
+                      </a>
+                    ) : (
+                      <Link href={href} className={colLinkClass}>
+                        {label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -30,8 +30,9 @@ const HOTEL_ECOSYSTEM: EcosystemItem[] = [
 ];
 
 const INVESTMENT_ECOSYSTEM: EcosystemItem[] = [
-  { label: "HKB Ventures", href: "/ventures" },
-  { label: "HKB Capital",  href: "/capital"  },
+  { label: "HKB Hotel Group", href: "https://hkbhotelgroup.com", external: true },
+  { label: "HKB Ventures",    href: "/ventures" },
+  { label: "HKB Capital",     href: "/capital"  },
 ];
 
 interface NavbarProps {
@@ -131,6 +132,8 @@ export default function Navbar({ domain }: NavbarProps) {
             alt={logo.alt}
             fill
             priority
+            loading="eager"
+            sizes="208px"
             className="object-contain object-left"
           />
         </Link>
