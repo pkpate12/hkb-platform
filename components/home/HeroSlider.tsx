@@ -23,12 +23,6 @@ const SLIDES = [
 ];
 
 const STATS = [
-  // {
-  //   number: "$800M",
-  //   label: "AUM",
-  //   description:
-  //     "A disciplined investment track record built on over a decade of institutional expertise and growth.",
-  // },
   {
     number: "50+",
     label: "HOSPITALITY PROPERTIES",

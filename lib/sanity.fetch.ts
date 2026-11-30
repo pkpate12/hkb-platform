@@ -84,15 +84,15 @@ const PREVIEW_POST_PAGES: Record<string, string[]> = {
   'preview-the-castle': ['investment'],
   'preview-bw-plus-sandy-springs': ['hotel'],
 };
-// Prem-approved figures (Nov 30 2026): "$1B+ in Total Transactions & Active Development" + "$800M AUM".
+// Preview figure is $1B+ in total transactions and active development.
 const POST_TEXT_FIXES: Array<[string, string]> = [
   ['4,500+ hotel keys', '3,500+ hotel keys'],
   // Sanity post 5219f194-2695-4907-a36c-ebffd432a9a6 (Hyatt Place Alpharetta): slug was pasted into the body text, + missing space
   ['available for a fee.hkb-hyatt-place-alpharetta-north-point-mall', 'available for a fee.'],
   ['Recreation Center.Casual, simply furnished', 'Recreation Center. Casual, simply furnished'],
-  ['across its $700M+ real estate portfolio', 'across its real estate portfolio of $800M AUM'],
-  ['across its $1B+ diversified portfolio', 'across a platform with $1B+ in total transactions and active development'],
-  ['HKB has scaled a diversified $700M+ portfolio across', 'HKB has grown to $800M AUM and $1B+ in total transactions and active development across'],
+  ['across its $700M+ real estate portfolio', 'across its $1B+ real estate portfolio'],
+  ['across its $1B+ diversified portfolio', 'across its $1B+ real estate portfolio'],
+  ['HKB has scaled a diversified $700M+ portfolio across', 'HKB has grown to $1B+ in total transactions and active development across'],
 ];
 const fixPostText = (t: string) => POST_TEXT_FIXES.reduce((acc, [a, b]) => acc.split(a).join(b), t);
 function fixPost(p: SanityPost): SanityPost {
@@ -104,7 +104,8 @@ function fixPost(p: SanityPost): SanityPost {
           : b;
       }) as PortableTextBlock[])
     : p.body;
-  return { ...p, excerpt: p.excerpt ? fixPostText(p.excerpt) : p.excerpt, body };
+  const previewImageSrc = PREVIEW_COVERS[p.slug] ?? p.previewImageSrc;
+  return { ...p, excerpt: p.excerpt ? fixPostText(p.excerpt) : p.excerpt, body, previewImageSrc };
 }
 function withPreviewPosts(posts: SanityPost[], page?: 'hotel' | 'investment', excludeId?: string): SanityPost[] {
   const fixed = posts.map(fixPost);
@@ -125,7 +126,13 @@ function withPreviewPosts(posts: SanityPost[], page?: 'hotel' | 'investment', ex
  * Fetch the single most-recent post flagged isFeatured == true.
  * Returns null when none are flagged so the UI can fall back gracefully.
  */
+const PREVIEW_COVERS: Record<string, string> = {
+  'hkb-investment-group-strategic-investment-staynow-ai-travel': '/news/staynow-partnership.webp',
+};
+
 export async function getFeaturedPost(page?: 'hotel' | 'investment'): Promise<SanityPost | null> {
+  if (page === 'hotel') return { ...PREVIEW_BW_PLUS_POST, isFeatured: true };
+  if (page === 'investment') return { ...PREVIEW_CASTLE_POST, isFeatured: true };
   const pageFilter = page ? ` && $page in page` : '';
   const query = `*[_type == "post" && isFeatured == true${pageFilter}] | order(order asc, publishedDate desc) [0] { ${POST_FIELDS} }`;
   const params = page ? { page } : {};

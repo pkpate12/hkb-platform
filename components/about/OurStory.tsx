@@ -35,7 +35,7 @@ export default function OurStory() {
             Established in 2016, HKB Investment Group (HKB) has rapidly evolved
             from its roots in hospitality into a vertically integrated owner,
             developer, and operator of high-performance real estate. While we
-            have grown to $800M AUM and $1B+ in total transactions and active
+            have grown to $1B+ in total transactions and active
             development across the residential, commercial, and healthcare
             sectors, our foundation
             remains anchored in the people-first philosophy of the hospitality

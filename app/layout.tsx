@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const domain = await resolveDomain();
 
   if (domain === 'investment') {
-    const description = 'HKB Investment Group — a founder-owned, principal-backed real estate platform with $1B+ in total transactions & active development and $800M AUM.';
+    const description = 'HKB Investment Group — a founder-owned, principal-backed real estate platform with $1B+ in total transactions and active development.';
     return {
       metadataBase: new URL('https://hkbinvestmentgroup.com'),
       title: BRAND.investment,

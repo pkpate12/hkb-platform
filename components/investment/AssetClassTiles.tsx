@@ -18,7 +18,7 @@ export default function AssetClassTiles() {
         <p className="font-sans font-bold text-[11px] text-hkb-silver-light uppercase tracking-[0.25em] mb-4">Asset Classes</p>
         <h2 className="font-display font-bold text-[30px] md:text-[40px] leading-[1.15] text-hkb-white mb-4">One Platform, Four Disciplines</h2>
         <p className="font-sans text-[16px] leading-[1.7] text-hkb-text-body">
-          $1B+ in total transactions and active development and $800M AUM, built across four complementary asset classes.
+          $1B+ in total transactions and active development, built across four complementary asset classes.
         </p>
       </div>
       <div className="hkb-tilt-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
