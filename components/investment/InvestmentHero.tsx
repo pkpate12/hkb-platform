@@ -36,12 +36,6 @@ export default function InvestmentHero() {
       {/* Content column */}
       <div className="relative z-2 h-full flex items-center pt-24 px-6 md:px-12 lg:px-12 xl:px-[120px]">
         <div className="max-w-155">
-          {/* Gold rule */}
-          <div
-            className="w-10 h-0.5 bg-blue-accent mb-8 animate-line-reveal origin-left"
-            style={{ animationDelay: "0.6s" }}
-          />
-
           {/* Headline */}
           <h1
             className="font-display font-bold  text-[32px] md:text-[48px] lg:text-[58px] leading-[1.1] tracking-[-0.02em] text-[#F5F5F5] mb-7 animate-fade-up"

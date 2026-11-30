@@ -121,7 +121,9 @@ export default function Navbar({ domain }: NavbarProps) {
         className={`${onSky ? "hkb-nav-sky " : ""}fixed top-0 left-0 right-0 z-100 flex justify-between items-center px-6 md:px-12 lg:px-12 xl:px-[120px] transition-all duration-500 ease-in-out ${
           isScrolled
             ? "bg-hkb-black/85 backdrop-blur-md py-4 shadow-[0_1px_0_rgba(255,255,255,0.06)]"
-            : "bg-transparent border-b border-transparent py-6"
+            : onSky
+              ? "bg-transparent border-b border-[rgba(14,39,69,0.28)] py-6"
+              : "bg-transparent border-b border-white/10 py-6"
         }`}
       >
         {/* Logo — resolves via hierarchy: path override → domain → default */}

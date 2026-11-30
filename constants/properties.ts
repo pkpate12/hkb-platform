@@ -302,10 +302,10 @@ export const MAP_FILTERS: { label: string; value: MapCategory }[] = [
   { label: "Select Service", value: "select" },
 ];
 
+// Public figures shared with the hotel hero and investment stats.
+// Named map pins are a subset: 28 assets in FL, GA, IN, KS, NC, NE, OH, SC, TX, VA.
 export const MAP_STATS = [
-  { value: "50+", label: "Lifetime Properties" },
-  { value: "32", label: "Current Properties" },
-  { value: "12", label: "States" },
-  { value: "4,500+", label: "Lifetime Rooms" },
-  { value: "3,500+", label: "Currently Operated Rooms" },
+  { value: "50+", label: "Properties" },
+  { value: "10+", label: "States" },
+  { value: "3,500+", label: "Guest Rooms" },
 ];

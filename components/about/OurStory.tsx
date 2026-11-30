@@ -74,7 +74,7 @@ export default function OurStory() {
             A Home Away from Home
           </h3>
           <p className="font-sans font-normal text-[17px] leading-[1.7] text-hkb-text-body max-w-120">
-            Today, HKB manages more than 50 properties across 8 states.
+            Today, HKB manages more than 50 properties across 10 states.
             President & CEO Hari Bhagat leads a team that still oversees the
             acquisitions and ground-up projects it underwrote, from the first
             pro forma to the general manager on site.
