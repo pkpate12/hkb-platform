@@ -45,11 +45,9 @@ export default async function ArticlePage({ params }: Props) {
   const post = await getPost(slug);
 
   if (post) {
-    const imageSrc = post.previewImageSrc
-      ? post.previewImageSrc
-      : post.image
-        ? urlFor(post.image).width(1440).height(810).url()
-        : null;
+    const imageSrc = post.image
+      ? urlFor(post.image).width(1440).height(810).url()
+      : null;
 
     return (
       <main className="bg-hkb-black pb-24">

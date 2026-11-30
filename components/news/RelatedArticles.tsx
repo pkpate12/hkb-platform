@@ -2,13 +2,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { getRelatedPosts, formatPostDate, type SanityPost } from "@/lib/sanity.fetch";
 import { urlFor } from "@/lib/sanity.image";
+import { resolveDomain } from "@/lib/domain";
 
 export default async function RelatedArticles({
   currentSlug,
 }: {
   currentSlug: string;
 }) {
-  const related = await getRelatedPosts(currentSlug);
+  const page = await resolveDomain();
+  const related = await getRelatedPosts(currentSlug, page);
 
   if (related.length === 0) return null;
 
@@ -37,9 +39,7 @@ export default async function RelatedArticles({
 }
 
 function RelatedCard({ post }: { post: SanityPost }) {
-  const imageSrc = post.previewImageSrc
-    ? post.previewImageSrc
-    : post.image
+  const imageSrc = post.image
     ? urlFor(post.image).width(600).height(338).url()
     : null;
 

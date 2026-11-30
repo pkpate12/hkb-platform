@@ -5,11 +5,9 @@ import { urlFor } from '@/lib/sanity.image';
 import { formatPostDate } from '@/lib/sanity.fetch';
 
 export default function NewsPageCard({ article }: { article: SanityPost }) {
-  const imageSrc = article.previewImageSrc
-    ? article.previewImageSrc
-    : article.image
-      ? urlFor(article.image).width(800).height(440).url()
-      : null;
+  const imageSrc = article.image
+    ? urlFor(article.image).width(800).height(440).url()
+    : null;
 
   return (
     <Link href={`/news/${article.slug}`} className="no-underline">

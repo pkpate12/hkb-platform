@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { resolveDomain, BRAND } from '@/lib/domain';
 import NewsHero from '@/components/news/NewsHero';
 import NewsGrid from '@/components/news/NewsGrid';
@@ -13,22 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function NewsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ domain?: string }>;
-}) {
-  const { domain: domainQuery } = await searchParams;
-  const headersList = await headers();
-  const isInvestmentDomain =
-    domainQuery === 'investment' ||
-    (domainQuery !== 'hotel' && (
-      headersList.get('x-domain') === 'investment' ||
-      headersList.get('host') === 'hkbinvestmentgroup.com' ||
-      headersList.get('host') === 'www.hkbinvestmentgroup.com'
-    ));
-
-  const page = isInvestmentDomain ? 'investment' : 'hotel';
+export default async function NewsPage() {
+  const page = await resolveDomain();
+  const isInvestmentDomain = page === 'investment';
   const featured = await getFeaturedPost(page);
   const posts = await getNews(undefined, featured?._id, page);
 
