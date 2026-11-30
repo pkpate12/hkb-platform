@@ -30,7 +30,16 @@ function HotelCard({ hotel }: HotelCardProps) {
     : null;
 
   const inner = (
-    <div className="group relative cursor-pointer transition-transform duration-450 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1">
+    <div data-tilt="6" className="hkb-tile group relative cursor-pointer">
+      {url ? (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name} website`}
+          className="hkb-tile-hit"
+        />
+      ) : null}
       {/* Image */}
       <div className="relative overflow-hidden aspect-video bg-white/5">
         {imageSrc ? (
@@ -68,7 +77,7 @@ function HotelCard({ hotel }: HotelCardProps) {
       </div>
 
       {/* Body */}
-      <div className="pt-6 pb-2 flex justify-between items-end">
+      <div className="hkb-z1 px-6 pt-6 pb-2 flex justify-between items-end">
         <div>
           <p className="font-display font-bold text-[22px] leading-[1.3] text-hkb-white mb-1.5 transition-colors duration-300 group-hover:text-[#F0F0F0]">
             {name}
@@ -84,15 +93,7 @@ function HotelCard({ hotel }: HotelCardProps) {
     </div>
   );
 
-  if (url) {
-    return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className="no-underline block">
-        {inner}
-      </a>
-    );
-  }
-
-  return <div>{inner}</div>;
+  return inner;
 }
 
 interface HotelGridProps {
@@ -132,7 +133,7 @@ export default function HotelGrid({ hotels }: HotelGridProps) {
 
       {/* Grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="hkb-tilt-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filtered.map((hotel) => (
             <HotelCard key={hotel._id} hotel={hotel} />
           ))}

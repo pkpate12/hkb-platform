@@ -10,8 +10,8 @@ interface NewsCardProps {
 
 export default function NewsCard({ category, date, headline, summary, href = '#' }: NewsCardProps) {
   return (
-    <Link href={href} className="group block no-underline">
-      <article className="h-full bg-hkb-bg-card p-[40px_36px] border border-transparent transition-all duration-450 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] cursor-pointer group-hover:border-[#3B75F2] group-hover:-translate-y-1 group-hover:shadow-[0_0_20px_rgba(42,98,212,0.15)]">
+    <Link href={href} className="group block h-full no-underline">
+      <article data-tilt="6" className="hkb-tile h-full bg-hkb-bg-card p-[40px_36px] border border-transparent transition-all duration-450 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] cursor-pointer group-hover:border-[#3B75F2] group-hover:shadow-[0_0_20px_rgba(42,98,212,0.15)]">
         <div className="font-sans font-bold text-[11px] text-hkb-text-whisper uppercase tracking-[0.12em] mb-4">
           {category}
         </div>

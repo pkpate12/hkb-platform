@@ -19,19 +19,25 @@ export async function generateMetadata(): Promise<Metadata> {
   const domain = await resolveDomain();
 
   if (domain === 'investment') {
+    const description = 'HKB Investment Group — a founder-owned, principal-backed real estate platform with $1B+ in total transactions and active development.';
     return {
+      metadataBase: new URL('https://hkbinvestmentgroup.com'),
       title: BRAND.investment,
-      description:
-        'HKB Investment Group — Institutional-grade hospitality investment platform focused on value-add acquisitions across the Sun Belt.',
-      icons: { icon: '/favicon-investment.ico' },
+      description,
+      icons: { icon: '/favicon.ico' },
+      openGraph: { type: 'website', url: '/', siteName: BRAND.investment, title: BRAND.investment, description, images: [{ url: '/og/og-investment.jpg', width: 1200, height: 630, alt: BRAND.investment }] },
+      twitter: { card: 'summary_large_image', title: BRAND.investment, description, images: ['/og/og-investment.jpg'] },
     };
   }
 
+  const description = 'HKB Hotel Group — Defining Excellence in Hospitality Management & Development.';
   return {
+    metadataBase: new URL('https://hkbhotelgroup.com'),
     title: BRAND.hotel,
-    description:
-      'HKB Hotel Group — Defining Excellence in Hospitality Management & Development.',
+    description,
     icons: { icon: '/favicon.ico' },
+    openGraph: { type: 'website', url: '/', siteName: BRAND.hotel, title: BRAND.hotel, description, images: [{ url: '/og/og-hotel.jpg', width: 1200, height: 630, alt: BRAND.hotel }] },
+    twitter: { card: 'summary_large_image', title: BRAND.hotel, description, images: ['/og/og-hotel.jpg'] },
   };
 }
 

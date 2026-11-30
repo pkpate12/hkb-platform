@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function LeadershipSection({
-  quote = "Our vision for HKB is built on the principle that everyone grows together—our business, our people, and our communities. By uniting data-driven investment strategies with a personal commitment to excellence, we are building a diversified legacy that inspires the next generation of innovators and entrepreneurs",
+  quote = "Our vision for HKB is built on the principle that everyone grows together—our business, our people, and our communities. By uniting data-driven investment strategies with a personal commitment to excellence, we are building a diversified legacy that inspires the next generation of innovators and entrepreneurs.",
   attribution = "Hari Bhagat",
   attributionRole = "Founder & CEO",
   ctaLabel = "Meet the Team",

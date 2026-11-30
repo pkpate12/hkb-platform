@@ -19,7 +19,7 @@ const CAPABILITIES = [
       "CapEx planning & renovation oversight",
       "Operating expense benchmarking vs. comp set",
     ],
-    stat: { value: "4,500+", label: "Rooms Under Management" },
+    stat: { value: "3,500+", label: "Rooms Under Management" },
   },
   {
     title: "Capital &\nDebt Markets",
@@ -30,7 +30,7 @@ const CAPABILITIES = [
       "Portfolio-level refinance execution",
       "CMBS, agency, and balance-sheet lending access",
     ],
-    stat: { value: "$700M+", label: "Capital Deployed" },
+    stat: { value: "$1B+", label: "Total Transactions & Active Development" },
   },
 ] as const;
 

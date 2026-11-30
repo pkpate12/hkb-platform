@@ -41,12 +41,13 @@ export default function EcosystemSection() {
       </div>
 
       {/* Rows */}
-      <div className="max-w-content-width mx-auto px-6 md:px-12 lg:px-0">
+      <div className="hkb-tilt-grid max-w-content-width mx-auto px-6 md:px-12 lg:px-0">
         {PILLARS.map((pillar, i) => (
           <div key={pillar.index} className="reveal-in">
             {/* Desktop row: Simplified 3-column grid without sublabels */}
             <div
-              className={`ecosystem-row hidden lg:grid items-center h-40 px-10 bg-transparent cursor-pointer transition-colors duration-450 border-t border-hkb-border-divider hover:bg-hkb-bg-hover group ${
+              data-tilt="3"
+              className={`hkb-tile mb-5 ecosystem-row hidden lg:grid items-center h-40 px-10 bg-transparent cursor-pointer transition-colors duration-450 border-t border-hkb-border-divider hover:bg-hkb-bg-hover group ${
                 i === PILLARS.length - 1
                   ? "border-b border-hkb-border-divider"
                   : ""
@@ -54,19 +55,19 @@ export default function EcosystemSection() {
               style={{ gridTemplateColumns: "100px 1.2fr 2.8fr" }}
             >
               {/* Column 1: Index */}
-              <span className="font-display font-bold text-[32px] text-hkb-text-faded transition-colors duration-400 group-hover:text-hkb-silver-dark">
+              <span className="hkb-z1 font-display font-bold text-[32px] text-hkb-text-faded transition-colors duration-400 group-hover:text-hkb-silver-dark">
                 {pillar.index}
               </span>
 
               {/* Column 2: Title - Larger and more prominent without the sublabel overhead */}
-              <div className="flex items-center pr-8">
+              <div className="hkb-z2 flex items-center pr-8">
                 <h3 className="font-display font-bold text-[36px] leading-[1.1] tracking-[-0.01em] text-hkb-white">
                   {pillar.title}
                 </h3>
               </div>
 
               {/* Column 3: Description - Maximized width for better readability */}
-              <div className="flex items-center">
+              <div className="hkb-z1 flex items-center">
                 <p className="font-sans font-normal text-[17px] leading-[1.7] text-hkb-text-body transition-colors duration-400 group-hover:text-hkb-white/90">
                   {pillar.description}
                 </p>
@@ -75,7 +76,7 @@ export default function EcosystemSection() {
 
             {/* Mobile / tablet card */}
             <div
-              className={`lg:hidden flex flex-col gap-2 py-8 border-t border-hkb-border-divider ${
+              className={`hkb-tile lg:hidden flex flex-col gap-2 p-6 mb-4 ${
                 i === PILLARS.length - 1
                   ? "border-b border-hkb-border-divider"
                   : ""

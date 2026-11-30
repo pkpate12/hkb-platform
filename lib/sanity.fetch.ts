@@ -1,6 +1,8 @@
 import type { PortableTextBlock } from '@portabletext/types';
 import { client } from './sanity.client';
 
+export type Site = 'hotel' | 'investment';
+
 // ─── Shared post type ──────────────────────────────────────────────────────────
 export interface SanityPost {
   _id: string;
@@ -39,15 +41,10 @@ const POST_FIELDS = `
 // ─── Data fetchers ─────────────────────────────────────────────────────────────
 
 /**
- * Fetch all posts ordered by publishedDate descending.
- * Pass a limit to cap the result (e.g. 3 for the home-page preview).
- * ISR: page re-validates every 60 seconds.
- */
-/**
  * Fetch the single most-recent post flagged isFeatured == true.
  * Returns null when none are flagged so the UI can fall back gracefully.
  */
-export async function getFeaturedPost(page?: 'hotel' | 'investment'): Promise<SanityPost | null> {
+export async function getFeaturedPost(page?: Site): Promise<SanityPost | null> {
   const pageFilter = page ? ` && $page in page` : '';
   const query = `*[_type == "post" && isFeatured == true${pageFilter}] | order(order asc, publishedDate desc) [0] { ${POST_FIELDS} }`;
   const params = page ? { page } : {};
@@ -60,7 +57,7 @@ export async function getFeaturedPost(page?: 'hotel' | 'investment'): Promise<Sa
  * Pass excludeId to omit a post already shown in the featured slot.
  * Pass a limit to cap the result (e.g. 3 for the home-page preview).
  */
-export async function getNews(limit?: number, excludeId?: string, page?: 'hotel' | 'investment'): Promise<SanityPost[]> {
+export async function getNews(limit?: number, excludeId?: string, page?: Site): Promise<SanityPost[]> {
   const pageFilter = page ? ` && $page in page` : '';
   const excludeFilter = excludeId ? ` && _id != $excludeId` : '';
   const slice = limit ? `[0...${limit}]` : '';
@@ -72,11 +69,11 @@ export async function getNews(limit?: number, excludeId?: string, page?: 'hotel'
 }
 
 /**
- * Fetch the 3 most recent posts excluding the one currently being read.
+ * Fetch the 3 most recent posts on the same site, excluding the one being read.
  */
-export async function getRelatedPosts(currentSlug: string): Promise<SanityPost[]> {
-  const query = `*[_type == "post" && slug.current != $currentSlug] | order(publishedDate desc) [0...3] { ${POST_FIELDS} }`;
-  return client.fetch<SanityPost[]>(query, { currentSlug }, { next: { revalidate: 60 } });
+export async function getRelatedPosts(currentSlug: string, page: Site): Promise<SanityPost[]> {
+  const query = `*[_type == "post" && slug.current != $currentSlug && $page in page] | order(publishedDate desc) [0...3] { ${POST_FIELDS} }`;
+  return client.fetch<SanityPost[]>(query, { currentSlug, page }, { next: { revalidate: 60 } });
 }
 
 /**
@@ -124,12 +121,12 @@ const PERSON_FIELDS = `
   order
 `;
 
-export async function getPeople(category: 'hotel' | 'investment'): Promise<SanityPerson[]> {
+export async function getPeople(category: Site): Promise<SanityPerson[]> {
   const query = `*[_type == "person" && $category in categories && isAttorney != true] | order(order asc) { ${PERSON_FIELDS} }`;
   return client.fetch<SanityPerson[]>(query, { category }, { next: { revalidate: 60 } });
 }
 
-export async function getAttorneys(category: 'hotel' | 'investment'): Promise<SanityPerson[]> {
+export async function getAttorneys(category: Site): Promise<SanityPerson[]> {
   const query = `*[_type == "person" && $category in categories && isAttorney == true] | order(order asc) { ${PERSON_FIELDS} }`;
   return client.fetch<SanityPerson[]>(query, { category }, { next: { revalidate: 60 } });
 }

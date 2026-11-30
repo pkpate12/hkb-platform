@@ -7,6 +7,7 @@ import CapabilitiesMatrix from "@/components/investment/CapabilitiesMatrix";
 import NewsSection from "@/components/home/NewsSection";
 import LeadershipSection from "@/components/home/LeadershipSection";
 import ContactHook from "@/components/effects/ContactHook";
+import AssetClassTiles from "@/components/investment/AssetClassTiles";
 import { resolveDomain, BRAND } from "@/lib/domain";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Investment Management — ${brand}`,
     description:
-      "HKB Investment Group is a vertically integrated owner, developer, and operator of high-performance real estate assets. Since 2016, we have leveraged our foundation in hospitality to build a diversified $700M+ portfolio spanning residential, commercial, and healthcare sectors. We unite institutional discipline with an entrepreneurial mindset to deliver lasting value for our partners and meaningful impact in the communities we serve.",
+      "HKB Investment Group is a vertically integrated owner, developer, and operator of high-performance real estate assets. Since 2016, we have leveraged our foundation in hospitality to grow to $1B+ in total transactions and active development across residential, commercial, and healthcare sectors. We unite institutional discipline with an entrepreneurial mindset to deliver lasting value for our partners and meaningful impact in the communities we serve.",
   };
 }
 
@@ -26,6 +27,9 @@ export default function InvestmentPage() {
 
       {/* 02 — Stats */}
       <InvestmentStats />
+
+      {/* 02b — Asset-class breakdown (LOCAL PREVIEW) */}
+      <AssetClassTiles />
 
       {/* 03 — Core Investment Sectors (160px vertical padding built-in) */}
       <CoreSectors />
@@ -49,8 +53,8 @@ export default function InvestmentPage() {
         />
       </div>
 
-      {/* 07 — Inquire Now (140px built-in) */}
-      <ContactHook />
+      {/* 07 — Speak With a Principal (140px built-in) */}
+      <ContactHook variant="investment" />
     </main>
   );
 }

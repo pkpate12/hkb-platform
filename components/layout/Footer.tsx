@@ -48,16 +48,18 @@ export default function Footer({ domain }: FooterProps) {
         <div className="flex flex-col">
           <Link
             href="/"
-            className="relative block h-20 w-55 mb-6"
+            className="block h-[88px] w-[200px] mb-6"
             aria-label={`${logo.alt} — Home`}
           >
-            <Image
-              src={logo.src}
-              alt={logo.alt}
-              fill
-              sizes="220px"
-              className="object-contain object-left"
-            />
+            <span className="relative block w-full h-full">
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                fill
+                sizes="200px"
+                className="object-contain object-left"
+              />
+            </span>
           </Link>
           <p className="font-sans font-normal text-[14px] leading-[1.75] text-[#F5F5F5]/70 max-w-87.5">
             A vertically integrated hospitality platform focused on value-add

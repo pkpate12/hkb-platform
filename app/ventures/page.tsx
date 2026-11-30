@@ -21,7 +21,7 @@ export default function VenturesPage() {
     <main className="bg-hkb-black min-h-screen">
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section className="w-full">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center px-4 md:px-12 lg:px-12 xl:px-[120px] pt-section-bottom md:pt-30 lg:pt-35 pb-16 lg:pb-24">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center px-4 md:px-12 lg:px-12 xl:px-[120px] pt-36 md:pt-44 lg:pt-48 pb-16 lg:pb-24">
           {/* Left — Text */}
           <div>
             <p
@@ -73,7 +73,7 @@ export default function VenturesPage() {
             style={{ animationDelay: "0.6s" }}
           >
             <Image
-              src="/ventures.jpg"
+              src="/ventures.webp"
               alt="HKB Ventures — hero"
               fill
               className="object-cover object-center animate-ken-burns"
@@ -97,11 +97,12 @@ export default function VenturesPage() {
         </div>
 
         {/* Single col on mobile/tablet, 3-col on lg+ */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-white/10">
-          {VERTICALS.map((item, i) => (
+        <div className="hkb-tilt-grid grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {VERTICALS.map((item) => (
             <div
               key={item.title}
-              className={`reveal-in p-6 lg:p-10 ${i < VERTICALS.length - 1 ? "lg:border-r border-white/10" : ""} border-b lg:border-b-0 border-white/10`}
+              data-tilt="6"
+              className="hkb-tile reveal-in p-7 lg:p-10"
             >
               <h3 className="font-display font-bold text-[18px] md:text-[20px] text-hkb-silver-light mb-5">
                 {item.title}

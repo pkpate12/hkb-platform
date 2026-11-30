@@ -31,9 +31,9 @@ export default async function NewsSection({ page }: NewsSectionProps) {
       </div>
 
       {/* Cards grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div className="hkb-tilt-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {posts.map((post) => (
-          <div key={post._id} className="reveal-on-scroll">
+          <div key={post._id} className="reveal-on-scroll h-full">
             <NewsCard
               category={post.category}
               date={formatPostDate(post.publishedDate)}

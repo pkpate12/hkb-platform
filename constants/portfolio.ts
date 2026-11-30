@@ -190,7 +190,7 @@ export const portfolioData = [
   },
   {
     id: "e-7",
-    name: "Red Roof PLUS+ Orlando-Convention Center/ Int’l Dr",
+    name: "Quality Inn Orlando",
     address: "8342 Jamaican Ct, Orlando, FL 32819",
     category: "Economy",
     lat: 28.4465,

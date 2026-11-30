@@ -23,7 +23,15 @@ export interface LogoConfig {
   alt: string;
 }
 
+// LOCAL PREVIEW: Prem's rule — plain blue/red/white "HKB" logo everywhere (Hotel + Investment).
+// Transparent cutout. Site chrome is dark, so use the dark-background variant (blue buildings, red arrow + K, white H/B).
+// /hkb-logo-plain.png = same cutout in the original navy wordmark, for light backgrounds.
+const PLAIN_HKB: LogoConfig = { src: "/hkb-logo-plain-dark.png", alt: "HKB" };
+export const PLAIN_HKB_LIGHT_BG: LogoConfig = { src: "/hkb-logo-plain.png", alt: "HKB" };
+
 export function getLogoConfig(pathname: string, domain: Domain): LogoConfig {
+  void pathname; void domain;
+  return PLAIN_HKB;
   // Level 1 — path wins regardless of domain
   if (pathname.startsWith("/capital")) {
     return { src: "/hkb-capital (1).png", alt: "HKB Capital Logo" };

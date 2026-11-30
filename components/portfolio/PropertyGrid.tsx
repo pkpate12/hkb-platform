@@ -50,7 +50,7 @@ function PropertySection({
 
       {/* Grid */}
       <div
-        className={`grid gap-8 ${cols === 2 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"}`}
+        className={`hkb-tilt-grid grid gap-8 ${cols === 2 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"}`}
       >
         {children}
       </div>
@@ -60,7 +60,7 @@ function PropertySection({
 
 export function ResidentialContent() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div className="hkb-tilt-grid grid grid-cols-1 md:grid-cols-2 gap-8">
       {RESIDENTIAL_PROPERTIES.map((prop) => (
         <PropertyCard key={prop.name} {...prop} />
       ))}
@@ -70,7 +70,7 @@ export function ResidentialContent() {
 
 export function CommercialContent() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div className="hkb-tilt-grid grid grid-cols-1 md:grid-cols-2 gap-8">
       {COMMERCIAL_PROPERTIES.map((prop) => (
         <PropertyCard key={prop.name} {...prop} />
       ))}

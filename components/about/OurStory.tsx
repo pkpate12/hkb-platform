@@ -32,13 +32,12 @@ export default function OurStory() {
             Built from the Ground Up
           </h3>
           <p className="font-sans font-normal text-[17px] leading-[1.7] text-hkb-text-body max-w-120">
-            Established in 2016, HKB Investment Group (HKB) has rapidly evolved
-            from its roots in hospitality into a vertically integrated owner,
-            developer, and operator of high-performance real estate. While we
-            have grown into a diversified $700M+ portfolio spanning the
-            residential, commercial, and healthcare sectors, our foundation
-            remains anchored in the people-first philosophy of the hospitality
-            industry.
+            Established in 2016 in hospitality, HKB built development and
+            operations into the same company instead of turning assets over to
+            outside managers. Renovation scopes, staffing, and capital plans
+            are set by one team and carried through the hold. That work now
+            spans $1B+ in total transactions and active development across
+            residential, commercial, and healthcare.
           </p>
         </div>
       </div>{" "}
@@ -49,16 +48,15 @@ export default function OurStory() {
 
         <blockquote className="font-display font-normal not-italic text-[20px] md:text-[22px] lg:text-[24px] leading-[1.6] text-hkb-white mb-6">
           <span className="italic">
-            &ldquo;Our goal is to transcend short-term market cycles, focusing
-            on the creation of lasting value for our partners and the
-            communities we serve&rdquo;
+            &ldquo;We underwrite for a full cycle, not a headline quarter. The
+            plan we approve at closing is the plan we are still accountable for
+            years later.&rdquo;
           </span>
         </blockquote>
         <p className="font-sans font-normal text-[17px] leading-[1.7] text-hkb-text-body">
-          We believe that real estate is a service business. By combining a
-          passion for exceptional guest experiences with proven operational
-          expertise and a sharp eye for opportunity, we have built an ecosystem
-          where people-first values drive performance-first results.
+          Design, construction, and hotel operations sit under one roof. A
+          renovation, a brand change, and the daily running of the property
+          stay on the same plan instead of being passed between firms.
         </p>
       </div>
       {/* Segment C — Text left, photo right */}
@@ -76,10 +74,10 @@ export default function OurStory() {
             A Home Away from Home
           </h3>
           <p className="font-sans font-normal text-[17px] leading-[1.7] text-hkb-text-body max-w-120">
-            Today, HKB manages a national footprint of over 50 properties across
-            8 states. Led by President & CEO Hari Bhagat, our team of seasoned
-            professionals has collectively acquired and developed the assets
-            that make us the diverse platform we are today.
+            Today, HKB manages more than 50 properties across 8 states.
+            President & CEO Hari Bhagat leads a team that still oversees the
+            acquisitions and ground-up projects it underwrote, from the first
+            pro forma to the general manager on site.
           </p>
         </div>
 

@@ -4,7 +4,7 @@ export const BRAND_CATEGORIES = [
     title: "Full Service",
     count: "6 Properties",
     brands: [
-      { name: "Holiday-Inn", src: "/brands/holiday-inn 1.png" },
+      { name: "Holiday Inn", src: "/brands/holiday-inn.png" },
       { name: "Crowne Plaza", src: "/brands/crowne-plaza.png" },
       { name: "Radisson", src: "/brands/radisson.png" },
       { name: "Wyndham", src: "/brands/wyndham.png" },
@@ -17,11 +17,11 @@ export const BRAND_CATEGORIES = [
     count: "13 Properties",
     brands: [
       { name: "Hyatt Place", src: "/brands/hyatt.png" },
-      { name: "Courtyard by Mariott", src: "/brands/courtyard.png" },
+      { name: "Courtyard by Marriott", src: "/brands/courtyard.png" },
       { name: "Sonesta Select", src: "/brands/sonesta.png" },
       { name: "Holiday Inn Express", src: "/brands/holiday-inn-express.png" },
       { name: "Best Western", src: "/brands/best-western.png" },
-      { name: "Ramada By Wyndham", src: "/brands/ramada.png" },
+      { name: "Ramada by Wyndham", src: "/brands/ramada.png" },
       { name: "Bhagat Hotels", src: "/brands/bhagat-hotels.png" },
     ],
   },
@@ -33,11 +33,11 @@ export const BRAND_CATEGORIES = [
       { name: "Best Western", src: "/brands/best-western.png" },
       { name: "Comfort Inn", src: "/brands/comfort.png" },
       { name: "Country Inn & Suites", src: "/brands/country-inn.png" },
-      { name: "Days Inn By Wyndham", src: "/brands/days-inn.png" },
+      { name: "Days Inn by Wyndham", src: "/brands/days-inn.png" },
       { name: "Motel 6", src: "/brands/motel6.png" },
       { name: "Quality Inn & Suites", src: "/brands/quality.png" },
-      { name: "Red roof plus", src: "/brands/red-roof.png" },
-      { name: "Woodspring Suites", src: "/brands/woodspring.png" },
+      { name: "Red Roof PLUS+", src: "/brands/red-roof.png" },
+      { name: "WoodSpring Suites", src: "/brands/woodspring.png" },
       { name: "Wingate by Wyndham", src: "/brands/wingate.png" },
     ],
   },
@@ -89,7 +89,7 @@ export const COMMERCIAL_PROPERTIES: Property[] = [
   {
     name: "Public Storage Self-Storage",
     location: "Sandy Springs, GA",
-    status: "Active",
+    status: "Sold", // LOCAL PREVIEW: 400 Carpenter Dr NE self storage, sold 2026 (Prem, Nov 30 2026)
     src: "/portfolio/self-storage.jpg",
     alt: "Public Storage Self-Storage — Sandy Springs, GA",
   },
@@ -111,7 +111,7 @@ export const COMMERCIAL_PROPERTIES: Property[] = [
     name: "Lake Hartwell Apartments",
     location: "Atlanta, GA",
     status: "Active",
-    src: "/portfolio/hartwell.png",
+    src: "/portfolio/hartwell.webp",
     alt: "Lake Hartwell Apartments — Atlanta, GA",
   },
 ];
@@ -304,7 +304,7 @@ export const MAP_FILTERS: { label: string; value: MapCategory }[] = [
 
 export const MAP_STATS = [
   { value: "50+", label: "Lifetime Properties" },
-  { value: "32", label: "CurrentProperties" },
+  { value: "32", label: "Current Properties" },
   { value: "12", label: "States" },
   { value: "4,500+", label: "Lifetime Rooms" },
   { value: "3,500+", label: "Currently Operated Rooms" },

@@ -1,13 +1,14 @@
 import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
+import { sanityDataset, sanityProjectId } from '@/lib/sanity.env';
 import { schemaTypes } from './schemaTypes';
 
 export default defineConfig({
   name: 'hkb-hotel-group',
   title: 'HKB Hotel Group',
 
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
+  projectId: sanityProjectId,
+  dataset: sanityDataset,
 
   basePath: '/admin',
 

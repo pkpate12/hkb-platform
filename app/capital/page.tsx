@@ -22,7 +22,7 @@ export default function CapitalPage() {
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section className="w-full">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center px-4 md:px-12 lg:px-12 xl:px-[120px] pt-section-bottom md:pt-30 lg:pt-35 pb-16 lg:pb-24">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center px-4 md:px-12 lg:px-12 xl:px-[120px] pt-36 md:pt-44 lg:pt-48 pb-16 lg:pb-24">
 
           {/* Left — Text */}
           <div>
@@ -76,7 +76,7 @@ export default function CapitalPage() {
             style={{ animationDelay: "0.6s" }}
           >
             <Image
-              src="/capital.jpg"
+              src="/capital.webp"
               alt="HKB Capital — skyscraper"
               fill
               className="object-cover object-center animate-ken-burns"
@@ -102,11 +102,12 @@ export default function CapitalPage() {
         </div>
 
         {/* Single col on mobile/tablet, 3-col on lg+ */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-white/10">
-          {CAPABILITIES.map((cap, i) => (
+        <div className="hkb-tilt-grid grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {CAPABILITIES.map((cap) => (
             <div
               key={cap.title}
-              className={`reveal-in p-6 lg:p-10 ${i < CAPABILITIES.length - 1 ? "lg:border-r border-white/10" : ""} border-b lg:border-b-0 border-white/10`}
+              data-tilt="6"
+              className="hkb-tile reveal-in p-7 lg:p-10"
             >
               <h3 className="font-display font-bold text-[18px] md:text-[20px] text-hkb-silver-light mb-5">
                 {cap.title}

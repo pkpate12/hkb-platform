@@ -1,10 +1,10 @@
 const STATS = [
   {
     index: "01",
-    value: "$700M+",
-    label: "Assets Under Management",
+    value: "$1B+",
+    label: "Total Transactions & Active Development",
     description:
-      "A robust multi-asset portfolio built on a foundation of disciplined acquisition and operational excellence.",
+      "A multi-asset track record of acquisitions, dispositions, and ground-up development built on disciplined underwriting and operational excellence.",
   },
   {
     index: "02",
@@ -15,7 +15,7 @@ const STATS = [
   },
   {
     index: "03",
-    value: "8+",
+    value: "10+",
     label: "States",
     description:
       "Geographic footprint across the United States, led by dominant market share in the Southeast.",
@@ -30,13 +30,12 @@ export default function InvestmentStats() {
         style={{ animationDelay: "0.5s" }}
       >
         <div className="px-6 md:px-12 lg:px-12 xl:px-[120px]">
-          <div className="flex flex-col lg:flex-row">
-            {STATS.map((stat, i) => (
+          <div className="hkb-tilt-grid flex flex-col lg:flex-row gap-5 lg:gap-6 py-8 lg:py-10">
+            {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className={`py-8 lg:py-10 flex-1 border-white/8 border-b lg:border-b-0 last:border-b-0 ${
-                  i !== STATS.length - 1 ? "lg:border-r" : ""
-                } ${i !== 0 ? "lg:pl-12" : ""} lg:pr-12 last:lg:pr-0`}
+                data-tilt="6"
+                className="hkb-tile flex-1 p-7 lg:p-9"
               >
                 <div className="font-display font-bold text-[28px] lg:text-[36px] text-hkb-silver-light mb-1 leading-tight">
                   {stat.value}

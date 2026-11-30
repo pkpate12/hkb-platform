@@ -57,11 +57,12 @@ export default function BrandGrid() {
             </div>
 
             {/* Logo grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
+            <div className="hkb-tilt-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
               {cat.brands.map((brand) => (
                 <div
                   key={brand.name}
-                  className="group relative aspect-square bg-white p-5 transition-[transform,box-shadow] duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
+                  data-tilt="7"
+                  className="hkb-tile hkb-tile--light group relative aspect-square p-5"
                 >
                   <Image
                     src={brand.src}
