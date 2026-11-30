@@ -204,10 +204,6 @@ export default function HeroSlider() {
         className="relative z-3 flex-1 min-h-110 flex flex-col justify-center px-6 md:px-12 lg:px-12 xl:px-[120px] pt-36 md:pt-44 lg:pt-40 pb-14 lg:pb-16 transform-gpu hkb-hero-copy"
         style={{ willChange: "transform" }}
       >
-        <div
-          className="w-12 h-0.5 bg-blue-accent mb-6 lg:mb-8 animate-line-reveal origin-left"
-          style={{ animationDelay: "0.6s" }}
-        />
         <h1
           className="font-display font-bold text-[36px] md:text-[52px] lg:text-[64px] leading-[1.12] tracking-[-0.02em] text-hkb-white max-w-180 mb-5 lg:mb-7 animate-fade-up"
           style={{ animationDelay: "0.8s" }}
