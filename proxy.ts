@@ -8,7 +8,8 @@ import type { NextRequest } from 'next/server';
  * hkbinvestmentgroup.com — root (/) is transparently rewritten to /investment.
  *                          All other paths pass through unchanged.
  *
- * For every investment-domain request (host OR ?domain=investment), the
+ * For every investment-domain request (host, ?domain=investment, or the
+ * preview cookie), the
  * custom request header `x-domain: investment` is injected so that server
  * components (layout.tsx) can read the domain at request time without any
  * client-side useEffect — eliminating hydration flicker for the logo and
@@ -19,7 +20,13 @@ import type { NextRequest } from 'next/server';
  *   – proxy rewrites / → /investment and injects x-domain
  *   – layout.tsx reads x-domain and passes domain="investment" down the tree
  *   – Navbar and Footer resolve the correct logo server-side
+ *
+ * Preview links drop the query string. The first ?domain=investment visit
+ * stores an httpOnly cookie so later internal navigations stay on the
+ * investment preview. ?domain=hotel clears it.
  */
+
+const PREVIEW_DOMAIN_COOKIE = 'hkb-preview-domain';
 
 /**
  * Static-asset guard.
@@ -36,8 +43,31 @@ import type { NextRequest } from 'next/server';
 const STATIC_EXT =
   /\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot|css|js|map|json|xml|txt)$/i;
 
+function rememberPreviewDomain(response: NextResponse, domainParam: string | null, secure: boolean) {
+  if (domainParam === 'investment') {
+    response.cookies.set(PREVIEW_DOMAIN_COOKIE, 'investment', {
+      path: '/',
+      sameSite: 'lax',
+      httpOnly: true,
+      secure,
+      maxAge: 60 * 60 * 24 * 7,
+    });
+  } else if (domainParam === 'hotel') {
+    response.cookies.set(PREVIEW_DOMAIN_COOKIE, '', {
+      path: '/',
+      sameSite: 'lax',
+      httpOnly: true,
+      secure,
+      maxAge: 0,
+    });
+  }
+  return response;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
+  const domainParam = searchParams.get('domain');
+  const secure = request.nextUrl.protocol === 'https:';
 
   // Hard bail-out for static assets — return an unmodified next() so the
   // filesystem handler receives a clean request with the original headers.
@@ -46,14 +76,18 @@ export function proxy(request: NextRequest) {
   }
 
   const host = request.headers.get('host') ?? '';
+  const previewInvestment =
+    domainParam !== 'hotel' &&
+    request.cookies.get(PREVIEW_DOMAIN_COOKIE)?.value === 'investment';
 
   const isInvestmentDomain =
     host === 'hkbinvestmentgroup.com' ||
     host === 'www.hkbinvestmentgroup.com' ||
-    searchParams.get('domain') === 'investment';
+    domainParam === 'investment' ||
+    previewInvestment;
 
   if (!isInvestmentDomain) {
-    return NextResponse.next();
+    return rememberPreviewDomain(NextResponse.next(), domainParam, secure);
   }
 
   // Attach domain context so server components can read it via headers()
@@ -65,14 +99,22 @@ export function proxy(request: NextRequest) {
   if (pathname === '/') {
     const url = request.nextUrl.clone();
     url.pathname = '/investment';
-    return NextResponse.rewrite(url, {
-      request: { headers: requestHeaders },
-    });
+    return rememberPreviewDomain(
+      NextResponse.rewrite(url, {
+        request: { headers: requestHeaders },
+      }),
+      domainParam,
+      secure,
+    );
   }
 
-  return NextResponse.next({
-    request: { headers: requestHeaders },
-  });
+  return rememberPreviewDomain(
+    NextResponse.next({
+      request: { headers: requestHeaders },
+    }),
+    domainParam,
+    secure,
+  );
 }
 
 export const config = {
