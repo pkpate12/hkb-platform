@@ -484,20 +484,13 @@ body {
           mask-image: linear-gradient(to bottom, transparent 0%, transparent 12%, #000 30%, #000 100%);
 }
 
-/* LOCAL PREVIEW — nav over the bright Hotel hero sky: HKB navy text, HKB red underline accent */
+/* LOCAL PREVIEW — nav over the bright Hotel hero sky: HKB navy text, no underline */
 .hkb-nav-sky ul > li > a,
 .hkb-nav-sky ul > li > button {
   color: #0E2745 !important;
   font-weight: 700 !important;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 12px rgba(255, 255, 255, 0.35);
-  border-bottom-color: transparent !important;
 }
-.hkb-nav-sky ul > li > a::after {
-  content: ""; position: absolute; left: 0; bottom: -3px; height: 2px; width: 16px;
-  background: #CD181F; transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.hkb-nav-sky ul > li > a:hover::after,
-.hkb-nav-sky ul > li > a:focus-visible::after { width: 100%; }
 .hkb-nav-sky ul > li > a:hover { color: #044B7F !important; }
 .hkb-nav-sky button[aria-label*="menu" i] { color: #0E2745; }
 

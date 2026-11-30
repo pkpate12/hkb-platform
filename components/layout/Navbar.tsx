@@ -102,7 +102,7 @@ export default function Navbar({ domain }: NavbarProps) {
       pathname === href || (href !== "/" && pathname.startsWith(href));
     return `relative font-sans font-normal text-[13px] uppercase tracking-[0.06em] no-underline transition-colors duration-300 pb-1 ${
       isActive
-        ? "text-hkb-silver-light border-b border-[#3B75F2]"
+        ? "text-hkb-silver-light"
         : "text-hkb-white/80 hover:text-hkb-silver-light"
     }`;
   };
@@ -172,7 +172,7 @@ export default function Navbar({ domain }: NavbarProps) {
                 aria-label="Ecosystem menu"
                 className={`font-sans font-normal text-[13px] uppercase tracking-[0.06em] transition-colors duration-300 pb-1 inline-flex items-center gap-2 bg-transparent border-none cursor-pointer leading-none ${
                   ecosystemActive
-                    ? "text-hkb-silver-light border-b border-[#3B75F2]"
+                    ? "text-hkb-silver-light"
                     : "text-hkb-white/80 hover:text-hkb-silver-light"
                 }`}
               >
