@@ -41,7 +41,7 @@ export default async function NewsPage() {
         </section>
 
         {featured && <NewsHero post={featured} />}
-        <NewsGrid posts={posts} />
+        <NewsGrid posts={posts} showCapital={isInvestmentDomain} />
       </main>
     </>
   );

@@ -5,8 +5,9 @@ import NewsPageCard from '@/components/news/NewsPageCard';
 import { NEWS_FILTERS, type NewsCategory } from '@/constants/news';
 import type { SanityPost } from '@/lib/sanity.fetch';
 
-export default function NewsGrid({ posts }: { posts: SanityPost[] }) {
+export default function NewsGrid({ posts, showCapital = false }: { posts: SanityPost[]; showCapital?: boolean }) {
   const [activeFilter, setActiveFilter] = useState<NewsCategory>('All');
+  const filters = showCapital ? NEWS_FILTERS : NEWS_FILTERS.filter((f) => f.value !== 'Capital');
 
   const filtered =
     activeFilter === 'All'
@@ -18,7 +19,7 @@ export default function NewsGrid({ posts }: { posts: SanityPost[] }) {
       {/* Filter bar */}
       <div className="flex items-center justify-between border-b border-hkb-border-divider mb-14">
         <div className="flex gap-0 overflow-x-auto scrollbar-none">
-          {NEWS_FILTERS.map((f) => {
+          {filters.map((f) => {
             const isActive = activeFilter === f.value;
             return (
               <button
