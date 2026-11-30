@@ -223,6 +223,7 @@ const PREVIEW_SHWETA: SanityPerson = {
 const PREVIEW_TEXT_FIXES: Array<[string, string]> = [
   ['Juan Lazano', 'Juan Lazcano'],                       // verified from his HKB email From name
   ['serve as HKB’s Capita; & Marketing', 'serves as HKB’s Capital & Marketing'],
+  ['serves as HKB’s Capital & Marketing Strategy Manager', 'serves as HKB’s Assets & Loans Manager'],
   ['As a Corporate Controller, Jaynil leads accounting for HKB and assist in Risk Analysis, Insurance and Aquations.',
    'As Corporate Controller, Jaynil leads accounting for HKB and assists with risk analysis, insurance, and acquisitions.'],
   ['where he Managed multiple properties and built ground up Hotels', 'where he managed multiple properties and built ground-up hotels'],
@@ -236,6 +237,7 @@ function fixText(t: string): string {
 const PREVIEW_TITLES: Record<string, string> = {
   'Taqua Scoon': 'Director of Quality Assurance',   // shared-brain leaders.json (Oct 2026 org chart)
   'Danny Osborne': 'Accounting, AP & AR',          // his HKB email signature (dannyo@hkbhotelgroup.com)
+  'Al Patel': 'Assets & Loans Manager',            // his HKB email signature
 };
 function fixPerson(p: SanityPerson): SanityPerson {
   return {
