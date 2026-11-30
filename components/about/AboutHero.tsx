@@ -20,10 +20,7 @@ export default function AboutHero() {
             </p>
             <div className="w-12 h-0.5 bg-blue-accent mb-6 md:mb-8" />
             <h1 className="font-display font-medium text-[20px] md:text-[24px] lg:text-[28px] leading-[1.4] tracking-[-0.01em] text-hkb-white">
-              To build a high-performance real estate platform that compounds
-              asset value through ownership, operational excellence and
-              innovation—all while maintaining a relentless focus on the guests,
-              shareholders, and communities we serve.
+              To build a premier real estate investment and operating platform that compounds long-term value through conviction, innovation, and disciplined execution—elevating every guest, partner, and community we serve.
             </h1>
           </div>
 
@@ -33,10 +30,10 @@ export default function AboutHero() {
               Mission
             </p>
             <div className="w-12 h-0.5 bg-blue-accent mb-6 md:mb-8" />
-            <p className="font-display font-medium text-[20px] md:text-[24px] lg:text-[28px] leading-[1.4] tracking-[-0.01em] text-hkb-white mb-5">
+            <p className="font-sans font-normal text-lg md:text-[1.15rem] leading-relaxed text-white/90 mb-5">
               HKB is an owner-operator built on principal capital, hands-on execution, and long-term conviction. We buy right, reposition with discipline, and manage every property like our own—because it is.
             </p>
-            <p className="font-display font-medium text-[20px] md:text-[24px] lg:text-[28px] leading-[1.4] tracking-[-0.01em] text-hkb-white">
+            <p className="font-sans font-normal text-lg md:text-[1.15rem] leading-relaxed text-white/90">
               From select-service hotels to adaptive reuse and commercial real estate, we focus on durable cash flow, operational excellence, and assets built to last.
             </p>
           </div>
