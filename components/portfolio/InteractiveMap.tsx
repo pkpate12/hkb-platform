@@ -111,9 +111,9 @@ export default function InteractiveMap() {
   );
 
   return (
-    <section className="reveal-in w-full border-t border-hkb-border-divider bg-hkb-black">
+    <section id="hkb-property-map" className="reveal-in w-full scroll-mt-32 border-t border-hkb-border-divider bg-hkb-black">
       {/* ── Header — padded, sits above the full-width map ──────────────── */}
-      <div className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-10 md:pb-14">
+      <div className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-32 md:pt-36 lg:pt-44 pb-10 md:pb-14">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           {/* Title block */}
           <div>

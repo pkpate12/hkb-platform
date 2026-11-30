@@ -287,9 +287,20 @@ const HOTEL_FIELDS = `
   filter
 `;
 
+// LOCAL PREVIEW: Red Roof PLUS+ at 8342 Jamaican Ct is now Quality Inn Orlando.
+// The active Sanity hotel "Quality Inn Orlando near I Drive" is that same property.
+const PREVIEW_HOTEL_NAMES: Record<string, string> = {
+  'Quality Inn Orlando near I Drive': 'Quality Inn Orlando',
+};
+
 export async function getHotels(): Promise<SanityHotel[]> {
   const query = `*[_type == "hotel"] | order(name asc) { ${HOTEL_FIELDS} }`;
-  return client.fetch<SanityHotel[]>(query, {}, { next: { revalidate: 60 } });
+  const hotels = await client.fetch<SanityHotel[]>(query, {}, { next: { revalidate: 60 } });
+  return hotels.map((hotel) =>
+    PREVIEW_HOTEL_NAMES[hotel.name]
+      ? { ...hotel, name: PREVIEW_HOTEL_NAMES[hotel.name] }
+      : hotel,
+  );
 }
 
 // ─── Date helper ──────────────────────────────────────────────────────────────
