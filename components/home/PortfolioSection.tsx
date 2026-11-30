@@ -8,7 +8,7 @@ const PROPERTIES = [
   {
     name: "Hyatt Place Atlanta/Alpharetta/North Point Mall",
     location: "Alpharetta, GA",
-    rooms: "120",
+    rooms: "124",
     year: "2021",
     src: "/portfolio/hyatt.webp",
     alt: "Full service hotel",
@@ -82,10 +82,37 @@ export default function PortfolioSection() {
   const activeClass = "animate-fade-up";
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative w-full h-160 md:h-180 lg:h-200 overflow-hidden bg-hkb-black"
-    >
+    <section ref={sectionRef} className="w-full bg-hkb-black">
+      {/* Category controls sit in their own band, clear of the photo */}
+      <div className="bg-[#0E2745] border-b border-white/10 px-6 md:px-12 lg:px-12 xl:px-[120px] pt-8 md:pt-10 lg:pt-12">
+        <div
+          className={`flex flex-col gap-0 transition-all duration-800 ${entered ? activeClass : enterClass}`}
+          style={entered ? { animationDelay: "0.1s" } : undefined}
+        >
+          <h2 className="font-display font-bold italic text-[28px] md:text-[32px] leading-[1.3] text-hkb-white mb-4 md:mb-5">
+            Portfolio Highlights
+          </h2>
+          <nav className="flex gap-0 items-stretch overflow-x-auto scrollbar-none -mx-1 px-1">
+            {TABS.map((tab, i) => (
+              <button
+                key={tab}
+                onClick={() => switchTab(i)}
+                className={`portfolio-tab font-sans font-bold text-[12px] lg:text-[14px] uppercase tracking-[0.12em] lg:tracking-[0.15em] px-4 md:px-6 lg:px-8 py-3.5 lg:py-4 min-h-11 bg-transparent border-none cursor-pointer transition-colors duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] whitespace-nowrap ${
+                  i === 0 ? "pl-0" : ""
+                } ${
+                  i === active
+                    ? "text-hkb-white is-active"
+                    : "text-hkb-text-faded hover:text-hkb-white/70"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </div>
+
+      <div className="relative h-[460px] md:h-[560px] lg:h-[680px] overflow-hidden">
       {/* Background slides */}
       <div className="absolute inset-0">
         {PROPERTIES.map((prop, i) => (
@@ -119,35 +146,7 @@ export default function PortfolioSection() {
       />
 
       {/* Content */}
-      <div className="relative z-3 flex flex-col h-full px-6 md:px-12 lg:px-12 xl:px-[120px] py-10 lg:py-15">
-        {/* Header */}
-        <div
-          className={`flex flex-col gap-0 transition-all duration-800 ${entered ? activeClass : enterClass}`}
-          style={entered ? { animationDelay: "0.1s" } : undefined}
-        >
-          <h2 className="font-display font-bold italic text-[32px] leading-[1.3] text-hkb-white mb-6">
-            Portfolio Highlights
-          </h2>
-          <div className="w-full h-px bg-hkb-border-light" />
-          <nav className="flex gap-0 items-stretch overflow-x-auto scrollbar-none">
-            {TABS.map((tab, i) => (
-              <button
-                key={tab}
-                onClick={() => switchTab(i)}
-                className={`portfolio-tab font-sans font-bold text-[12px] lg:text-[14px] uppercase tracking-[0.12em] lg:tracking-[0.15em] px-5 lg:px-8 py-4 lg:py-5 min-h-11 bg-none border-none cursor-pointer transition-colors duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] whitespace-nowrap ${
-                  i === 0 ? "pl-0" : ""
-                } ${
-                  i === active
-                    ? "text-hkb-white is-active"
-                    : "text-hkb-text-faded hover:text-hkb-white/70"
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </nav>
-        </div>
-
+      <div className="relative z-3 flex flex-col h-full px-6 md:px-12 lg:px-12 xl:px-[120px] py-8 lg:py-12">
         {/* Center CTA */}
         <div
           className={`flex-1 flex items-center justify-center transition-all duration-800 ${entered ? activeClass : enterClass}`}
@@ -166,7 +165,7 @@ export default function PortfolioSection() {
 
         {/* Property info */}
         <div
-          className={`flex justify-between items-end pt-10 transition-all duration-800 ${entered ? activeClass : enterClass}`}
+          className={`flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-end pt-6 sm:pt-10 transition-all duration-800 ${entered ? activeClass : enterClass}`}
           style={entered ? { animationDelay: "0.5s" } : undefined}
         >
           <div
@@ -205,6 +204,7 @@ export default function PortfolioSection() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

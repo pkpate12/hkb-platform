@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { APIProvider, Map, AdvancedMarker } from "@vis.gl/react-google-maps";
 import { portfolioData } from "@/constants/portfolio";
 import PortfolioSvgMap from "./PortfolioSvgMap";
+import { AssetTip, portfolioPlace } from "./AssetTip";
 
 // ─── Filter config ────────────────────────────────────────────────────────────
 const FILTERS = ["ALL", "FULL SERVICE", "SELECT SERVICE", "ECONOMY"] as const;
@@ -34,8 +35,70 @@ const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
 const MAP_ID = process.env.NEXT_PUBLIC_MAP_ID ?? "";
 
 // ─── Component ───────────────────────────────────────────────────────────────
+function PropertyPin({
+  property,
+  open,
+  onOpen,
+  onClose,
+}: {
+  property: (typeof portfolioData)[number];
+  open: boolean;
+  onOpen: (id: string, source: "hover" | "tap") => void;
+  onClose: (id: string) => void;
+}) {
+  const place = portfolioPlace(property.address);
+  const flipX = property.lng > -80.5;
+  const flipY = property.lat > 40.5;
+  return (
+    <AdvancedMarker
+      position={{ lat: property.lat, lng: property.lng }}
+      title={property.name}
+      zIndex={open ? 20 : 1}
+      onMouseEnter={() => onOpen(property.id, "hover")}
+      onMouseLeave={() => onClose(property.id)}
+      onClick={(event) => {
+        const dom = event.domEvent;
+        const pointer = dom && "pointerType" in dom ? (dom as PointerEvent).pointerType : "";
+        if (pointer === "mouse") return;
+        onOpen(property.id, "tap");
+      }}
+    >
+      <div
+        className="relative flex items-center justify-center w-8 h-8"
+        tabIndex={0}
+        role="button"
+        aria-label={`${property.name}, ${place}`}
+        onFocus={() => onOpen(property.id, "hover")}
+        onBlur={() => onClose(property.id)}
+      >
+        {open && (
+          <div
+            className={`absolute z-30 w-max max-w-[230px] pointer-events-none ${
+              flipY ? "top-7" : "bottom-7"
+            } ${flipX ? "right-0" : "left-1/2 -translate-x-1/2"}`}
+          >
+            <AssetTip name={property.name} place={place} />
+          </div>
+        )}
+        <span
+          className="absolute w-4 h-4 rounded-full animate-ping"
+          style={{ backgroundColor: "rgba(59,117,242,0.3)" }}
+        />
+        <span
+          className="relative w-2.5 h-2.5 rounded-full shadow-[0_0_8px_rgba(42,98,212,0.7)]"
+          style={{ backgroundColor: "#3B75F2" }}
+        />
+      </div>
+    </AdvancedMarker>
+  );
+}
+
 export default function InteractiveMap() {
   const [activeFilter, setActiveFilter] = useState<Filter>("ALL");
+  const [hoverPin, setHoverPin] = useState<string | null>(null);
+  const [openPin, setOpenPin] = useState<string | null>(null);
+
+  const shownPin = hoverPin ?? openPin;
 
   const filtered = useMemo(
     () =>
@@ -86,7 +149,11 @@ export default function InteractiveMap() {
             {FILTERS.map((filter) => (
               <button
                 key={filter}
-                onClick={() => setActiveFilter(filter)}
+                onClick={() => {
+                  setActiveFilter(filter);
+                  setHoverPin(null);
+                  setOpenPin(null);
+                }}
                 className={`shrink-0 font-sans font-bold text-[10px] uppercase tracking-[0.16em] px-4 py-3 border cursor-pointer ${
                   activeFilter === filter ? "border-[#3B75F2] text-hkb-silver-light bg-[rgba(59,117,242,0.12)]" : "border-white/10 text-[#F5F5F5]/60 bg-transparent"
                 }`}
@@ -95,7 +162,13 @@ export default function InteractiveMap() {
               </button>
             ))}
           </div>
-          <PortfolioSvgMap visibleIds={new Set(filtered.map((p) => p.id))} />
+          <PortfolioSvgMap
+            properties={filtered.map((p) => ({
+              id: p.id,
+              name: p.name,
+              place: portfolioPlace(p.address),
+            }))}
+          />
           <div
             className="hidden md:flex absolute top-1/2 right-6 xl:right-[120px] -translate-y-1/2 z-10 flex-col"
             style={{ background: "rgba(5, 5, 5, 0.55)", border: "1px solid rgba(255,255,255,0.08)" }}
@@ -105,7 +178,11 @@ export default function InteractiveMap() {
               return (
                 <button
                   key={filter}
-                  onClick={() => setActiveFilter(filter)}
+                  onClick={() => {
+                  setActiveFilter(filter);
+                  setHoverPin(null);
+                  setOpenPin(null);
+                }}
                   className={`relative font-sans font-bold text-[11px] uppercase tracking-[0.20em] px-7 py-5 bg-transparent border-none cursor-pointer whitespace-nowrap transition-colors duration-350 text-right ${
                     isActive ? "text-hkb-silver-light" : "text-[#F5F5F5]/70 hover:text-[#F5F5F5]/90"
                   }`}
@@ -136,22 +213,16 @@ export default function InteractiveMap() {
               style={{ width: "100%", height: "100%" }}
             >
               {filtered.map((property) => (
-                <AdvancedMarker
+                <PropertyPin
                   key={property.id}
-                  position={{ lat: property.lat, lng: property.lng }}
-                  title={property.name}
-                >
-                  <div className="relative flex items-center justify-center w-4 h-4">
-                    <span
-                      className="absolute w-full h-full rounded-full animate-ping"
-                      style={{ backgroundColor: "rgba(59,117,242,0.3)" }}
-                    />
-                    <span
-                      className="relative w-2.5 h-2.5 rounded-full shadow-[0_0_8px_rgba(42,98,212,0.7)]"
-                      style={{ backgroundColor: "#3B75F2" }}
-                    />
-                  </div>
-                </AdvancedMarker>
+                  property={property}
+                  open={shownPin === property.id}
+                  onOpen={(id, source) => {
+                    if (source === "hover") setHoverPin(id);
+                    else setOpenPin((cur) => (cur === id ? null : id));
+                  }}
+                  onClose={(id) => setHoverPin((cur) => (cur === id ? null : cur))}
+                />
               ))}
             </Map>
 
@@ -170,7 +241,11 @@ export default function InteractiveMap() {
                 return (
                   <button
                     key={filter}
-                    onClick={() => setActiveFilter(filter)}
+                    onClick={() => {
+                  setActiveFilter(filter);
+                  setHoverPin(null);
+                  setOpenPin(null);
+                }}
                     className={`relative font-sans font-bold text-[11px] uppercase tracking-[0.20em] px-7 py-5 bg-transparent border-none cursor-pointer whitespace-nowrap transition-colors duration-350 text-right ${
                       isActive
                         ? "text-hkb-silver-light"
