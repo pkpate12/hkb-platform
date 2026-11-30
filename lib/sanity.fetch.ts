@@ -60,7 +60,30 @@ const PREVIEW_CASTLE_POST: SanityPost = {
     { _key: 'castle-6', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'castle-6-s', _type: 'span', marks: [], text: 'HKB’s business plan for The Castle centers on long-term ownership and thoughtful stewardship. HKB will preserve the building’s historic architecture while investing in ongoing maintenance and building improvements, partnering closely with Divan to support its continued success, and leveraging the arrival of Midtown’s new community green space next door. The result is a rare combination of heritage and location that HKB believes will deliver durable, long-term value in one of Atlanta’s most dynamic neighborhoods.' }] }
   ] as unknown as PortableTextBlock[],
 };
-const PREVIEW_POST_PAGES: Record<string, string[]> = { 'preview-the-castle': ['investment'] };
+const PREVIEW_BW_PLUS_POST: SanityPost = {
+  _id: 'preview-bw-plus-sandy-springs',
+  title: 'HKB Hotel Group Completes Major Brand Repositioning and Opens Best Western Plus in Sandy Springs',
+  slug: 'hkb-hotel-group-opens-best-western-plus-sandy-springs',
+  publishedDate: '2026-11-05',
+  category: 'Operations',
+  excerpt: 'HKB Hotel Group has completed a comprehensive brand repositioning and opened the 80-room Best Western Plus in Sandy Springs, Georgia, after investing over $3 million to transform a former Comfort Inn.',
+  readTime: 3,
+  isFeatured: false,
+  image: null,
+  previewImageSrc: '/news/bw-plus-sandy-springs-exterior.webp',
+  body: [
+    { _key: 'bw-1', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'bw-1-s', _type: 'span', marks: [], text: 'Sandy Springs, GA – HKB Hotel Group has completed a comprehensive brand repositioning and officially opened the 80-room Best Western Plus in Sandy Springs, Georgia. The hotel, at 5793 Roswell Rd NE in the Perimeter / Sandy Springs submarket, was converted from a former Comfort Inn.' }] },
+    { _key: 'bw-2', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'bw-2-s', _type: 'span', marks: [], text: 'HKB Hotel Group invested over $3M+ in the full property repositioning, a top-to-bottom transformation of the asset.' }] },
+    { _key: 'bw-3', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'bw-3-s', _type: 'span', marks: [], text: 'The work includes fully renovated guestrooms with new furniture, fixtures, LVT flooring, walk-in showers, and lighting. Hallways were modernized, and the lobby and breakfast area were redesigned. The property also received a new fitness center, pool and ADA upgrades, and a refreshed exterior with a new roof, cladding, and Best Western Plus signage.' }] },
+    { _key: 'bw-4', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'bw-4-s', _type: 'span', marks: [], text: 'The repositioning met construction, supply-chain, and conversion challenges along the way. HKB Hotel Group is proud to have the revitalized hotel open and welcoming guests in the Sandy Springs / Perimeter market.' }] },
+    { _key: 'bw-5', _type: 'block', style: 'normal', markDefs: [], children: [{ _key: 'bw-5-s', _type: 'span', marks: [], text: '“This opening is a credit to a team that stayed with the work through every hurdle,” said Prem Patel, Chief Operating Officer of HKB Hotel Group. “I am proud of their persistence. Guests are walking into a property that has been completely transformed, and that is what we set out to deliver.”' }] },
+  ] as unknown as PortableTextBlock[],
+};
+const PREVIEW_POSTS: SanityPost[] = [PREVIEW_BW_PLUS_POST, PREVIEW_CASTLE_POST];
+const PREVIEW_POST_PAGES: Record<string, string[]> = {
+  'preview-the-castle': ['investment'],
+  'preview-bw-plus-sandy-springs': ['hotel'],
+};
 // Prem-approved figures (Nov 30 2026): "$1B+ in Total Transactions & Active Development" + "$800M AUM".
 const POST_TEXT_FIXES: Array<[string, string]> = [
   ['4,500+ hotel keys', '3,500+ hotel keys'],
@@ -85,8 +108,10 @@ function fixPost(p: SanityPost): SanityPost {
 }
 function withPreviewPosts(posts: SanityPost[], page?: 'hotel' | 'investment', excludeId?: string): SanityPost[] {
   const fixed = posts.map(fixPost);
-  const add = (!page || PREVIEW_POST_PAGES[PREVIEW_CASTLE_POST._id].includes(page)) && excludeId !== PREVIEW_CASTLE_POST._id;
-  return add ? [PREVIEW_CASTLE_POST, ...fixed] : fixed;
+  const extras = PREVIEW_POSTS
+    .filter((p) => (!page || PREVIEW_POST_PAGES[p._id]?.includes(page)) && p._id !== excludeId)
+    .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate));
+  return [...extras, ...fixed];
 }
 
 // ─── Data fetchers ─────────────────────────────────────────────────────────────
@@ -141,7 +166,8 @@ export async function getRelatedPosts(currentSlug: string): Promise<SanityPost[]
  */
 export async function getPost(slug: string): Promise<SanityPost | null> {
   const query = `*[_type == "post" && slug.current == $slug][0] { ${POST_FIELDS} }`;
-  if (slug === PREVIEW_CASTLE_POST.slug) return PREVIEW_CASTLE_POST;
+  const preview = PREVIEW_POSTS.find((p) => p.slug === slug);
+  if (preview) return preview;
   const post = await client.fetch<SanityPost | null>(query, { slug }, { next: { revalidate: 60 } });
   return post ? fixPost(post) : post;
 }
