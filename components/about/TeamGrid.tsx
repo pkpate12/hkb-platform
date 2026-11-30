@@ -72,7 +72,7 @@ export default function TeamGrid({ members, attorneys = [] }: TeamGridProps) {
                 Meet Your Team
               </h2>
             </div>
-            <div className="hkb-tilt-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className={`hkb-tilt-grid grid grid-cols-1 sm:grid-cols-2 gap-8 ${team.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
               {team.map((member, i) => (
                 <TeamCard
                   key={member.name}
