@@ -492,23 +492,13 @@ body {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 12px rgba(255, 255, 255, 0.35);
   border-bottom-color: transparent !important;
 }
-.hkb-nav-sky ul > li > a:not([href="/contact"])::after {
+.hkb-nav-sky ul > li > a::after {
   content: ""; position: absolute; left: 0; bottom: -3px; height: 2px; width: 16px;
   background: #CD181F; transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.hkb-nav-sky ul > li > a:not([href="/contact"]):hover::after,
-.hkb-nav-sky ul > li > a:not([href="/contact"]):focus-visible::after { width: 100%; }
+.hkb-nav-sky ul > li > a:hover::after,
+.hkb-nav-sky ul > li > a:focus-visible::after { width: 100%; }
 .hkb-nav-sky ul > li > a:hover { color: #044B7F !important; }
-.hkb-nav-sky a[href="/contact"] {
-  color: #0E2745 !important;
-  border: 2px solid #0E2745 !important;
-  box-shadow: inset 0 -3px 0 #CD181F, 0 4px 14px -6px rgba(14, 39, 69, 0.45);
-  background: rgba(255, 255, 255, 0.35);
-}
-.hkb-nav-sky a[href="/contact"]:hover {
-  color: #ffffff !important; background: #0E2745; border-color: #0E2745 !important;
-  box-shadow: inset 0 -3px 0 #CD181F, 0 6px 18px -6px rgba(14, 39, 69, 0.6);
-}
 .hkb-nav-sky button[aria-label*="menu" i] { color: #0E2745; }
 
 /* LOCAL PREVIEW — 3D extruded state tiles (SVG portfolio map). Static depth layers + CSS-only hover. */

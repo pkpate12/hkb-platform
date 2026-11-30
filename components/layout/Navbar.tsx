@@ -235,10 +235,7 @@ export default function Navbar({ domain }: NavbarProps) {
           </li>
 
           <li>
-            <Link
-              href="/contact"
-              className="font-sans font-medium text-[11px] uppercase tracking-[0.15em] px-6 py-3 border border-white/20 text-hkb-white hover:border-[#3B75F2] hover:text-hkb-silver-light transition-all duration-300 no-underline"
-            >
+            <Link href="/contact" className={linkClass("/contact")}>
               Contact
             </Link>
           </li>
