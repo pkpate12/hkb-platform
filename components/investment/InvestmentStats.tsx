@@ -15,7 +15,7 @@ const STATS = [
   },
   {
     index: "03",
-    value: "8+",
+    value: "10+",
     label: "States",
     description:
       "Geographic footprint across the United States, led by dominant market share in the Southeast.",

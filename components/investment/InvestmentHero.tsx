@@ -57,9 +57,10 @@ export default function InvestmentHero() {
           >
             HKB Investment Group is a vertically integrated owner, developer,
             and operator of high-performance real estate assets. Since 2016, we
-            have leveraged our foundation in hospitality to grow to $800M AUM
-            across residential, commercial, and healthcare sectors — uniting institutional discipline with an entrepreneurial
-            mindset to deliver lasting value.
+            have leveraged our foundation in hospitality to grow to $1B+ in
+            total transactions and active development across residential,
+            commercial, and healthcare sectors — uniting institutional discipline
+            with an entrepreneurial mindset to deliver lasting value.
           </p>
 
           {/* CTA */}

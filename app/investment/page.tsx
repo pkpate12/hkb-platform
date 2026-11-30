@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Investment Management — ${brand}`,
     description:
-      "HKB Investment Group is a vertically integrated owner, developer, and operator of high-performance real estate assets. Since 2016, we have leveraged our foundation in hospitality to grow to $800M AUM and $1B+ in total transactions and active development across residential, commercial, and healthcare sectors. We unite institutional discipline with an entrepreneurial mindset to deliver lasting value for our partners and meaningful impact in the communities we serve.",
+      "HKB Investment Group is a vertically integrated owner, developer, and operator of high-performance real estate assets. Since 2016, we have leveraged our foundation in hospitality to grow to $1B+ in total transactions and active development across residential, commercial, and healthcare sectors. We unite institutional discipline with an entrepreneurial mindset to deliver lasting value for our partners and meaningful impact in the communities we serve.",
   };
 }
 
