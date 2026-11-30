@@ -411,12 +411,20 @@ body {
   background: #CD181F; transition: width 0.5s; z-index: 5; pointer-events: none;
 }
 .hkb-tile:hover::before { width: 100%; }
-/* steel-blue glare that follows the pointer */
+/* steel-blue glare that follows the pointer. pointer-events stays none so the
+   glare and accent bar never sit on top of hotel-card links. */
 .hkb-tile::after {
   content: "";
   position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 4;
   background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(78, 127, 160, 0.22), transparent 60%);
   transition: opacity 0.3s;
+}
+/* Front-most hit target. translateZ keeps the link above the 3D glare plane. */
+.hkb-tile-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  transform: translateZ(48px);
 }
 .hkb-tile.is-tilting::after { opacity: 1; }
 .hkb-tile .hkb-z1 { transform: translateZ(16px); }

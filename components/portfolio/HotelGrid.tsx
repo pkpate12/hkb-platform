@@ -31,6 +31,15 @@ function HotelCard({ hotel }: HotelCardProps) {
 
   const inner = (
     <div data-tilt="6" className="hkb-tile group relative cursor-pointer">
+      {url ? (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name} website`}
+          className="hkb-tile-hit"
+        />
+      ) : null}
       {/* Image */}
       <div className="relative overflow-hidden aspect-video bg-white/5">
         {imageSrc ? (
@@ -84,15 +93,7 @@ function HotelCard({ hotel }: HotelCardProps) {
     </div>
   );
 
-  if (url) {
-    return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className="no-underline block">
-        {inner}
-      </a>
-    );
-  }
-
-  return <div>{inner}</div>;
+  return inner;
 }
 
 interface HotelGridProps {

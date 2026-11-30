@@ -4,7 +4,7 @@ export const BRAND_CATEGORIES = [
     title: "Full Service",
     count: "6 Properties",
     brands: [
-      { name: "Holiday Inn", src: "/brands/holiday-inn 1.png" },
+      { name: "Holiday Inn", src: "/brands/holiday-inn.png" },
       { name: "Crowne Plaza", src: "/brands/crowne-plaza.png" },
       { name: "Radisson", src: "/brands/radisson.png" },
       { name: "Wyndham", src: "/brands/wyndham.png" },

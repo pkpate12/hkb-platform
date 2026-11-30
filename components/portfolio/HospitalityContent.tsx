@@ -7,8 +7,8 @@ export default function HospitalityContent() {
       {/* View hotel portfolio link */}
       <div className="mb-10 md:mb-14">
         <a
-          href="https://hkbhotelgroup.com/portfolio"
-          className="inline-flex items-center gap-2 font-sans font-medium text-[12px] uppercase tracking-[0.15em] text-hkb-white/50 no-underline transition-colors duration-300 hover:text-hkb-white"
+          href="/portfolio?domain=hotel"
+          className="relative z-10 inline-flex items-center gap-2 font-sans font-medium text-[12px] uppercase tracking-[0.15em] text-hkb-white/50 no-underline transition-colors duration-300 hover:text-hkb-white"
         >
           View Full Hotel Portfolio →
         </a>
