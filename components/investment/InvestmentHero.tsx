@@ -21,7 +21,7 @@ export default function InvestmentHero() {
         className="absolute inset-0 z-1"
         style={{
           background:
-            "linear-gradient(to right, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.10) 100%)",
+            "linear-gradient(to right, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.05) 100%)",
         }}
       />
 
@@ -34,7 +34,7 @@ export default function InvestmentHero() {
       />
 
       {/* Content column */}
-      <div className="relative z-2 h-full flex items-center px-6 md:px-12 lg:px-12 xl:px-[120px]">
+      <div className="relative z-2 h-full flex items-center pt-24 px-6 md:px-12 lg:px-12 xl:px-[120px]">
         <div className="max-w-155">
           {/* Gold rule */}
           <div
@@ -57,9 +57,8 @@ export default function InvestmentHero() {
           >
             HKB Investment Group is a vertically integrated owner, developer,
             and operator of high-performance real estate assets. Since 2016, we
-            have leveraged our foundation in hospitality to build a diversified
-            $700M+ portfolio spanning residential, commercial, and healthcare
-            sectors — uniting institutional discipline with an entrepreneurial
+            have leveraged our foundation in hospitality to grow to $800M AUM
+            across residential, commercial, and healthcare sectors — uniting institutional discipline with an entrepreneurial
             mindset to deliver lasting value.
           </p>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export interface AccordionSection {
   id: string;
@@ -41,6 +41,18 @@ function ChevronIcon({ open }: { open: boolean }) {
 export default function PortfolioAccordion({ sections }: Props) {
   const [openId, setOpenId] = useState<string>("");
 
+  // LOCAL PREVIEW — deep links: /portfolio?section=residential opens + scrolls to that section
+  // (used by the Investment asset-class tiles). Read on the client so the page stays static-friendly.
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get("section");
+    if (!want || !sections.some((s) => s.id === want)) return;
+    setOpenId(want);
+    const t = window.setTimeout(() => {
+      document.getElementById(`portfolio-${want}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => window.clearTimeout(t);
+  }, [sections]);
+
   return (
     <div className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px]">
       {sections.map((section, i) => {
@@ -48,7 +60,7 @@ export default function PortfolioAccordion({ sections }: Props) {
         const isLast = i === sections.length - 1;
 
         return (
-          <div key={section.id} className="border-t border-hkb-border-divider">
+          <div key={section.id} id={`portfolio-${section.id}`} className="border-t border-hkb-border-divider scroll-mt-28">
             {/* ── Header ──────────────────────────────────────────────── */}
             <button
               type="button"

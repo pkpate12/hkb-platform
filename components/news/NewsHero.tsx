@@ -5,7 +5,7 @@ import { urlFor } from '@/lib/sanity.image';
 import { formatPostDate } from '@/lib/sanity.fetch';
 
 export default function NewsHero({ post }: { post: SanityPost }) {
-  const imageSrc = post.image
+  const imageSrc = post.previewImageSrc ? post.previewImageSrc : post.image
     ? urlFor(post.image).width(1600).height(900).url()
     : null;
 

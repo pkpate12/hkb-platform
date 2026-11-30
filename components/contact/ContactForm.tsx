@@ -2,14 +2,23 @@
 
 import { useState } from 'react';
 
+const INQUIRY_TYPES = [
+  { id: 'acquisitions', label: 'Acquisitions / Off-Market Deal', placeholder: 'Share the asset, market, and any deal details you can (OM, pricing guidance, timing)...' },
+  { id: 'capital', label: 'Co-Investment / Capital', placeholder: 'Tell us about your investment criteria or capital partnership interest...' },
+  { id: 'management', label: 'Hotel Management / Operations', placeholder: 'Tell us about the hotel(s) and the management support you are looking for...' },
+  { id: 'general', label: 'Media / General', placeholder: 'How can we help?' },
+] as const;
+type InquiryType = (typeof INQUIRY_TYPES)[number]['id'];
+
 interface FormData {
+  inquiryType: InquiryType;
   fullName: string;
   phone: string;
   email: string;
   message: string;
 }
 
-const INITIAL: FormData = { fullName: '', phone: '', email: '', message: '' };
+const INITIAL: FormData = { inquiryType: 'acquisitions', fullName: '', phone: '', email: '', message: '' };
 
 export default function ContactForm() {
   const [form, setForm] = useState<FormData>(INITIAL);
@@ -52,8 +61,35 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
+      {/* Inquiry type — fast-track routing (LOCAL PREVIEW) */}
+      <fieldset className="border-0 p-0 m-0 mb-10 min-w-0">
+        <legend className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-hkb-white/30 mb-4 p-0">
+          Inquiry Type
+        </legend>
+        <div role="radiogroup" className="hkb-tilt-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {INQUIRY_TYPES.map((t) => {
+            const active = form.inquiryType === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setForm((prev) => ({ ...prev, inquiryType: t.id }))}
+                data-tilt="5"
+                className={`hkb-tile hkb-chip text-left min-h-12 px-4 py-3 font-sans font-semibold text-[12px] uppercase tracking-[0.1em] cursor-pointer ${
+                  active ? 'is-active text-hkb-white' : 'text-hkb-white/55 hover:text-hkb-white/85'
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
       {/* Row: Full Name + Phone */}
-      <div className="grid grid-cols-2 gap-10 mb-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 mb-10">
         <div className="flex flex-col">
           <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-hkb-white/30 mb-3">
             Full Name
@@ -108,7 +144,7 @@ export default function ContactForm() {
           name="message"
           value={form.message}
           onChange={handleChange}
-          placeholder="Tell us about the asset or opportunity you'd like to discuss..."
+          placeholder={INQUIRY_TYPES.find((t) => t.id === form.inquiryType)?.placeholder}
           rows={4}
           required
           className="bg-transparent border-0 border-b border-white/20 outline-none text-hkb-white text-[15px] font-sans placeholder:text-hkb-white/25 py-3 resize-none transition-all duration-300 focus:border-hkb-silver-dark focus:shadow-[0_1px_0_0_#D1D5DB]"

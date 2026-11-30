@@ -37,7 +37,7 @@ export default async function RelatedArticles({
 }
 
 function RelatedCard({ post }: { post: SanityPost }) {
-  const imageSrc = post.image
+  const imageSrc = post.previewImageSrc ? post.previewImageSrc : post.image
     ? urlFor(post.image).width(600).height(338).url()
     : null;
 

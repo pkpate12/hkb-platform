@@ -10,7 +10,7 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
   const isActive = status === 'Active';
 
   return (
-    <div className="group relative cursor-pointer transition-transform duration-450 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1">
+    <div data-tilt="6" className="hkb-tile group relative cursor-pointer">
       {/* Image */}
       <div className="relative overflow-hidden aspect-video">
         <Image
@@ -48,7 +48,7 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
       </div>
 
       {/* Body */}
-      <div className="pt-6 pb-2 flex justify-between items-end">
+      <div className="hkb-z1 px-6 pt-6 pb-2 flex justify-between items-end">
         <div>
           <p className="font-display font-bold text-[22px] leading-[1.3] text-hkb-white mb-1.5 transition-colors duration-300 group-hover:text-[#F0F0F0]">
             {name}
@@ -60,7 +60,7 @@ export default function PropertyCard({ name, location, status, src, alt, href = 
       </div>
 
       {/* Gold accent line — scaleX reveal on hover */}
-      <div className="w-full h-0.5 bg-blue-accent origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 mt-4" />
+      <div className="w-full h-0.5 bg-blue-accent origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 mt-4 mb-0" />
     </div>
   );
 }

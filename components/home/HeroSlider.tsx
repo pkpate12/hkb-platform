@@ -11,9 +11,9 @@ const SLIDES = [
     alt: "Hyatt Place — Alpharetta, GA",
   },
   {
-    property: "Courtyard by Mariott | TUCKER, GA",
+    property: "Courtyard by Marriott | TUCKER, GA",
     src: "/portfolio/courtyard.jpeg",
-    alt: "Courtyard by Mariott — Tucker, GA",
+    alt: "Courtyard by Marriott — Tucker, GA",
   },
   {
     property: "Holiday Inn | MIAMI, FL",
@@ -24,8 +24,8 @@ const SLIDES = [
 
 const STATS = [
   // {
-  //   number: "$700M",
-  //   label: "ASSETS UNDER MANAGEMENT",
+  //   number: "$800M",
+  //   label: "AUM",
   //   description:
   //     "A disciplined investment track record built on over a decade of institutional expertise and growth.",
   // },
@@ -36,7 +36,7 @@ const STATS = [
       "A robust portfolio with a primary focus on high-growth markets across the Southeast United States.",
   },
   {
-    number: "3500+",
+    number: "3,500+",
     label: "GUEST ROOMS",
     description:
       "Expertly managed across the Choice, Wyndham, Hyatt, IHG, Best Western, and Radisson families.",
@@ -189,11 +189,11 @@ export default function HeroSlider() {
                   sizes="100vw"
                   placeholder="blur"
                   blurDataURL="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 810'%3E%3Crect fill='%23050505' width='1440' height='810'/%3E%3C/svg%3E"
-                  className="object-cover object-center"
+                  className="object-cover object-center hkb-hero-img"
                 />
               </div>
 
-              <div className="absolute inset-0 bg-[rgba(5,5,5,0.45)] z-1" />
+              <div className="absolute inset-0 hkb-hero-sun z-1" />
             </div>
           );
         })}
@@ -207,7 +207,7 @@ export default function HeroSlider() {
 
       {/* ── Hero content ──────────────────────────────────────────────── */}
       <div
-        className="relative z-3 flex-1 min-h-110 flex flex-col justify-center px-6 md:px-12 lg:px-12 xl:px-[120px] pt-22.5 md:pt-27.5 lg:pt-30 pb-14 lg:pb-16 transform-gpu"
+        className="relative z-3 flex-1 min-h-110 flex flex-col justify-center px-6 md:px-12 lg:px-12 xl:px-[120px] pt-36 md:pt-44 lg:pt-40 pb-14 lg:pb-16 transform-gpu hkb-hero-copy"
         style={{ willChange: "transform" }}
       >
         <div
@@ -225,7 +225,7 @@ export default function HeroSlider() {
           style={{ animationDelay: "1.1s" }}
         >
           HKB is dedicated to growing property value through the art of
-          hospitality. With a diverse portfolio of over 4,500 rooms across the
+          hospitality. With a diverse portfolio of over 3,500 rooms across the
           United States, we unite high industry standards with proven
           technology, strategic investments and a personal touch to create
           exceptional experiences for our guests.
@@ -298,13 +298,12 @@ export default function HeroSlider() {
         style={{ animationDelay: "0.5s" }}
       >
         <div className="px-6 md:px-12 lg:px-12 xl:px-[120px]">
-          <div className="flex flex-col lg:flex-row">
-            {STATS.map((stat, i) => (
+          <div className="hkb-tilt-grid flex flex-col lg:flex-row gap-5 lg:gap-6 py-8 lg:py-10">
+            {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className={`py-8 lg:py-10 flex-1 border-white/8 border-b lg:border-b-0 last:border-b-0 ${
-                  i !== STATS.length - 1 ? "lg:border-r" : ""
-                } ${i !== 0 ? "lg:pl-12" : ""} lg:pr-12 last:lg:pr-0`}
+                data-tilt="6"
+                className="hkb-tile flex-1 p-7 lg:p-9"
               >
                 <div className="font-display font-bold text-[28px] lg:text-[36px] text-hkb-silver-light mb-1 leading-tight">
                   {stat.number}

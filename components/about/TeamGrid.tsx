@@ -72,7 +72,7 @@ export default function TeamGrid({ members, attorneys = [] }: TeamGridProps) {
                 Meet Your Team
               </h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="hkb-tilt-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {team.map((member, i) => (
                 <TeamCard
                   key={member.name}
@@ -90,7 +90,7 @@ export default function TeamGrid({ members, attorneys = [] }: TeamGridProps) {
             <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-10 lg:mb-14">
               Legal
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="hkb-tilt-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {attorneyList.map((member, i) => (
                 <TeamCard
                   key={member.name}
@@ -113,7 +113,7 @@ export default function TeamGrid({ members, attorneys = [] }: TeamGridProps) {
                 Our Attorneys
               </h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="hkb-tilt-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {attorneyList.map((member, i) => (
                 <TeamCard
                   key={member.name}

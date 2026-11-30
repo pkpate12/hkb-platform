@@ -35,8 +35,9 @@ export default function OurStory() {
             Established in 2016, HKB Investment Group (HKB) has rapidly evolved
             from its roots in hospitality into a vertically integrated owner,
             developer, and operator of high-performance real estate. While we
-            have grown into a diversified $700M+ portfolio spanning the
-            residential, commercial, and healthcare sectors, our foundation
+            have grown to $800M AUM and $1B+ in total transactions and active
+            development across the residential, commercial, and healthcare
+            sectors, our foundation
             remains anchored in the people-first philosophy of the hospitality
             industry.
           </p>
@@ -51,7 +52,7 @@ export default function OurStory() {
           <span className="italic">
             &ldquo;Our goal is to transcend short-term market cycles, focusing
             on the creation of lasting value for our partners and the
-            communities we serve&rdquo;
+            communities we serve.&rdquo;
           </span>
         </blockquote>
         <p className="font-sans font-normal text-[17px] leading-[1.7] text-hkb-text-body">

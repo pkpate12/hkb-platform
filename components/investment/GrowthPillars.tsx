@@ -42,7 +42,8 @@ export default function GrowthPillars() {
               {/* ── Desktop row (lg+) ──────────────────────────────── */}
               <Link
                 href={pillar.href}
-                className={`ecosystem-row hidden lg:grid items-center min-h-row-height py-10 px-10 bg-transparent no-underline transition-colors duration-450 border-t border-[#1F2937] hover:bg-[#0A111F] group ${
+                data-tilt="3"
+              className={`hkb-tile mb-5 ecosystem-row hidden lg:grid items-center min-h-row-height py-10 px-10 bg-transparent no-underline transition-colors duration-450 border-t border-[#1F2937] hover:bg-[#0A111F] group ${
                   i === PILLARS.length - 1 ? "border-b border-[#1F2937]" : ""
                 }`}
                 style={{ gridTemplateColumns: "100px 1.3fr 2fr auto" }}
@@ -78,7 +79,7 @@ export default function GrowthPillars() {
 
               {/* ── Mobile card ──────────────────────────────────────── */}
               <div
-                className={`lg:hidden flex flex-col gap-3 py-8 border-t border-[#1F2937] ${
+                className={`hkb-tile lg:hidden flex flex-col gap-3 p-6 mb-4 ${
                   i === PILLARS.length - 1 ? "border-b border-[#1F2937]" : ""
                 }`}
               >

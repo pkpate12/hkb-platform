@@ -111,32 +111,43 @@ export default function Navbar({ domain }: NavbarProps) {
   // No useEffect needed: domain is known before the first render.
   const ecosystemItems = domain === 'investment' ? INVESTMENT_ECOSYSTEM : HOTEL_ECOSYSTEM;
 
+  // LOCAL PREVIEW: navy links over the bright Hotel home-hero sky; white again once the dark scrolled bar appears.
+  const onSky = domain === 'hotel' && pathname === '/' && !isScrolled && !menuOpen;
+
   return (
     <>
       {/* Main Nav */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-100 flex justify-between items-center px-6 md:px-12 lg:px-12 xl:px-[120px] transition-all duration-500 ease-in-out ${
+        className={`${onSky ? "hkb-nav-sky " : ""}fixed top-0 left-0 right-0 z-100 flex justify-between items-center px-6 md:px-12 lg:px-12 xl:px-[120px] transition-all duration-500 ease-in-out ${
           isScrolled
-            ? "bg-hkb-black/70 backdrop-blur-md py-4"
+            ? "bg-hkb-black/85 backdrop-blur-md py-4 shadow-[0_1px_0_rgba(255,255,255,0.06)]"
             : "bg-transparent border-b border-transparent py-6"
         }`}
       >
         {/* Logo — resolves via hierarchy: path override → domain → default */}
-        <Link
-          href="/"
-          className="relative shrink-0 block h-18 w-52"
-          aria-label={`${logo.alt} — Home`}
-        >
-          <Image
-            src={logo.src}
-            alt={logo.alt}
-            fill
-            priority
-            loading="eager"
-            sizes="208px"
-            className="object-contain object-left"
-          />
-        </Link>
+        <span className="hkb-logo3d-stage shrink-0 block">
+          <Link
+            href="/"
+            data-tilt="12"
+            className={`hkb-logo3d block transition-[width,height] duration-500 ease-in-out ${
+              isScrolled ? "h-[56px] w-[128px] md:h-[72px] md:w-[164px]" : "h-[64px] w-[146px] md:h-[96px] md:w-[219px]"
+            }`}
+            style={{ ["--logo-mask" as string]: `url("${logo.src}")` }}
+            aria-label={`${logo.alt} — Home`}
+          >
+            <span className="relative block w-full h-full">
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                fill
+                priority
+                loading="eager"
+                sizes="219px"
+                className="object-contain object-left"
+              />
+            </span>
+          </Link>
+        </span>
 
         {/* Desktop nav */}
         <ul className="hidden lg:flex items-center gap-10 list-none m-0 p-0">
@@ -235,7 +246,7 @@ export default function Navbar({ domain }: NavbarProps) {
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden flex flex-col gap-1.5 bg-transparent border-none cursor-pointer z-101"
+          className="lg:hidden flex flex-col justify-center gap-1.5 p-3 -mr-3 min-w-11 min-h-11 bg-transparent border-none cursor-pointer z-101"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle Menu"
         >

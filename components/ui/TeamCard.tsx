@@ -22,9 +22,9 @@ export default function TeamCard({
   onClick,
 }: TeamCardProps) {
   return (
-    <div className="group relative cursor-pointer" onClick={onClick}>
+    <div className="hkb-tile group relative cursor-pointer h-full flex flex-col" data-tilt="7" onClick={onClick}>
       {/* Photo */}
-      <div className="hkb-team-photo relative aspect-3/4 overflow-hidden mb-6">
+      <div className="hkb-team-photo relative aspect-3/4 overflow-hidden">
         {src ? (
           <Image
             src={src}
@@ -43,12 +43,14 @@ export default function TeamCard({
       </div>
 
       {/* Info */}
+      <div className="hkb-z1 px-5 pt-5 pb-6">
       <p className="font-display font-bold text-[20px] text-hkb-white mb-1.5 transition-colors duration-300 group-hover:text-[#F0F0F0]">
         {name}
       </p>
       <p className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-widest">
         {role}
       </p>
+      </div>
     </div>
   );
 }

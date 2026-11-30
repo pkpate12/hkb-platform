@@ -5,13 +5,13 @@ import { urlFor } from '@/lib/sanity.image';
 import { formatPostDate } from '@/lib/sanity.fetch';
 
 export default function NewsPageCard({ article }: { article: SanityPost }) {
-  const imageSrc = article.image
+  const imageSrc = article.previewImageSrc ? article.previewImageSrc : article.image
     ? urlFor(article.image).width(800).height(440).url()
     : null;
 
   return (
     <Link href={`/news/${article.slug}`} className="no-underline">
-    <article className="group relative bg-hkb-bg-card flex flex-col overflow-hidden cursor-pointer transition-all duration-400 hover:-translate-y-1">
+    <article data-tilt="6" className="hkb-tile group relative bg-hkb-bg-card flex flex-col overflow-hidden cursor-pointer h-full">
       {/* Gold bottom accent line */}
       <div
         className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-accent origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-x-100 z-2"

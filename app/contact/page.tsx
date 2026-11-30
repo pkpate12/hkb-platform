@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function ContactPage() {
   return (
     <>
-      <main className="min-h-screen bg-hkb-black flex items-center justify-center py-24 md:py-32 lg:py-40">
+      <main className="min-h-screen bg-hkb-black flex items-center justify-center pt-36 pb-24 md:pt-44 md:pb-32 lg:pt-48 lg:pb-40">
         <div className="w-full max-w-170 px-8">
 
           {/* Eyebrow */}
