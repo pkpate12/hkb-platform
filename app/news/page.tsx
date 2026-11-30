@@ -13,12 +13,20 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function NewsPage() {
+export default async function NewsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ domain?: string }>;
+}) {
+  const { domain: domainQuery } = await searchParams;
   const headersList = await headers();
   const isInvestmentDomain =
-    headersList.get('x-domain') === 'investment' ||
-    headersList.get('host') === 'hkbinvestmentgroup.com' ||
-    headersList.get('host') === 'www.hkbinvestmentgroup.com';
+    domainQuery === 'investment' ||
+    (domainQuery !== 'hotel' && (
+      headersList.get('x-domain') === 'investment' ||
+      headersList.get('host') === 'hkbinvestmentgroup.com' ||
+      headersList.get('host') === 'www.hkbinvestmentgroup.com'
+    ));
 
   const page = isInvestmentDomain ? 'investment' : 'hotel';
   const featured = await getFeaturedPost(page);

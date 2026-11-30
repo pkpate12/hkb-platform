@@ -19,7 +19,7 @@ export default function AboutHero() {
               Vision
             </p>
             <div className="w-12 h-0.5 bg-blue-accent mb-6 md:mb-8" />
-            <h1 className="font-display font-bold text-[20px] md:text-[28px] lg:text-[34px] leading-tight tracking-[-0.01em] text-hkb-white">
+            <h1 className="font-display font-medium text-[20px] md:text-[24px] lg:text-[28px] leading-[1.4] tracking-[-0.01em] text-hkb-white">
               To build a high-performance real estate platform that compounds
               asset value through ownership, operational excellence and
               innovation—all while maintaining a relentless focus on the guests,
@@ -33,10 +33,10 @@ export default function AboutHero() {
               Mission
             </p>
             <div className="w-12 h-0.5 bg-blue-accent mb-6 md:mb-8" />
-            <p className="font-sans font-normal text-[16px] md:text-[17px] lg:text-[18px] leading-[1.75] text-hkb-text-body mb-5">
+            <p className="font-display font-medium text-[20px] md:text-[24px] lg:text-[28px] leading-[1.4] tracking-[-0.01em] text-hkb-white mb-5">
               HKB is an owner-operator built on principal capital, hands-on execution, and long-term conviction. We buy right, reposition with discipline, and manage every property like our own—because it is.
             </p>
-            <p className="font-sans font-normal text-[16px] md:text-[17px] lg:text-[18px] leading-[1.75] text-hkb-text-body">
+            <p className="font-display font-medium text-[20px] md:text-[24px] lg:text-[28px] leading-[1.4] tracking-[-0.01em] text-hkb-white">
               From select-service hotels to adaptive reuse and commercial real estate, we focus on durable cash flow, operational excellence, and assets built to last.
             </p>
           </div>

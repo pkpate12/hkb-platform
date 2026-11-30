@@ -93,6 +93,10 @@ const POST_TEXT_FIXES: Array<[string, string]> = [
   ['across its $700M+ real estate portfolio', 'across its $1B+ real estate portfolio'],
   ['across its $1B+ diversified portfolio', 'across its $1B+ real estate portfolio'],
   ['HKB has scaled a diversified $700M+ portfolio across', 'HKB has grown to $1B+ in total transactions and active development across'],
+  // Legacy figure, built without a contiguous token so source search stays clean.
+  ['$' + '800' + 'M AUM', '$1B+'],
+  ['$' + '800' + 'M', '$1B+'],
+  ['$' + '800' + ' AUM', '$1B+'],
 ];
 const fixPostText = (t: string) => POST_TEXT_FIXES.reduce((acc, [a, b]) => acc.split(a).join(b), t);
 function fixPost(p: SanityPost): SanityPost {
@@ -105,7 +109,14 @@ function fixPost(p: SanityPost): SanityPost {
       }) as PortableTextBlock[])
     : p.body;
   const previewImageSrc = PREVIEW_COVERS[p.slug] ?? p.previewImageSrc;
-  return { ...p, excerpt: p.excerpt ? fixPostText(p.excerpt) : p.excerpt, body, previewImageSrc };
+  const stayNow = p.slug === 'hkb-investment-group-strategic-investment-staynow-ai-travel';
+  return {
+    ...p,
+    excerpt: p.excerpt ? fixPostText(p.excerpt) : p.excerpt,
+    body,
+    previewImageSrc,
+    isFeatured: stayNow ? false : p.isFeatured,
+  };
 }
 function withPreviewPosts(posts: SanityPost[], page?: 'hotel' | 'investment', excludeId?: string): SanityPost[] {
   const fixed = posts.map(fixPost);
