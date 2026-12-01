@@ -8,12 +8,13 @@ import { PLAIN_HKB } from "@/lib/logo";
  * First-visit HKB mark intro.
  *
  * Mounts only after hydration, over a page that has already rendered, so it
- * does not block LCP or shift layout. The plain HKB logo sits on a Dark Navy
- * field, tilts in 3D, scales up, then flies onto the navbar mark.
+ * does not block LCP or shift layout. The plain HKB logo faces the viewer
+ * dead-on (no tilt). Stacked Steel Blue / Dark Navy slabs give it thickness,
+ * then collapse so the face is flat before it lands on the navbar mark.
  *
  * The flying element is sized and placed on the navbar logo's box and moved
- * with transform only. At rest the transform is identity, so the last frame
- * occupies the same rectangle as [data-hkb-nav-logo].
+ * with translate and scale only. At rest the transform is identity, so the
+ * last frame occupies the same rectangle as [data-hkb-nav-logo].
  *
  * Once per browser via localStorage. ?intro=1 plays it again.
  * prefers-reduced-motion gets a short fade with no travel.
@@ -21,8 +22,21 @@ import { PLAIN_HKB } from "@/lib/logo";
 
 const STORAGE_KEY = "hkb-intro-seen";
 /** Keep in sync with the flight/shade durations in globals.css. */
-const FULL_MS = 2300;
+const FULL_MS = 2600;
 const REDUCED_MS = 850;
+/** Front slab is Steel Blue, back slab is Dark Navy, with Navy in between. */
+const SLABS = 11;
+
+function slabColor(index: number) {
+  const t = index / (SLABS - 1);
+  const mix = (a: number[], b: number[], u: number) =>
+    a.map((channel, i) => Math.round(channel + (b[i] - channel) * u));
+  const steel = [0x4e, 0x7f, 0xa0];
+  const navy = [0x04, 0x4b, 0x7f];
+  const dark = [0x0e, 0x27, 0x45];
+  const rgb = t < 0.4 ? mix(steel, navy, t / 0.4) : mix(navy, dark, (t - 0.4) / 0.6);
+  return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+}
 
 type Phase = "pending" | "full" | "reduced" | "closed";
 
@@ -109,6 +123,10 @@ export default function LogoIntro() {
             el.style.transform = computed.transform;
           }
         };
+        logoRef.current?.querySelectorAll<HTMLElement>(".hkb-intro-slab, .hkb-intro-bevel, .hkb-intro-cast").forEach((layer) => {
+          layer.style.animation = "none";
+          layer.style.opacity = "0";
+        });
         fade(logoRef.current);
         fade(stage?.querySelector<HTMLElement>(".hkb-intro-overlay") ?? null);
         fade(stage?.querySelector<HTMLElement>(".hkb-intro-glow") ?? null);
@@ -250,8 +268,24 @@ export default function LogoIntro() {
       </div>
       {phase === "full" && <div className="hkb-intro-glow" aria-hidden="true" />}
       {phase === "full" && (
-        <div ref={logoRef} className="hkb-intro-logo hkb-logo3d" style={mask} aria-hidden="true">
-          <img src={PLAIN_HKB.src} alt="" width={900} height={397} draggable={false} />
+        <div className="hkb-intro-stage">
+          <div ref={logoRef} className="hkb-intro-logo" style={mask} aria-hidden="true">
+            <div className="hkb-intro-cast" />
+            {Array.from({ length: SLABS }, (_, index) => (
+              <span
+                key={index}
+                className="hkb-intro-slab"
+                style={{
+                  ["--i" as string]: String(index),
+                  background: slabColor(index),
+                }}
+              />
+            ))}
+            <span className="hkb-intro-bevel" />
+            <span className="hkb-intro-face hkb-logo3d">
+              <img src={PLAIN_HKB.src} alt="" width={900} height={397} draggable={false} />
+            </span>
+          </div>
         </div>
       )}
       <button
