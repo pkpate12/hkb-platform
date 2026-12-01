@@ -131,6 +131,7 @@ export default function Navbar({ domain }: NavbarProps) {
           <Link
             href="/"
             data-tilt="12"
+            data-hkb-nav-logo=""
             className={`hkb-logo3d block transition-[width,height] duration-500 ease-in-out ${
               isScrolled ? "h-[56px] w-[128px] md:h-[72px] md:w-[164px]" : "h-[64px] w-[146px] md:h-[96px] md:w-[219px]"
             }`}
