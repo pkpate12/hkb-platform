@@ -37,17 +37,22 @@ function slabColor(index: number) {
 
 type Phase = "play" | "closed";
 
+/** Source art is 900×397. Never lay the face out larger than that at the device pixel ratio, so the bitmap is never upscaled. */
+const SOURCE_W = 900;
+const SOURCE_H = 397;
+
 function heroScale(rect: DOMRect) {
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const wide = vw >= 768;
-  const desired = Math.min(vw * (wide ? 0.4 : 0.7), wide ? 500 : 320);
-  let scale = desired / rect.width;
-  scale = Math.min(scale, (vh * 0.38) / rect.height);
-  const peak = scale * 1.055 * rect.width;
-  const maxW = vw - (wide ? 96 : 40);
-  if (peak > maxW) scale *= maxW / peak;
-  return Math.max(1.45, scale);
+  const maxW = Math.min(SOURCE_W / dpr, vw - (wide ? 80 : 36));
+  const maxH = Math.min(SOURCE_H / dpr, vh * 0.42);
+  let scale = maxW / rect.width;
+  if (rect.height * scale > maxH) scale = maxH / rect.height;
+  const desired = Math.min(vw * (wide ? 0.42 : 0.72), wide ? 520 : 340);
+  scale = Math.min(scale, desired / rect.width);
+  return Math.max(1.15, scale);
 }
 
 export default function LogoIntro() {
@@ -175,16 +180,20 @@ export default function LogoIntro() {
           return;
         }
 
-        const dx = window.innerWidth / 2 - (rect.left + rect.width / 2);
-        const dy = window.innerHeight * 0.46 - (rect.top + rect.height / 2);
+        const scale = heroScale(rect);
+        const layoutW = rect.width * scale;
+        const layoutH = rect.height * scale;
+        const navCx = rect.left + rect.width / 2;
+        const navCy = rect.top + rect.height / 2;
+        const dx = window.innerWidth / 2 - navCx;
+        const dy = window.innerHeight * 0.46 - navCy;
         stage.style.setProperty("--hkb-x", `${dx}px`);
         stage.style.setProperty("--hkb-y", `${dy}px`);
-        stage.style.setProperty("--hkb-s", heroScale(rect).toFixed(4));
-        stage.style.setProperty("--hkb-left", `${rect.left}px`);
-        stage.style.setProperty("--hkb-top", `${rect.top}px`);
-        stage.style.setProperty("--hkb-w", `${rect.width}px`);
-        stage.style.setProperty("--hkb-h", `${rect.height}px`);
-        logo.classList.toggle("is-sky", Boolean(nav.closest(".hkb-nav-sky")));
+        stage.style.setProperty("--hkb-land", (1 / scale).toFixed(6));
+        stage.style.setProperty("--hkb-left", `${navCx - layoutW / 2}px`);
+        stage.style.setProperty("--hkb-top", `${navCy - layoutH / 2}px`);
+        stage.style.setProperty("--hkb-w", `${layoutW}px`);
+        stage.style.setProperty("--hkb-h", `${layoutH}px`);
 
         readyFrame = requestAnimationFrame(() => {
           if (cancelled) return;
@@ -239,8 +248,15 @@ export default function LogoIntro() {
               />
             ))}
             <span className="hkb-intro-bevel" />
-            <span className="hkb-intro-face hkb-logo3d">
-              <img src={PLAIN_HKB.src} alt="" width={900} height={397} draggable={false} />
+            <span className="hkb-intro-face">
+              <img
+                src={PLAIN_HKB.src}
+                alt=""
+                width={SOURCE_W}
+                height={SOURCE_H}
+                draggable={false}
+                decoding="sync"
+              />
             </span>
           </div>
         </div>
