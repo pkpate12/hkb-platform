@@ -609,13 +609,15 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
 .hkb-intro-logo {
   position: fixed;
   z-index: 1;
-  left: var(--hkb-left, 0px);
-  top: var(--hkb-top, 0px);
-  width: var(--hkb-w, 0px);
-  height: var(--hkb-h, 0px);
+  left: 50%;
+  top: 46%;
+  width: min(72vw, 500px);
+  height: auto;
+  aspect-ratio: 900 / 397;
   margin: 0;
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
+  transform: translate(-50%, -50%);
   transform-origin: center center;
   transform-style: preserve-3d;
   transition: none;
@@ -687,34 +689,39 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
   background-size: 240% 100%;
   background-position: 140% 0;
 }
-.hkb-intro.is-ready:not(.is-reduced) .hkb-intro-logo {
+.hkb-intro.is-ready .hkb-intro-logo {
+  left: var(--hkb-left);
+  top: var(--hkb-top);
+  width: var(--hkb-w);
+  height: var(--hkb-h);
+  aspect-ratio: auto;
   animation: hkb-intro-flight 2.6s both;
   will-change: transform, opacity;
 }
-.hkb-intro.is-ready:not(.is-reduced) .hkb-intro-slab {
+.hkb-intro.is-ready .hkb-intro-slab {
   animation: hkb-intro-slab 2.6s both;
 }
-.hkb-intro.is-ready:not(.is-reduced) .hkb-intro-bevel {
+.hkb-intro.is-ready .hkb-intro-bevel {
   animation: hkb-intro-bevel 2.6s both;
 }
-.hkb-intro.is-ready:not(.is-reduced) .hkb-intro-cast {
+.hkb-intro.is-ready .hkb-intro-cast {
   animation: hkb-intro-cast 2.6s both;
 }
-.hkb-intro.is-ready:not(.is-reduced) .hkb-intro-face::after {
+.hkb-intro.is-ready .hkb-intro-face::after {
   animation: hkb-intro-sheen 1.05s cubic-bezier(0.45, 0, 0.2, 1) 0.32s both;
 }
-.hkb-intro.is-ready:not(.is-reduced) .hkb-intro-overlay {
+.hkb-intro.is-ready .hkb-intro-overlay {
   animation: hkb-intro-shade 2.6s linear both;
 }
-.hkb-intro.is-ready:not(.is-reduced) .hkb-intro-glow {
+.hkb-intro.is-ready .hkb-intro-glow {
   animation: hkb-intro-glow 2.6s linear both;
 }
 
 @keyframes hkb-intro-flight {
   0% {
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-    opacity: 0;
-    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(calc(var(--hkb-s) * 0.8));
+    opacity: 1;
+    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(var(--hkb-s));
   }
   14% {
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
@@ -795,28 +802,40 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
   100% { opacity: 0; transform: translate(-50%, -42%) scale(1); }
 }
 
-.hkb-intro.is-reduced .hkb-intro-overlay {
-  animation: hkb-intro-fade 0.85s ease both;
+/* Reduced motion still plays on every load: a shorter push and flight, no extrusion. */
+@media (prefers-reduced-motion: reduce) {
+  .hkb-intro.is-ready .hkb-intro-logo {
+    animation: hkb-intro-flight-gentle 1.4s both;
+  }
+  .hkb-intro.is-ready .hkb-intro-overlay {
+    animation: hkb-intro-shade-gentle 1.4s linear both;
+  }
+  .hkb-intro.is-ready .hkb-intro-slab,
+  .hkb-intro.is-ready .hkb-intro-bevel,
+  .hkb-intro.is-ready .hkb-intro-cast,
+  .hkb-intro.is-ready .hkb-intro-glow,
+  .hkb-intro.is-ready .hkb-intro-face::after {
+    animation: none;
+    opacity: 0;
+  }
 }
-.hkb-intro-reduced-logo {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: min(74vw, 460px);
-  height: auto;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  filter:
-    saturate(1.3) brightness(1.1) contrast(1.05)
-    drop-shadow(0 1px 0 rgba(4, 30, 60, 0.9))
-    drop-shadow(0 1px 0 rgba(4, 30, 60, 0.75))
-    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55))
-    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+@keyframes hkb-intro-flight-gentle {
+  0% {
+    opacity: 1;
+    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(calc(var(--hkb-s) * 0.94));
+  }
+  40% {
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity: 1;
+    transform: translate3d(var(--hkb-x), var(--hkb-y), 16px) scale(calc(var(--hkb-s) * 1.06));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
 }
-@keyframes hkb-intro-fade {
-  0% { opacity: 0; }
-  30% { opacity: 1; }
-  64% { opacity: 1; }
+@keyframes hkb-intro-shade-gentle {
+  0%, 48% { opacity: 1; }
   100% { opacity: 0; }
 }
 
