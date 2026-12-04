@@ -15,6 +15,15 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+/** First-paint cover. Kept less specific than `.hkb-intro.is-ready …` so the flight can take over. */
+const INTRO_COVER_CSS = `
+.hkb-intro{position:fixed;inset:0;z-index:200}
+.hkb-intro-overlay{position:absolute;inset:0;background:#0E2745}
+.hkb-intro-logo{position:fixed;left:50%;top:46%;width:min(72vw,500px);aspect-ratio:900/397;transform:translate(-50%,-50%);z-index:1}
+.hkb-intro-face{position:absolute;inset:0}
+.hkb-intro-face img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+`;
+
 export async function generateMetadata(): Promise<Metadata> {
   const domain = await resolveDomain();
 
@@ -51,6 +60,9 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${playfairDisplay.variable} ${inter.variable}`}>
       <body>
+        {/* Cover the page before the main stylesheet paints. The ready-state
+            rules in globals.css are more specific, so they still run the flight. */}
+        <style dangerouslySetInnerHTML={{ __html: INTRO_COVER_CSS }} />
         <SiteShell domain={domain}>{children}</SiteShell>
       </body>
     </html>

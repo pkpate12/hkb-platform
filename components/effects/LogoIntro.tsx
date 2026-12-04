@@ -5,25 +5,22 @@ import { usePathname } from "next/navigation";
 import { PLAIN_HKB } from "@/lib/logo";
 
 /**
- * First-visit HKB mark intro.
+ * Logo intro on every full page load.
  *
- * Mounts only after hydration, over a page that has already rendered, so it
- * does not block LCP or shift layout. The plain HKB logo faces the viewer
- * dead-on (no tilt). Stacked Steel Blue / Dark Navy slabs give it thickness,
- * then collapse so the face is flat before it lands on the navbar mark.
+ * The navy cover is in the server HTML, with a critical style in the root
+ * layout, so the page is covered on the first paint (including mobile Safari).
+ * The mark faces the viewer dead-on. Stacked Steel Blue / Dark Navy slabs give
+ * it thickness, then collapse so the face is flat before it lands on the
+ * navbar mark.
  *
- * The flying element is sized and placed on the navbar logo's box and moved
- * with translate and scale only. At rest the transform is identity, so the
- * last frame occupies the same rectangle as [data-hkb-nav-logo].
- *
- * Once per browser via localStorage. ?intro=1 plays it again.
- * prefers-reduced-motion gets a short fade with no travel.
+ * The root layout does not remount on client-side route changes, so closing
+ * the intro once per document means in-site navigation does not replay it.
+ * A reload or a fresh entry does. ?intro=1 is accepted and plays the same way.
+ * prefers-reduced-motion still plays, via a shorter, gentler flight in CSS.
  */
 
-const STORAGE_KEY = "hkb-intro-seen";
-/** Keep in sync with the flight/shade durations in globals.css. */
+/** Keep in sync with the flight duration in globals.css. The gentle flight is shorter. */
 const FULL_MS = 2600;
-const REDUCED_MS = 850;
 /** Front slab is Steel Blue, back slab is Dark Navy, with Navy in between. */
 const SLABS = 11;
 
@@ -38,7 +35,7 @@ function slabColor(index: number) {
   return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
 }
 
-type Phase = "pending" | "full" | "reduced" | "closed";
+type Phase = "play" | "closed";
 
 function heroScale(rect: DOMRect) {
   const vw = window.innerWidth;
@@ -55,55 +52,28 @@ function heroScale(rect: DOMRect) {
 
 export default function LogoIntro() {
   const pathname = usePathname();
-  const [phase, setPhase] = useState<Phase>("pending");
+  const isAdmin = pathname?.startsWith("/admin") ?? false;
+  const [phase, setPhase] = useState<Phase>("play");
   const rootRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const skipBtnRef = useRef<HTMLButtonElement>(null);
   const dismissRef = useRef<(how: "end" | "skip") => void>(() => {});
 
   useEffect(() => {
-    if (phase !== "pending") return;
-    if (pathname?.startsWith("/admin")) return;
-
-    let seen = false;
-    try {
-      seen = window.localStorage.getItem(STORAGE_KEY) === "1";
-    } catch {
-      seen = false;
-    }
-    const force = new URLSearchParams(window.location.search).get("intro") === "1";
-    if (!force && seen) {
-      setPhase("closed");
-      return;
-    }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setPhase(reduced ? "reduced" : "full");
-  }, [pathname, phase]);
-
-  useEffect(() => {
-    if (phase !== "full" && phase !== "reduced") return;
+    if (isAdmin || phase !== "play") return;
 
     let cancelled = false;
     let closed = false;
     const site = document.getElementById("hkb-site");
     site?.setAttribute("inert", "");
 
-    const remember = () => {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, "1");
-      } catch {
-        /* private mode: the visit simply is not remembered */
-      }
-    };
-
     const close = (how: "end" | "skip") => {
       if (cancelled || closed) return;
       closed = true;
-      remember();
       delete document.documentElement.dataset.hkbIntro;
       site?.removeAttribute("inert");
 
-      if (how === "end" && phase === "full" && logoRef.current) {
+      if (how === "end" && logoRef.current) {
         const logo = logoRef.current;
         logo.style.transition = "none";
         logo.style.animation = "none";
@@ -163,7 +133,12 @@ export default function LogoIntro() {
     window.addEventListener("touchmove", blockScroll, { passive: false });
 
     const onEnd = (event: AnimationEvent) => {
-      if (event.animationName !== "hkb-intro-flight" && event.animationName !== "hkb-intro-fade") return;
+      if (
+        event.animationName !== "hkb-intro-flight" &&
+        event.animationName !== "hkb-intro-flight-gentle"
+      ) {
+        return;
+      }
       close("end");
     };
     const root = rootRef.current;
@@ -172,10 +147,9 @@ export default function LogoIntro() {
     let safety = 0;
     let readyFrame = 0;
 
-    if (phase === "full") {
-      document.documentElement.dataset.hkbIntro = "on";
+    document.documentElement.dataset.hkbIntro = "on";
 
-      const start = async () => {
+    const start = async () => {
         const logo = logoRef.current;
         const stage = rootRef.current;
         const img = logo?.querySelector("img");
@@ -219,13 +193,8 @@ export default function LogoIntro() {
         });
       };
 
-      void start();
-      safety = window.setTimeout(() => close("end"), FULL_MS + 900);
-    } else {
-      root?.classList.add("is-ready");
-      skipBtnRef.current?.focus({ preventScroll: true });
-      safety = window.setTimeout(() => close("end"), REDUCED_MS + 700);
-    }
+    void start();
+    safety = window.setTimeout(() => close("end"), FULL_MS + 900);
 
     return () => {
       cancelled = true;
@@ -239,36 +208,24 @@ export default function LogoIntro() {
       delete document.documentElement.dataset.hkbIntro;
       site?.removeAttribute("inert");
     };
-  }, [phase]);
+  }, [isAdmin, phase]);
 
-  if (phase !== "full" && phase !== "reduced") return null;
+  if (isAdmin || phase !== "play") return null;
 
   const mask = { ["--logo-mask" as string]: `url("${PLAIN_HKB.src}")` };
 
   return (
     <div
       ref={rootRef}
-      className={`hkb-intro${phase === "reduced" ? " is-reduced" : ""}`}
+      className="hkb-intro"
       role="dialog"
       aria-modal="true"
       aria-label="HKB"
       onClick={() => dismissRef.current("skip")}
     >
-      <div className="hkb-intro-overlay">
-        {phase === "reduced" && (
-          <img
-            className="hkb-intro-reduced-logo"
-            src={PLAIN_HKB.src}
-            alt=""
-            width={900}
-            height={397}
-            draggable={false}
-          />
-        )}
-      </div>
-      {phase === "full" && <div className="hkb-intro-glow" aria-hidden="true" />}
-      {phase === "full" && (
-        <div className="hkb-intro-stage">
+      <div className="hkb-intro-overlay" />
+      <div className="hkb-intro-glow" aria-hidden="true" />
+      <div className="hkb-intro-stage">
           <div ref={logoRef} className="hkb-intro-logo" style={mask} aria-hidden="true">
             <div className="hkb-intro-cast" />
             {Array.from({ length: SLABS }, (_, index) => (
@@ -287,7 +244,6 @@ export default function LogoIntro() {
             </span>
           </div>
         </div>
-      )}
       <button
         ref={skipBtnRef}
         type="button"
