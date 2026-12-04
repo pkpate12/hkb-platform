@@ -144,6 +144,7 @@ export default function Navbar({ domain }: NavbarProps) {
                 alt={logo.alt}
                 fill
                 priority
+                unoptimized
                 loading="eager"
                 sizes="219px"
                 className="object-contain object-left"

@@ -453,26 +453,23 @@ body {
   position: relative;
   transform-style: preserve-3d;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.5s, height 0.5s;
-  filter:
-    saturate(1.3) brightness(1.1) contrast(1.05)
-    drop-shadow(0 1px 0 rgba(4, 30, 60, 0.9))      /* extrusion layer 1 */
-    drop-shadow(0 1px 0 rgba(4, 30, 60, 0.75))     /* extrusion layer 2 */
-    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55))       /* extrusion layer 3 */
-    drop-shadow(0 0 10px rgba(4, 30, 60, 0.35))    /* soft halo so the blues separate from a blue sky */
-    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));   /* cast shadow */
+  /* No saturate, brightness, contrast, or drop-shadow. Those shift the mark
+     off the brand colors. Depth in the intro comes from layers behind the face. */
+  filter: none;
 }
 .hkb-logo3d.is-tilting { transition: transform 0.08s linear, width 0.5s, height 0.5s; }
 /* light sheen that sweeps across the logo shape only (masked to the cutout) */
 .hkb-logo3d::after {
   content: "";
   position: absolute; inset: 0; pointer-events: none;
+  opacity: 0;
   background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
   background-size: 250% 100%; background-position: 130% 0;
   -webkit-mask: var(--logo-mask) left center / contain no-repeat;
           mask: var(--logo-mask) left center / contain no-repeat;
-  transition: background-position 0.9s ease;
+  transition: background-position 0.9s ease, opacity 0.3s ease;
 }
-.hkb-logo3d:hover::after { background-position: -30% 0; }
+.hkb-logo3d:hover::after { opacity: 1; background-position: -30% 0; }
 
 .hkb-hero-copy h1, .hkb-hero-copy p { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.45); }
 .hkb-hero-copy p { color: rgba(226, 232, 240, 0.92); }
@@ -548,13 +545,15 @@ html, body { overflow-x: clip; }
 /* LOCAL PREVIEW — logo audit fixes (Nov 30): over the bright Hotel sky the dark halo read as a smudge;
    use a tighter, cooler shadow there, and give the hamburger navy 2px bars so it doesn't vanish into the sky. */
 .hkb-nav-sky .hkb-logo3d {
-  filter:
-    saturate(1.25) brightness(1.06) contrast(1.05)
-    drop-shadow(0 1px 0 rgba(4, 30, 60, 0.85))
-    drop-shadow(0 1px 0 rgba(4, 30, 60, 0.6))
-    drop-shadow(0 4px 8px rgba(4, 30, 60, 0.28));
+  filter: none;
 }
 .hkb-nav-sky button[aria-label="Toggle Menu"] span { background: #0E2745 !important; height: 2px; }
+
+@property --hkb-land {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
 
 /* ── First-visit logo intro ─────────────────────────────────
    Duration: flight/shade/depth 2.6s, reduced fade 0.85s.
@@ -603,8 +602,6 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  perspective: 1100px;
-  perspective-origin: 50% 46%;
 }
 .hkb-intro-logo {
   position: fixed;
@@ -619,7 +616,6 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
   pointer-events: none;
   transform: translate(-50%, -50%);
   transform-origin: center center;
-  transform-style: preserve-3d;
   transition: none;
 }
 .hkb-intro-cast,
@@ -654,11 +650,12 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
           mask: var(--logo-mask) left center / contain no-repeat;
   opacity: 0;
 }
-.hkb-intro-face.hkb-logo3d {
-  z-index: 22;
-  position: absolute;
-  display: block;
-  transition: none;
+.hkb-intro-face {
+  z-index: 30;
+  opacity: 1;
+  filter: none;
+  mix-blend-mode: normal;
+  isolation: isolate;
 }
 .hkb-intro-face img {
   display: block;
@@ -666,28 +663,9 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
   height: 100%;
   object-fit: contain;
   object-position: left center;
-}
-/* Destination filter when the navbar is over the bright hotel sky, so the
-   handoff matches .hkb-nav-sky .hkb-logo3d exactly. The slabs are already gone. */
-.hkb-intro-logo.is-sky .hkb-intro-face {
-  filter:
-    saturate(1.25) brightness(1.06) contrast(1.05)
-    drop-shadow(0 1px 0 rgba(4, 30, 60, 0.85))
-    drop-shadow(0 1px 0 rgba(4, 30, 60, 0.6))
-    drop-shadow(0 4px 8px rgba(4, 30, 60, 0.28));
-}
-.hkb-intro-face.hkb-logo3d::after {
-  transition: none;
-  background: linear-gradient(
-    105deg,
-    transparent 34%,
-    rgba(255, 255, 255, 0.22) 44%,
-    rgba(255, 255, 255, 0.78) 50%,
-    rgba(255, 255, 255, 0.22) 56%,
-    transparent 66%
-  );
-  background-size: 240% 100%;
-  background-position: 140% 0;
+  opacity: 1;
+  filter: none;
+  image-rendering: auto;
 }
 .hkb-intro.is-ready .hkb-intro-logo {
   left: var(--hkb-left);
@@ -695,8 +673,8 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
   width: var(--hkb-w);
   height: var(--hkb-h);
   aspect-ratio: auto;
-  animation: hkb-intro-flight 2.6s both;
-  will-change: transform, opacity;
+  animation: hkb-intro-flight 2.6s linear both;
+  will-change: transform;
 }
 .hkb-intro.is-ready .hkb-intro-slab {
   animation: hkb-intro-slab 2.6s both;
@@ -707,9 +685,6 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
 .hkb-intro.is-ready .hkb-intro-cast {
   animation: hkb-intro-cast 2.6s both;
 }
-.hkb-intro.is-ready .hkb-intro-face::after {
-  animation: hkb-intro-sheen 1.05s cubic-bezier(0.45, 0, 0.2, 1) 0.32s both;
-}
 .hkb-intro.is-ready .hkb-intro-overlay {
   animation: hkb-intro-shade 2.6s linear both;
 }
@@ -718,77 +693,64 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
 }
 
 @keyframes hkb-intro-flight {
+  /* Layout box is the sharp peak size. Scale stays at or below 1 so the
+     bitmap is never enlarged. --hkb-land is navSize / layoutSize. */
   0% {
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-    opacity: 1;
-    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(var(--hkb-s));
+    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(0.84);
   }
-  14% {
+  16% {
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-    opacity: 1;
-    transform: translate3d(var(--hkb-x), var(--hkb-y), 28px) scale(calc(var(--hkb-s) * 0.92));
+    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(0.93);
   }
-  40% {
+  46% {
     animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-    opacity: 1;
-    transform: translate3d(var(--hkb-x), var(--hkb-y), 64px) scale(var(--hkb-s));
+    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(1);
   }
-  52% {
-    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
-    opacity: 1;
-    transform: translate3d(var(--hkb-x), var(--hkb-y), 80px) scale(calc(var(--hkb-s) * 1.06));
-  }
-  64% {
+  58% {
     animation-timing-function: cubic-bezier(0.16, 0.84, 0.22, 1);
-    opacity: 1;
-    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(calc(var(--hkb-s) * 1.02));
+    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(1);
   }
   100% {
-    opacity: 1;
-    transform: translate3d(0px, 0px, 0px) scale(1);
+    transform: translate3d(0px, 0px, 0px) scale(var(--hkb-land));
   }
 }
 @keyframes hkb-intro-slab {
   0% {
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
     opacity: 0;
-    transform: translate3d(calc(var(--i) * 0.2px), calc(var(--i) * 0.45px), calc(var(--i) * -1.2px));
+    transform: translate(calc(var(--i) * 0.35px), calc(var(--i) * 0.7px));
   }
   20% {
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
     opacity: 1;
-    transform: translate3d(calc(var(--i) * 0.55px), calc(var(--i) * 1.15px), calc(var(--i) * -2.6px));
+    transform: translate(calc(var(--i) * 0.7px), calc(var(--i) * 1.35px));
   }
   50% {
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     opacity: 1;
-    transform: translate3d(calc(var(--i) * 0.9px), calc(var(--i) * 1.85px), calc(var(--i) * -3.6px));
+    transform: translate(calc(var(--i) * 0.95px), calc(var(--i) * 1.9px));
   }
   62% {
     opacity: 0;
-    transform: translate3d(0px, 0px, 0px);
+    transform: translate(0px, 0px);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0px, 0px, 0px);
+    transform: translate(0px, 0px);
   }
 }
 @keyframes hkb-intro-bevel {
-  0% { opacity: 0; transform: translate3d(-0.3px, -0.45px, 2px); }
-  20% { opacity: 0.85; transform: translate3d(-0.7px, -1px, 3px); }
-  50% { opacity: 1; transform: translate3d(-1px, -1.45px, 4px); }
-  62%, 100% { opacity: 0; transform: translate3d(0px, 0px, 0px); }
+  0% { opacity: 0; transform: translate(-0.4px, -0.6px); }
+  20% { opacity: 0.85; transform: translate(-0.8px, -1.1px); }
+  50% { opacity: 1; transform: translate(-1px, -1.4px); }
+  62%, 100% { opacity: 0; transform: translate(0px, 0px); }
 }
 @keyframes hkb-intro-cast {
-  0% { opacity: 0; transform: translate3d(2%, 8%, -6px) scale(0.86); }
-  20% { opacity: 0.8; transform: translate3d(6%, 28%, -16px) scale(1); }
-  50% { opacity: 1; transform: translate3d(10%, 46%, -28px) scale(1.08); }
-  64%, 100% { opacity: 0; transform: translate3d(0px, 0px, 0px) scale(1); }
-}
-@keyframes hkb-intro-sheen {
-  0% { background-position: 150% 0; opacity: 1; }
-  80% { background-position: -15% 0; opacity: 1; }
-  100% { background-position: -55% 0; opacity: 0; }
+  0% { opacity: 0; transform: translate(2%, 8%) scale(0.86); }
+  20% { opacity: 0.8; transform: translate(6%, 28%) scale(1); }
+  50% { opacity: 1; transform: translate(10%, 46%) scale(1.08); }
+  64%, 100% { opacity: 0; transform: translate(0px, 0px) scale(1); }
 }
 @keyframes hkb-intro-shade {
   0%, 66% { opacity: 1; }
@@ -822,16 +784,14 @@ html[data-hkb-intro="on"] [data-hkb-nav-logo] {
 @keyframes hkb-intro-flight-gentle {
   0% {
     opacity: 1;
-    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(calc(var(--hkb-s) * 0.94));
+    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(0.92);
   }
-  40% {
+  42% {
     animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-    opacity: 1;
-    transform: translate3d(var(--hkb-x), var(--hkb-y), 16px) scale(calc(var(--hkb-s) * 1.06));
+    transform: translate3d(var(--hkb-x), var(--hkb-y), 0px) scale(1);
   }
   100% {
-    opacity: 1;
-    transform: translate3d(0px, 0px, 0px) scale(1);
+    transform: translate3d(0px, 0px, 0px) scale(var(--hkb-land));
   }
 }
 @keyframes hkb-intro-shade-gentle {
