@@ -57,4 +57,9 @@ export const CAROUSEL_SLIDES = [
     src: "/portfolio/hero/11-crowne-plaza-middleburg-heights.webp",
     alt: "Crowne Plaza Cleveland Airport — Middleburg Heights, OH",
   },
+  {
+    label: "The Castle | ATLANTA, GA",
+    src: "/portfolio/hero/12-the-castle-atlanta.webp",
+    alt: "The Castle — Atlanta, GA",
+  },
 ] as const;
