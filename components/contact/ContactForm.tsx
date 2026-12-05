@@ -1,14 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-
-const INQUIRY_TYPES = [
-  { id: 'acquisitions', label: 'Acquisitions / Off-Market Deal', placeholder: 'Share the asset, market, and any deal details you can (OM, pricing guidance, timing)...' },
-  { id: 'capital', label: 'Co-Investment / Capital', placeholder: 'Tell us about your investment criteria or capital partnership interest...' },
-  { id: 'management', label: 'Hotel Management / Operations', placeholder: 'Tell us about the hotel(s) and the management support you are looking for...' },
-  { id: 'general', label: 'Media / General', placeholder: 'How can we help?' },
-] as const;
-type InquiryType = (typeof INQUIRY_TYPES)[number]['id'];
+import { useRef, useState } from 'react';
+import { INQUIRY_TYPES, type InquiryType } from '@/lib/inquiry';
 
 interface FormData {
   inquiryType: InquiryType;
@@ -23,15 +16,44 @@ const INITIAL: FormData = { inquiryType: 'acquisitions', fullName: '', phone: ''
 export default function ContactForm() {
   const [form, setForm] = useState<FormData>(INITIAL);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    console.log('[HKB Contact] Inquiry submitted:', form);
-    setSubmitted(true);
+    if (submitting) return;
+
+    setError(null);
+    setSubmitting(true);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          inquiryType: form.inquiryType,
+          fullName: form.fullName,
+          phone: form.phone,
+          email: form.email,
+          message: form.message,
+          hkb_hp: honeypotRef.current?.value ?? '',
+        }),
+      });
+      const payload = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!response.ok || payload?.ok !== true) {
+        setError(payload?.error || "We couldn't send your inquiry. Please try again.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError("We couldn't send your inquiry. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -50,7 +72,12 @@ export default function ContactForm() {
           Your inquiry has been received. We&apos;ll be in touch shortly.
         </p>
         <button
-          onClick={() => { setForm(INITIAL); setSubmitted(false); }}
+          onClick={() => {
+            setForm(INITIAL);
+            setSubmitted(false);
+            setError(null);
+            if (honeypotRef.current) honeypotRef.current.value = '';
+          }}
           className="font-sans font-semibold text-[12px] uppercase tracking-[0.12em] text-hkb-white/40 hover:text-hkb-silver-light transition-colors duration-300 cursor-pointer border-none bg-transparent"
         >
           Send Another →
@@ -60,7 +87,19 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
+    <form onSubmit={handleSubmit} noValidate aria-busy={submitting}>
+      <div className="h-0 overflow-hidden" aria-hidden="true">
+        <label htmlFor="hkb_hp">Leave blank</label>
+        <input
+          ref={honeypotRef}
+          id="hkb_hp"
+          type="text"
+          name="hkb_hp"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
       {/* Inquiry type — fast-track routing (LOCAL PREVIEW) */}
       <fieldset className="border-0 p-0 m-0 mb-10 min-w-0">
         <legend className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-hkb-white/30 mb-4 p-0">
@@ -154,10 +193,16 @@ export default function ContactForm() {
       {/* Submit */}
       <button
         type="submit"
-        className="w-full min-h-11 py-3 bg-silver-gradient text-hkb-black font-sans font-bold text-[12px] uppercase tracking-[0.15em] rounded-none cursor-pointer transition-all duration-300 hover:opacity-90"
+        disabled={submitting}
+        className="w-full min-h-11 py-3 bg-silver-gradient text-hkb-black font-sans font-bold text-[12px] uppercase tracking-[0.15em] rounded-none cursor-pointer transition-all duration-300 hover:opacity-90 disabled:opacity-70 disabled:cursor-wait"
       >
         Send Inquiry
       </button>
+      {error ? (
+        <p role="alert" className="font-sans font-normal text-[13px] leading-[1.5] text-hkb-white mt-6">
+          {error}
+        </p>
+      ) : null}
     </form>
   );
 }
