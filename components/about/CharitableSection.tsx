@@ -8,8 +8,8 @@ const CHARITIES = [
 
 export default function CharitableSection() {
   return (
-    <section className="reveal-in w-full px-4 md:px-12 lg:px-12 xl:px-[120px] py-20 md:py-30 lg:py-40 border-t border-hkb-border-divider">
-      <h2 className="font-display font-bold italic text-[32px] leading-[1.4] text-[#F5F5F5] text-center max-w-170 mx-auto mb-18">
+    <section className="reveal-in w-full px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-rule hkb-section-b">
+      <h2 className="font-display font-bold italic text-[32px] leading-[1.4] text-[#F5F5F5] text-center max-w-170 mx-auto mb-10">
         Providing Charitable Support to the Following Organizations
       </h2>
 

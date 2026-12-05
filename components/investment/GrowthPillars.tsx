@@ -24,12 +24,12 @@ const PILLARS = [
 export default function GrowthPillars() {
   return (
     <section
-      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] pb-20 md:pb-30 lg:pb-40"
+      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px]"
       style={{ contain: "layout paint style" }}
     >
       {/* Top border + section header */}
-      <div className="border-t border-[#1F2937] pt-20 md:pt-30 lg:pt-40">
-        <div className="reveal-on-scroll mb-12 lg:mb-16">
+      <div className="hkb-rule">
+        <div className="reveal-on-scroll mb-8 lg:mb-10">
           <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white">
             Strategic Growth Pillars
           </h2>

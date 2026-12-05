@@ -32,7 +32,7 @@ export default function InteractiveMap() {
   return (
     <section id="hkb-property-map" className="reveal-in w-full scroll-mt-32 border-t border-hkb-border-divider bg-hkb-black">
       {/* ── Header — padded, sits above the full-width map ──────────────── */}
-      <div className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-32 md:pt-36 lg:pt-44 pb-10 md:pb-14">
+      <div className="px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-section-t pb-8 md:pb-10">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           {/* Title block */}
           <div>

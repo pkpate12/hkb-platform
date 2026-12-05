@@ -136,7 +136,7 @@ export default function ContactForm() {
       </div>
 
       {/* Message */}
-      <div className="flex flex-col mb-14">
+      <div className="flex flex-col mb-10">
         <label className="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-hkb-white/30 mb-3">
           Message
         </label>

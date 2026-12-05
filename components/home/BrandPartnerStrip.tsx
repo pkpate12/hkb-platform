@@ -15,8 +15,8 @@ const BRANDS: { name: string; file: string; aspect: number }[] = [
 export default function BrandPartnerStrip() {
   return (
     <section aria-label="Hotel brand partners" className="w-full bg-hkb-black border-b border-white/8">
-      <div className="px-6 md:px-12 xl:px-[120px] py-12 md:py-14">
-        <p className="font-sans font-bold text-[11px] uppercase tracking-[0.24em] text-hkb-silver-light/70 text-center mb-8 md:mb-10">
+      <div className="px-6 md:px-12 xl:px-[120px] py-8 md:py-10">
+        <p className="font-sans font-bold text-[11px] uppercase tracking-[0.24em] text-hkb-silver-light/70 text-center mb-6 md:mb-8">
           Proud Franchise Partners
         </p>
         <ul className="list-none m-0 p-0 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-9 md:gap-y-11 items-center max-w-[1000px] mx-auto">

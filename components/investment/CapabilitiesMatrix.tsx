@@ -37,11 +37,11 @@ const CAPABILITIES = [
 export default function CapabilitiesMatrix() {
   return (
     <section
-      className="reveal-on-scroll w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] py-20 md:py-section-bottom lg:py-30"
+      className="reveal-on-scroll w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] hkb-section"
       style={{ contain: "layout paint style" }}
     >
       {/* Section header */}
-      <div className="mb-14 lg:mb-20">
+      <div className="mb-8 lg:mb-10">
         <p className="font-sans font-bold text-[11px] text-hkb-silver-light uppercase tracking-[0.25em] mb-4">
           Our Capabilities
         </p>

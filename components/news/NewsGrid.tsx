@@ -15,9 +15,9 @@ export default function NewsGrid({ posts, showCapital = false }: { posts: Sanity
       : posts.filter((p) => p.category === activeFilter);
 
   return (
-    <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pb-20 md:pb-30 lg:pb-40">
+    <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-section-b">
       {/* Filter bar */}
-      <div className="flex items-center justify-between border-b border-hkb-border-divider mb-14">
+      <div className="flex items-center justify-between border-b border-hkb-border-divider mb-8">
         <div className="flex gap-0 overflow-x-auto scrollbar-none">
           {filters.map((f) => {
             const isActive = activeFilter === f.value;

@@ -24,7 +24,7 @@ const STATS = [
 
 export default function InvestmentStats() {
   return (
-    <section className="bg-hkb-black py-24">
+    <section className="bg-hkb-black pt-8 lg:pt-10 hkb-section-b">
       <div
         className="relative z-3 border-t border-white/8 bg-[rgba(5,5,5,0.92)] animate-fade-up"
         style={{ animationDelay: "0.5s" }}

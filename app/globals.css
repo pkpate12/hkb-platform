@@ -36,13 +36,13 @@
   /* ── Spacing tokens ─────────────────────────────────── */
   --spacing-page-margin: 120px;
   --spacing-content-width: 1200px;
-  --spacing-section-top: 120px;
-  --spacing-section-bottom: 100px;
-  --spacing-section-gap: 64px;
+  --spacing-section-top: 72px;
+  --spacing-section-bottom: 72px;
+  --spacing-section-gap: 48px;
   --spacing-card-pad-x: 36px;
   --spacing-card-pad-y: 40px;
   --spacing-card-gap: 28px;
-  --spacing-row-height: 180px;
+  --spacing-row-height: 128px;
   --spacing-row-pad-x: 40px;
   --spacing-row-gap: 40px;
   --spacing-nav-gap: 36px;
@@ -151,6 +151,67 @@ body {
    * Horizontal overflow is now controlled exclusively at this root level.
    */
   overflow-x: clip;
+}
+
+/*
+ * Compact vertical rhythm, shared by both sites.
+ * Sections use these classes instead of one-off py-20 / lg:py-40 stacks.
+ * --hkb-rule is the space between a divider and the heading it introduces
+ * (the about-page band under OUR STORY lived in that slot).
+ */
+:root {
+  --hkb-section: 3.5rem; /* 56px */
+  --hkb-rule: 1.75rem; /* 28px */
+  --hkb-block: 3rem; /* 48px */
+  --hkb-page-top: 8.25rem; /* 132px — clears the fixed nav */
+  --hkb-band: 4.25rem; /* 68px */
+}
+@media (min-width: 768px) {
+  :root {
+    --hkb-section: 4rem; /* 64px */
+    --hkb-rule: 2rem; /* 32px */
+    --hkb-block: 3.5rem; /* 56px */
+    --hkb-page-top: 9.75rem; /* 156px */
+    --hkb-band: 5rem; /* 80px */
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --hkb-section: 4.5rem; /* 72px — was 120–160 */
+    --hkb-rule: 2rem; /* 32px — was up to 160 under a divider */
+    --hkb-block: 4.5rem; /* 72px — was 100–120 */
+    --hkb-page-top: 10.75rem; /* 172px — was 192–220 */
+    --hkb-band: 5.5rem; /* 88px — was 140 */
+  }
+}
+.hkb-section {
+  padding-top: var(--hkb-section);
+  padding-bottom: var(--hkb-section);
+}
+.hkb-section-t {
+  padding-top: var(--hkb-section);
+}
+.hkb-section-b {
+  padding-bottom: var(--hkb-section);
+}
+.hkb-rule {
+  border-top: 1px solid var(--color-hkb-border-divider);
+  padding-top: var(--hkb-rule);
+}
+.hkb-rule-split {
+  border-top: 1px solid var(--color-hkb-border-divider);
+  margin-top: var(--hkb-block);
+  padding-top: var(--hkb-rule);
+}
+.hkb-block {
+  margin-bottom: var(--hkb-block);
+}
+.hkb-page-top {
+  padding-top: var(--hkb-page-top);
+}
+.hkb-band {
+  padding-top: var(--hkb-band);
+  padding-bottom: var(--hkb-band);
 }
 
 /* ── Hero gradient overlay ──────────────────────────────── */

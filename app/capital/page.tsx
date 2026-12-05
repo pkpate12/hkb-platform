@@ -22,7 +22,7 @@ export default function CapitalPage() {
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section className="w-full">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center px-4 md:px-12 lg:px-12 xl:px-[120px] pt-36 md:pt-44 lg:pt-48 pb-16 lg:pb-24">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-page-top pb-10 lg:pb-12">
 
           {/* Left — Text */}
           <div>
@@ -89,9 +89,9 @@ export default function CapitalPage() {
       </section>
 
       {/* ── Capabilities ──────────────────────────────────────────────── */}
-      <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pb-20 md:pb-30 lg:pb-40">
+      <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-section-b">
 
-        <div className="reveal-in mb-12 md:mb-16">
+        <div className="reveal-in mb-8 md:mb-10">
           <p className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-[0.2em] mb-5">
             WHAT WE DO
           </p>
