@@ -16,6 +16,13 @@ export interface BrandStatusHotel {
 
 const HOTEL_12_TILES = new Set(["12-midtown", "12-downtown"]);
 
+/** Red Roof Plus was converted to another brand. It is not a Sanity status. */
+const CONVERTED_TILES = new Set(["Red Roof PLUS+"]);
+
+export function isBrandTileConverted(brandName: string): boolean {
+  return CONVERTED_TILES.has(brandName);
+}
+
 function matchesBrand(brandName: string, hotelName: string): boolean | null {
   const name = hotelName.trim();
   switch (brandName) {

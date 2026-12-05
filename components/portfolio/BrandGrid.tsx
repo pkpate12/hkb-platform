@@ -1,6 +1,6 @@
 import BrandLogoTile from '@/components/portfolio/BrandLogoTile';
 import { BRAND_CATEGORIES } from '@/constants/properties';
-import { isBrandTileSold, type BrandStatusHotel } from '@/lib/brand-sold';
+import { isBrandTileConverted, isBrandTileSold, type BrandStatusHotel } from '@/lib/brand-sold';
 
 export default function BrandGrid({ hotels = [] }: { hotels?: readonly BrandStatusHotel[] }) {
   return (
@@ -65,6 +65,7 @@ export default function BrandGrid({ hotels = [] }: { hotels?: readonly BrandStat
                   name={brand.name}
                   src={brand.src}
                   sold={isBrandTileSold(brand.name, hotels)}
+                  converted={isBrandTileConverted(brand.name)}
                   tilt="7"
                   className="hkb-tile hkb-tile--light group relative aspect-square p-5"
                 />

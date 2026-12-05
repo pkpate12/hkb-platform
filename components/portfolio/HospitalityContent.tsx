@@ -1,6 +1,6 @@
 import BrandLogoTile from '@/components/portfolio/BrandLogoTile';
 import { BRAND_CATEGORIES } from '@/constants/properties';
-import { isBrandTileSold, type BrandStatusHotel } from '@/lib/brand-sold';
+import { isBrandTileConverted, isBrandTileSold, type BrandStatusHotel } from '@/lib/brand-sold';
 
 export default function HospitalityContent({ hotels }: { hotels: readonly BrandStatusHotel[] }) {
   return (
@@ -38,6 +38,7 @@ export default function HospitalityContent({ hotels }: { hotels: readonly BrandS
                   name={brand.name}
                   src={brand.src}
                   sold={isBrandTileSold(brand.name, hotels)}
+                  converted={isBrandTileConverted(brand.name)}
                   className="group relative aspect-square bg-white transition-[transform,box-shadow] duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
                 />
               ))}
