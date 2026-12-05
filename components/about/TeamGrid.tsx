@@ -59,7 +59,7 @@ export default function TeamGrid({ members, attorneys = [] }: TeamGridProps) {
 
   return (
     <>
-      <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-20 md:pb-30 lg:pb-40 border-t border-hkb-border-divider">
+      <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-rule hkb-section-b">
 
         {/* ── Team ───────────────────────────────────────────── */}
         {members.length > 0 && (
@@ -68,7 +68,7 @@ export default function TeamGrid({ members, attorneys = [] }: TeamGridProps) {
               <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-4">
                 Leadership
               </p>
-              <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white mb-10 lg:mb-16">
+              <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white mb-8 lg:mb-10">
                 Meet Your Team
               </h2>
             </div>
@@ -86,8 +86,8 @@ export default function TeamGrid({ members, attorneys = [] }: TeamGridProps) {
 
         {/* ── Divider ─────────────────────────────────────────── */}
         {members.length > 0 && attorneys.length > 0 && (
-          <div className="border-t border-hkb-border-divider mt-16 lg:mt-20 pt-14 lg:pt-16">
-            <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-10 lg:mb-14">
+          <div className="hkb-rule-split">
+            <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-6 lg:mb-8">
               Legal
             </p>
             <div className="hkb-tilt-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -109,7 +109,7 @@ export default function TeamGrid({ members, attorneys = [] }: TeamGridProps) {
               <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-4">
                 Legal
               </p>
-              <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white mb-10 lg:mb-16">
+              <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white mb-8 lg:mb-10">
                 Our Attorneys
               </h2>
             </div>

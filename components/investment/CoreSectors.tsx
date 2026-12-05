@@ -30,11 +30,11 @@ const SECTORS = [
 export default function CoreSectors() {
   return (
     <section
-      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] py-20 md:py-30 lg:py-40"
+      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] hkb-section-b"
       style={{ contain: "layout paint style" }}
     >
       {/* Section header */}
-      <div className="reveal-on-scroll mb-12 lg:mb-16">
+      <div className="reveal-on-scroll mb-8 lg:mb-10">
         <p className="font-sans font-bold text-[12px] text-hkb-silver-light uppercase tracking-[0.20em] mb-5">
           Our Ecosystem
         </p>

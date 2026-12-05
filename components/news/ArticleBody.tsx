@@ -56,12 +56,12 @@ export default function ArticleBody({ article }: { article: NewsArticle }) {
      * max-w-180 maintains a professional reading measure (~75 chars).
      * px-4 md:px-8 snaps to the global grid at all breakpoints.
      */
-    <div className="max-w-180 mx-auto px-4 md:px-8 pt-12 md:pt-16 pb-0">
+    <div className="max-w-180 mx-auto px-4 md:px-8 pt-8 md:pt-10 pb-0">
       {/* Body blocks */}
       <article>{article.body.map((block, i) => renderBlock(block, i))}</article>
 
       {/* Tags */}
-      <div className="flex flex-wrap items-center gap-3 mt-12 md:mt-16 pt-10 border-t border-hkb-border-divider">
+      <div className="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-hkb-border-divider">
         <span className="font-sans font-semibold text-[12px] text-hkb-white/30 uppercase tracking-[0.08em] mr-2">
           Tags
         </span>

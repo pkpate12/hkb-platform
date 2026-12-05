@@ -31,27 +31,17 @@ export default function InvestmentPage() {
       {/* 02b — Asset-class breakdown (LOCAL PREVIEW) */}
       <AssetClassTiles />
 
-      {/* 03 — Core Investment Sectors (160px vertical padding built-in) */}
       <CoreSectors />
-
-      {/* 03 — Strategic Growth Pillars (160px vertical padding built-in) */}
       <GrowthPillars />
-
-      {/* 04 — Capabilities (120px built-in; pt adds to ~160px gap from GrowthPillars) */}
       {/* <CapabilitiesMatrix /> */}
-
-      {/* 05 — News & Press (120px built-in) */}
       <NewsSection />
-
-      <div className="pt-10 lg:pt-20">
-        <LeadershipSection
-          quote="Our vision for HKB is built on the principle that everyone grows together — our business, our people, and our communities. We don't just invest in real estate; we invest in the futures of those we serve."
-          attribution="Hari Bhagat"
-          attributionRole="Founder, Chairman & CEO"
-          ctaLabel="Meet the Team"
-          ctaHref="/about"
-        />
-      </div>
+      <LeadershipSection
+        quote="Our vision for HKB is built on the principle that everyone grows together — our business, our people, and our communities. We don't just invest in real estate; we invest in the futures of those we serve."
+        attribution="Hari Bhagat"
+        attributionRole="Founder, Chairman & CEO"
+        ctaLabel="Meet the Team"
+        ctaHref="/about"
+      />
 
       {/* 07 — Speak With a Principal (140px built-in) */}
       <ContactHook variant="investment" />

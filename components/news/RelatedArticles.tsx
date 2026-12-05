@@ -15,9 +15,9 @@ export default async function RelatedArticles({
   if (related.length === 0) return null;
 
   return (
-    <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] pt-15 md:pt-20 lg:pt-30 pb-20 md:pb-30 lg:pb-40 border-t border-hkb-border-divider mt-16 md:mt-24">
+    <section className="px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-rule-split hkb-section-b">
       {/* Header */}
-      <div className="flex justify-between items-center mb-10 md:mb-14">
+      <div className="flex justify-between items-center mb-8">
         <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em]">
           Related Articles
         </p>

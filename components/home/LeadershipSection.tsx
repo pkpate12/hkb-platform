@@ -17,9 +17,9 @@ export default function LeadershipSection({
   ctaHref = "/about",
 }: Props) {
   return (
-    <section className="reveal-on-scroll w-full bg-hkb-black grid grid-cols-1 lg:grid-cols-2 min-h-125 lg:min-h-175">
+    <section className="reveal-on-scroll w-full bg-hkb-black grid grid-cols-1 lg:grid-cols-2">
       {/* Left: B&W headshot */}
-      <div className="leadership-img-col flex items-center justify-center bg-hkb-black h-125 lg:h-auto overflow-hidden p-8">
+      <div className="leadership-img-col flex items-center justify-center bg-hkb-black h-105 lg:h-130 overflow-hidden p-8">
         <div className="relative w-full h-full max-w-112.5 max-h-137.5">
           <Image
             src="/team/Hari-Bhagat-bw.png"
@@ -33,8 +33,8 @@ export default function LeadershipSection({
       </div>
 
       {/* Right: Editorial content */}
-      <div className="flex flex-col justify-center px-6 md:px-12 lg:px-20 py-12 lg:py-20 lg:pr-section-bottom">
-        <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-12">
+      <div className="flex flex-col justify-center px-6 md:px-12 lg:px-20 py-10 lg:py-14 lg:pr-25">
+        <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-6">
           Leadership
         </p>
 
@@ -47,7 +47,7 @@ export default function LeadershipSection({
           &ldquo;
         </div>
 
-        <blockquote className="font-display font-normal italic text-[28px] md:text-[32px] leading-[1.45] tracking-[-0.01em] text-hkb-white mb-12 max-w-130">
+        <blockquote className="font-display font-normal italic text-[28px] md:text-[32px] leading-[1.45] tracking-[-0.01em] text-hkb-white mb-8 max-w-130">
           {quote}
         </blockquote>
 
@@ -57,7 +57,7 @@ export default function LeadershipSection({
         <div className="font-sans font-bold text-[18px] text-hkb-silver-light mb-1">
           {attribution}
         </div>
-        <div className="font-sans font-normal text-[15px] text-hkb-text-dim mb-10">
+        <div className="font-sans font-normal text-[15px] text-hkb-text-dim mb-6">
           {attributionRole}
         </div>
 

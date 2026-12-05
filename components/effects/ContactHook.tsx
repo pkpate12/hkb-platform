@@ -10,11 +10,11 @@ const COPY = {
 export default function ContactHook({ variant = "hotel" }: { variant?: keyof typeof COPY }) {
   const copy = COPY[variant];
   return (
-    <section className="hkb-hook-glow relative w-full bg-hkb-bg-elevated px-6 md:px-12 lg:px-12 xl:px-[120px] py-35 text-center overflow-hidden">
+    <section className="hkb-hook-glow relative w-full bg-hkb-bg-elevated px-6 md:px-12 lg:px-12 xl:px-[120px] hkb-band text-center overflow-hidden">
       <h2 className="relative font-display font-bold text-[36px] md:text-[48px] leading-[1.2] tracking-[-0.01em] text-hkb-white mb-5">
         {copy.headline}
       </h2>
-      <p className="relative font-sans font-normal text-[18px] md:text-[20px] text-hkb-text-body mb-12">
+      <p className="relative font-sans font-normal text-[18px] md:text-[20px] text-hkb-text-body mb-8">
         {copy.sub}
       </p>
       <Link

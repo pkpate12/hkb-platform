@@ -11,7 +11,7 @@ export default function NewsHero({ post }: { post: SanityPost }) {
 
   return (
     <article
-      className="reveal-on-scroll px-4 md:px-12 lg:px-12 xl:px-[120px] mb-12 md:mb-20"
+      className="reveal-on-scroll px-4 md:px-12 lg:px-12 xl:px-[120px] mb-8 md:mb-12"
       style={{ contain: 'layout paint style' }}
     >
       <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] lg:min-h-120">

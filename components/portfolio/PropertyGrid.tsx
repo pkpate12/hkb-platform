@@ -23,7 +23,7 @@ function PropertySection({
 }: SectionProps) {
   return (
     <section
-      className="reveal-on-scroll w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40"
+      className="reveal-on-scroll w-full px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-section-t"
       style={{ contain: "paint" }}
     >
       {/* Header */}
