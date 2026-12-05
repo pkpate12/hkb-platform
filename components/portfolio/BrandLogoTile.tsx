@@ -14,7 +14,7 @@ interface BrandLogoTileProps {
  * same corner, size, and type.
  */
 export default function BrandLogoTile({ name, src, sold, converted = false, className, tilt }: BrandLogoTileProps) {
-  const tag = converted ? "Converted" : sold ? "Sold" : null;
+  const tag = converted ? "Rebranded" : sold ? "Sold" : null;
   return (
     <div className={className} data-tilt={tilt}>
       <Image
