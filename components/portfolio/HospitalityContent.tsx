@@ -1,7 +1,8 @@
-import Image from 'next/image';
+import BrandLogoTile from '@/components/portfolio/BrandLogoTile';
 import { BRAND_CATEGORIES } from '@/constants/properties';
+import { isBrandTileSold, type BrandStatusHotel } from '@/lib/brand-sold';
 
-export default function HospitalityContent() {
+export default function HospitalityContent({ hotels }: { hotels: readonly BrandStatusHotel[] }) {
   return (
     <div>
       {/* View hotel portfolio link */}
@@ -32,18 +33,13 @@ export default function HospitalityContent() {
             {/* Logo grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
               {cat.brands.map((brand) => (
-                <div
+                <BrandLogoTile
                   key={brand.name}
+                  name={brand.name}
+                  src={brand.src}
+                  sold={isBrandTileSold(brand.name, hotels)}
                   className="group relative aspect-square bg-white transition-[transform,box-shadow] duration-400 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)]"
-                >
-                  <Image
-                    src={brand.src}
-                    alt={`${brand.name} logo`}
-                    fill
-                    sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 160px"
-                    className="object-contain p-5 transition-opacity duration-400 group-hover:opacity-80"
-                  />
-                </div>
+                />
               ))}
             </div>
 

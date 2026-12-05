@@ -24,8 +24,9 @@ export default async function PortfolioPage() {
     headersList.get("host") === "hkbinvestmentgroup.com" ||
     headersList.get("host") === "www.hkbinvestmentgroup.com";
 
-  // 1. Fetch the raw data
-  const rawHotels = isInvestmentDomain ? [] : await getHotels();
+  // 1. Fetch the raw data. The investment brand grid reads the same
+  //    status field to decide which logo tiles are sold.
+  const rawHotels = await getHotels();
 
   // 2. Sort the data: "Active" first, "Sold" second, everything else (like "Pipeline") at the bottom
   const hotels = rawHotels.sort((a, b) => {
@@ -56,7 +57,7 @@ export default async function PortfolioPage() {
                 eyebrow: "Hospitality",
                 title: "Hospitality Portfolio",
                 subtitle: "A diversified collection of select-service and full-service hotel assets across high-traffic transit and business corridors.",
-                children: <HospitalityContent />,
+                children: <HospitalityContent hotels={rawHotels} />,
               },
               {
                 id: "residential",

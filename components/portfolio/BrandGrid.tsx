@@ -1,7 +1,8 @@
-import Image from 'next/image';
+import BrandLogoTile from '@/components/portfolio/BrandLogoTile';
 import { BRAND_CATEGORIES } from '@/constants/properties';
+import { isBrandTileSold, type BrandStatusHotel } from '@/lib/brand-sold';
 
-export default function BrandGrid() {
+export default function BrandGrid({ hotels = [] }: { hotels?: readonly BrandStatusHotel[] }) {
   return (
     <section className="reveal-in w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-20 md:pb-30 lg:pb-40">
 
@@ -59,19 +60,14 @@ export default function BrandGrid() {
             {/* Logo grid */}
             <div className="hkb-tilt-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
               {cat.brands.map((brand) => (
-                <div
+                <BrandLogoTile
                   key={brand.name}
-                  data-tilt="7"
+                  name={brand.name}
+                  src={brand.src}
+                  sold={isBrandTileSold(brand.name, hotels)}
+                  tilt="7"
                   className="hkb-tile hkb-tile--light group relative aspect-square p-5"
-                >
-                  <Image
-                    src={brand.src}
-                    alt={`${brand.name} logo`}
-                    fill
-                    sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 160px"
-                    className="object-contain p-5 transition-opacity duration-400 group-hover:opacity-80"
-                  />
-                </div>
+                />
               ))}
             </div>
 
