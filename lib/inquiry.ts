@@ -23,6 +23,9 @@ export const INQUIRY_TYPES = [
 ] as const;
 
 export type InquiryType = (typeof INQUIRY_TYPES)[number]['id'];
+export type InquiryDomain = 'hotel' | 'investment';
+
+export const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/hkbhotelgroup@gmail.com';
 
 export type ValidInquiry = {
   inquiryType: InquiryType;
@@ -34,8 +37,7 @@ export type ValidInquiry = {
 };
 
 export type ValidateResult =
-  | { ok: true; honeypot: true }
-  | { ok: true; honeypot: false; inquiry: ValidInquiry }
+  | { ok: true; inquiry: ValidInquiry }
   | { ok: false; error: string };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -46,19 +48,8 @@ function text(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-export function inquirySubject(label: string, name: string): string {
-  return `HKB Website Inquiry - ${label} - ${name}`.slice(0, 200);
-}
-
-export function cameFrom(domain: 'hotel' | 'investment', host: string): string {
-  const hostname = host.split(':')[0].toLowerCase();
-  const bare = hostname.replace(/^www\./, '');
-  const production =
-    (domain === 'hotel' && bare === 'hkbhotelgroup.com') ||
-    (domain === 'investment' && bare === 'hkbinvestmentgroup.com');
-  if (production) return bare;
-  const site = domain === 'investment' ? 'hkbinvestmentgroup.com' : 'hkbhotelgroup.com';
-  return `${site} via ${hostname || 'unknown host'}`;
+export function inquirySubject(type: string, domain: InquiryDomain): string {
+  return `New HKB website inquiry - ${type} (${domain})`;
 }
 
 export function validateInquiry(input: unknown): ValidateResult {
@@ -67,10 +58,6 @@ export function validateInquiry(input: unknown): ValidateResult {
   }
 
   const body = input as Record<string, unknown>;
-  const trap = body.hkb_hp;
-  const tripped = typeof trap === 'string' ? trap.trim() !== '' : trap != null;
-  if (tripped) return { ok: true, honeypot: true };
-
   const match = INQUIRY_TYPES.find((type) => type.id === body.inquiryType);
   if (!match) return { ok: false, error: 'Choose an inquiry type.' };
 
@@ -96,7 +83,6 @@ export function validateInquiry(input: unknown): ValidateResult {
 
   return {
     ok: true,
-    honeypot: false,
     inquiry: {
       inquiryType: match.id,
       inquiryLabel: match.label,
@@ -105,5 +91,44 @@ export function validateInquiry(input: unknown): ValidateResult {
       email,
       message,
     },
+  };
+}
+
+export function buildFormSubmitPayload(
+  inquiry: ValidInquiry,
+  domain: InquiryDomain,
+  honey: string,
+) {
+  return {
+    name: inquiry.fullName,
+    email: inquiry.email,
+    phone: inquiry.phone || 'Not provided',
+    message: inquiry.message,
+    'Inquiry Type': inquiry.inquiryLabel,
+    Domain: domain,
+    _subject: inquirySubject(inquiry.inquiryLabel, domain),
+    _replyto: inquiry.email,
+    _template: 'table',
+    _captcha: 'false',
+    _honey: honey,
+  };
+}
+
+export function interpretFormSubmit(
+  status: number,
+  body: unknown,
+): { ok: true; message: string } | { ok: false; message: string } {
+  const record = body && typeof body === 'object' ? (body as Record<string, unknown>) : null;
+  const message = typeof record?.message === 'string' ? record.message.trim() : '';
+  const success = String(record?.success).toLowerCase() === 'true';
+  const needsActivation = /activat/i.test(message);
+
+  if (status >= 200 && status < 300 && success && !needsActivation) {
+    return { ok: true, message };
+  }
+
+  return {
+    ok: false,
+    message: message || "We couldn't send your inquiry. Please try again.",
   };
 }

@@ -10,7 +10,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const domain = await resolveDomain();
+
   return (
     <>
       <main className="min-h-screen bg-hkb-black flex items-center justify-center pt-36 pb-24 md:pt-44 md:pb-32 lg:pt-48 lg:pb-40">
@@ -51,7 +53,7 @@ export default function ContactPage() {
           />
 
           {/* Form */}
-          <ContactForm />
+          <ContactForm domain={domain} />
 
         </div>
       </main>

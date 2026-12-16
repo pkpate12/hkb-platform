@@ -1,7 +1,15 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { INQUIRY_TYPES, type InquiryType } from '@/lib/inquiry';
+import {
+  FORMSUBMIT_ENDPOINT,
+  INQUIRY_TYPES,
+  buildFormSubmitPayload,
+  interpretFormSubmit,
+  validateInquiry,
+  type InquiryDomain,
+  type InquiryType,
+} from '@/lib/inquiry';
 
 interface FormData {
   inquiryType: InquiryType;
@@ -13,7 +21,7 @@ interface FormData {
 
 const INITIAL: FormData = { inquiryType: 'acquisitions', fullName: '', phone: '', email: '', message: '' };
 
-export default function ContactForm() {
+export default function ContactForm({ domain }: { domain: InquiryDomain }) {
   const [form, setForm] = useState<FormData>(INITIAL);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -28,24 +36,32 @@ export default function ContactForm() {
     e.preventDefault();
     if (submitting) return;
 
+    const honey = honeypotRef.current?.value ?? '';
+    const validated = validateInquiry(form);
+    if (!validated.ok) {
+      setError(validated.error);
+      return;
+    }
+
     setError(null);
     setSubmitting(true);
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          inquiryType: form.inquiryType,
-          fullName: form.fullName,
-          phone: form.phone,
-          email: form.email,
-          message: form.message,
-          hkb_hp: honeypotRef.current?.value ?? '',
-        }),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(buildFormSubmitPayload(validated.inquiry, domain, honey)),
       });
-      const payload = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-      if (!response.ok || payload?.ok !== true) {
-        setError(payload?.error || "We couldn't send your inquiry. Please try again.");
+      const payload = await response.json().catch(() => null);
+      if (honey.trim()) {
+        setError("We couldn't send your inquiry. Please try again.");
+        return;
+      }
+      const result = interpretFormSubmit(response.status, payload);
+      if (!result.ok) {
+        setError(result.message);
         return;
       }
       setSubmitted(true);
