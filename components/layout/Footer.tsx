@@ -43,7 +43,7 @@ export default function Footer({ domain }: FooterProps) {
   return (
     <footer className="w-full bg-hkb-black">
       {/* ── Main body ─────────────────────────────────────────────────── */}
-      <div className="px-6 md:px-12 lg:px-12 xl:px-[120px] py-20 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-10">
+      <div className="px-6 md:px-12 lg:px-12 xl:px-[120px] hkb-section grid grid-cols-1 md:grid-cols-2 gap-10">
         {/* Left — Brand (50%) */}
         <div className="flex flex-col">
           <Link

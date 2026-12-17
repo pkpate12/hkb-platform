@@ -22,7 +22,7 @@ export default async function NewsPage() {
     <>
       <main className="bg-hkb-black">
         {/* Page header */}
-        <section className="pt-35 md:pt-row-height lg:pt-55 pb-12 lg:pb-16 text-center px-4 md:px-12 lg:px-12 xl:px-[120px]">
+        <section className="hkb-page-top pb-8 lg:pb-10 text-center px-4 md:px-12 lg:px-12 xl:px-[120px]">
           <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-5">
             News &amp; Press
           </p>

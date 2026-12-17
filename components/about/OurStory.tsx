@@ -2,13 +2,13 @@ import Image from "next/image";
 
 export default function OurStory() {
   return (
-    <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pb-20 md:pb-30 lg:pb-40">
-      {/* Section label */}
-      <p className="reveal-in font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] pt-20 md:pt-30 lg:pt-40 pb-0 mb-10 md:mb-14 lg:mb-16 border-t border-hkb-border-divider">
+    <section className="w-full px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-section-b">
+      {/* Section label — the rule sits on the label so the heading isn't floating in a band */}
+      <p className="reveal-in font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] hkb-rule mb-8 md:mb-10">
         Our Story
       </p>
       {/* Segment A — Photo left, text right */}
-      <div className="reveal-in grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-18 items-center mb-20 md:mb-section-bottom lg:mb-30">
+      <div className="reveal-in grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-18 items-center hkb-block">
         {/* Image */}
         <div className="hkb-story-image relative aspect-4/3">
           <Image
@@ -43,8 +43,8 @@ export default function OurStory() {
       </div>{" "}
       {/* Corrected: Only one closing div here */}
       {/* Segment B — Centered pull quote */}
-      <div className="reveal-in max-w-200 mx-auto mb-20 md:mb-section-bottom lg:mb-30 text-center relative">
-        <div className="w-12 h-0.5 bg-blue-accent mx-auto mb-12" />
+      <div className="reveal-in max-w-200 mx-auto hkb-block text-center relative">
+        <div className="w-12 h-0.5 bg-blue-accent mx-auto mb-8" />
 
         <blockquote className="font-display font-normal not-italic text-[20px] md:text-[22px] lg:text-[24px] leading-[1.6] text-hkb-white mb-6">
           <span className="italic">

@@ -50,10 +50,10 @@ export default async function ArticlePage({ params }: Props) {
       : null;
 
     return (
-      <main className="bg-hkb-black pb-24">
+      <main className="bg-hkb-black hkb-section-b">
 
         {/* ── Back button ──────────────────────────────────────────────── */}
-        <div className="pt-40 md:pt-44 px-4 md:px-12 lg:px-12 xl:px-[120px] mb-10">
+        <div className="hkb-page-top px-4 md:px-12 lg:px-12 xl:px-[120px] mb-6">
           <Link
             href="/news"
             className="inline-flex items-center gap-2 font-sans text-[13px] text-zinc-400 no-underline transition-colors duration-200 hover:text-hkb-white"
@@ -91,7 +91,7 @@ export default async function ArticlePage({ params }: Props) {
 
         {/* ── Full-width image ─────────────────────────────────────────── */}
         {imageSrc && (
-          <div className="px-4 md:px-12 lg:px-12 xl:px-[120px] mb-14">
+          <div className="px-4 md:px-12 lg:px-12 xl:px-[120px] mb-8">
             <div className="w-full aspect-video relative overflow-hidden">
               <Image
                 src={imageSrc}
@@ -116,9 +116,7 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         )}
 
-        <div className="mt-20">
-          <RelatedArticles currentSlug={slug} />
-        </div>
+        <RelatedArticles currentSlug={slug} />
       </main>
     );
   }

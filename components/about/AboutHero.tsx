@@ -1,11 +1,11 @@
 export default function AboutHero() {
   return (
-      <section className="reveal-in relative w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-35 md:pt-row-height lg:pt-50 pb-20 md:pb-30 lg:pb-40">
+      <section className="reveal-in relative w-full px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-page-top hkb-section-b">
         {/* Vision / Mission grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Vertical divider — desktop only, no collision risk since it's non-flow */}
           <div
-            className="hidden lg:block absolute top-55 bottom-40 left-1/2 w-px pointer-events-none"
+            className="hidden lg:block absolute top-[var(--hkb-page-top)] bottom-[var(--hkb-section)] left-1/2 w-px pointer-events-none"
             style={{
               background:
                 "linear-gradient(to bottom, transparent, #1F2937 20%, #1F2937 80%, transparent)",

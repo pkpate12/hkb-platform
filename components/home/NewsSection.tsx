@@ -11,11 +11,11 @@ export default async function NewsSection({ page }: NewsSectionProps) {
 
   return (
     <section
-      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-section-bottom lg:pt-30 pb-20 lg:pb-section-bottom"
+      className="w-full bg-hkb-black px-6 md:px-12 lg:px-12 xl:px-[120px] hkb-section"
       style={{ contain: 'layout paint style' }}
     >
       {/* Header */}
-      <div className="reveal-on-scroll flex justify-between items-center mb-14">
+      <div className="reveal-on-scroll flex justify-between items-center mb-8 lg:mb-10">
         <h2 className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em]">
           News &amp; Press
         </h2>

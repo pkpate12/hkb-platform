@@ -30,11 +30,11 @@ const PILLARS = [
 export default function EcosystemSection() {
   return (
     <section
-      className="w-full bg-hkb-black pt-20 md:pt-section-bottom lg:pt-30 pb-20 lg:pb-section-bottom"
+      className="w-full bg-hkb-black hkb-section"
       style={{ contain: "paint layout" }}
     >
       {/* Header */}
-      <div className="reveal-in max-w-content-width mx-auto mb-12 lg:mb-16 px-6 md:px-12 lg:px-0">
+      <div className="reveal-in max-w-content-width mx-auto mb-8 lg:mb-10 px-6 md:px-12 lg:px-0">
         <h2 className="font-display font-bold text-[32px] md:text-[40px] lg:text-[48px] leading-[1.15] tracking-[-0.01em] text-hkb-white">
           Our Ecosystem
         </h2>
@@ -47,7 +47,7 @@ export default function EcosystemSection() {
             {/* Desktop row: Simplified 3-column grid without sublabels */}
             <div
               data-tilt="3"
-              className={`hkb-tile mb-5 ecosystem-row hidden lg:grid items-center h-40 px-10 bg-transparent cursor-pointer transition-colors duration-450 border-t border-hkb-border-divider hover:bg-hkb-bg-hover group ${
+              className={`hkb-tile mb-4 ecosystem-row hidden lg:grid items-center h-row-height px-10 bg-transparent cursor-pointer transition-colors duration-450 border-t border-hkb-border-divider hover:bg-hkb-bg-hover group ${
                 i === PILLARS.length - 1
                   ? "border-b border-hkb-border-divider"
                   : ""

@@ -3,7 +3,7 @@ import { BRAND_CATEGORIES } from '@/constants/properties';
 
 export default function BrandGrid() {
   return (
-    <section className="reveal-in w-full px-4 md:px-12 lg:px-12 xl:px-[120px] pt-20 md:pt-30 lg:pt-40 pb-20 md:pb-30 lg:pb-40">
+    <section className="reveal-in w-full px-4 md:px-12 lg:px-12 xl:px-[120px] hkb-section">
 
       {/* ── Section label ────────────────────────────────────────────────── */}
       <p className="font-sans font-bold text-[14px] text-hkb-silver-light uppercase tracking-[0.20em] mb-10 md:mb-14">
@@ -78,7 +78,7 @@ export default function BrandGrid() {
           </div>
 
           {catIdx < BRAND_CATEGORIES.length - 1 && (
-            <div className="w-full h-px bg-hkb-border-divider my-15 md:my-20 lg:my-section-bottom" />
+            <div className="w-full h-px bg-hkb-border-divider my-8 md:my-10" />
           )}
         </div>
       ))}

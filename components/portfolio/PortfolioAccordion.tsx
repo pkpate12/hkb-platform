@@ -120,7 +120,7 @@ export default function PortfolioAccordion({ sections }: Props) {
                     transition:
                       "opacity 0.35s ease, transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
                     transitionDelay: isOpen ? "0.1s" : "0s",
-                    paddingBottom: isLast ? "80px" : "64px",
+                    paddingBottom: isLast ? "var(--hkb-section)" : "var(--hkb-block)",
                   }}
                 >
                   {section.children}
